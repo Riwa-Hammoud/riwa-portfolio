@@ -1,33 +1,42 @@
-# Riwa Hammoud portfolio
 
-Next.js 16 (App Router), TypeScript, Tailwind CSS v4. Package manager: **pnpm**.
+# Riwa Hammoud | Portfolio
 
-## Run
+My personal portfolio showcasing my experience, projects, and journey as a software engineer.
+
+Built with Next.js, TypeScript, and Tailwind CSS.
+
+## Getting Started
 
 ```bash
 pnpm install
-pnpm dev          # http://localhost:3000
-pnpm typecheck && pnpm lint && pnpm build
+pnpm dev
 ```
 
-Set `NEXT_PUBLIC_SITE_URL` (for example `https://your-domain.com`) in production. It feeds canonical URLs, the sitemap, social cards and structured data.
+Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
 
-## Content
+## What's Inside
 
-All text lives in `src/data`:
+- **Career:** My professional experience and education.
+- **Projects:** Selected projects and case studies.
+- **Blog:** My thoughts, learnings, and technical articles.
 
-- `projects.ts` and `case-studies/*.ts`: project cards and full case-study pages. A project without a `study` stays a card with no page.
-- `blogs.ts`: blog posts shown on `/blog` and `/blog/<id>`.
-- `career.ts`, `credentials.ts`, `site.ts`: experience, education and links.
+## Updating Content
 
-### Draft case studies
+Portfolio content is managed in `src/data`.
 
-A case study with `draft: true` shows a visible "Draft" notice, is set to `noindex`, and is left out of the sitemap, `llms.txt` and structured data. Replace the mock text, delete `draft: true`, and the page is published.
+- `career.ts` for experience and education.
+- `projects.ts` and `case-studies/` for projects.
+- `blogs.ts` for blog posts.
+- `credentials.ts` and `site.ts` for credentials and site information.
 
-### Adding links later
+Project images are stored in `public/images`. See its README for instructions on replacing them.
 
-Each case study has a `links` array. Add `{ label: "View live project", href: "https://..." }` to it when the project is live.
+## Deployment
 
-### Images
+The portfolio is deployed on [Vercel](https://vercel.com/).
 
-Cover images are listed in the data files and live in `public/images`. See `public/images/README.md` to swap them. Each cover accepts an optional `position` (CSS object-position) to control cropping.
+To deploy your own version, connect the repository to Vercel and set `NEXT_PUBLIC_SITE_URL` to your website URL.
+
+## Tech Stack
+
+Next.js · TypeScript · Tailwind CSS · pnpm
