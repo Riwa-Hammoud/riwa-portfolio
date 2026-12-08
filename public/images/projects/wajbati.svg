@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="704" height="550" viewBox="0 0 704 550" role="img" aria-label="Wajbati">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e1b2e"/>
+      <stop offset="0.55" stop-color="#2e1a47"/>
+      <stop offset="1" stop-color="#5b2e91"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.22" r="0.6">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#ede9fe" stroke-opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="704" height="550" fill="url(#bg)"/>
+  <rect width="704" height="550" fill="url(#grid)"/>
+  <rect width="704" height="550" fill="url(#glow)"/>
+  <rect x="360" y="120" width="260" height="84" rx="26" fill="#ede9fe" fill-opacity="0.16" stroke="#ede9fe" stroke-opacity="0.5" stroke-width="2"/><rect x="420" y="232" width="230" height="84" rx="26" fill="#8b5cf6" fill-opacity="0.45" stroke="#c4b5fd" stroke-opacity="0.7" stroke-width="2"/><rect x="340" y="344" width="200" height="64" rx="24" fill="#ede9fe" fill-opacity="0.16" stroke="#ede9fe" stroke-opacity="0.5" stroke-width="2"/><circle cx="400" cy="162" r="7" fill="#c4b5fd"/><circle cx="430" cy="162" r="7" fill="#c4b5fd" fill-opacity=".7"/><circle cx="460" cy="162" r="7" fill="#c4b5fd" fill-opacity=".4"/>
+  <text x="48" y="92" fill="#c4b5fd" font-family="'Space Grotesk','Inter','Segoe UI',Arial,sans-serif" font-size="20" font-weight="600" letter-spacing="4">RAG CHATBOT</text>
+  <text x="48" y="466" fill="#fafafa" font-family="'Space Grotesk','Inter','Segoe UI',Arial,sans-serif" font-size="64" font-weight="700" letter-spacing="-1.5">Wajbati</text>
+</svg>

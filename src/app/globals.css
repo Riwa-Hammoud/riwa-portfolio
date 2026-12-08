@@ -1,0 +1,288 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* Iconify icons rendered at build time: the icon-lucide--name pattern */
+@plugin "@iconify/tailwind4";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   1. Theme values
+   Light is the base. `.dark` overrides it. Dark values come straight from the
+   Figma variables (BG/Base, BG/Surface, Neutral/700, Text/Primary, ...).
+   Light values reuse the unused Figma neutrals (Neutral/50, Purple/100).
+   ========================================================================== */
+:root {
+  /* Brand, shared by both themes (Figma: Purple/700, Neutral/900) */
+  --primary: #5b2e91;
+  --primary-deep: #2e1a47;
+  --primary-foreground: #ffffff;
+
+  /* Surfaces */
+  --background: #fafafa;
+  --surface: #efecf8;
+  --card: rgb(255 255 255 / 0.72);
+  --border: #d8d4e6;
+  --tile: #ede9fe;
+
+  /* Text */
+  --foreground: #111114;
+  --foreground-strong: #111114;
+  --muted: #5d5a70;
+  --lavender: #3f2766;
+
+  /* Accents */
+  --accent: #6d3fd4;
+  --accent-soft: #5b2e91;
+
+  /* Effects */
+  --orbit: rgb(91 46 145 / 0.3);
+  --glow-color: rgb(91 46 145 / 0.1);
+  --hero-glow: rgb(91 46 145 / 0.12);
+  --glow-shadow: 0 4px 14px rgb(91 46 145 / 0.35);
+}
+
+.dark {
+  --background: #0a0a0c; /* BG/Base */
+  --surface: #131316; /* BG/Surface */
+  --card: rgb(19 19 22 / 0.3);
+  --border: #3f3f46; /* Neutral/700 */
+  --tile: #1e1b2e; /* Code/Background */
+
+  --foreground: #f4f4f5; /* Text/Primary */
+  --foreground-strong: #fafafa; /* Neutral/50 */
+  --muted: #acabbb; /* Text/Secondary */
+  --lavender: #ede9fe; /* Purple/100 */
+
+  --accent: #8b5cf6; /* Purple/500 */
+  --accent-soft: #c4b5fd; /* Code/Text */
+
+  --orbit: rgb(237 233 254 / 0.28);
+  --glow-color: rgb(91 46 145 / 0.3);
+  --hero-glow: rgb(91 46 145 / 0.22);
+  --glow-shadow: 0 0 12px rgb(91 46 145 / 0.8), 0 0 4px rgb(91 46 145 / 0.9);
+}
+
+/* ==========================================================================
+   2. Tailwind tokens
+   ========================================================================== */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-tile: var(--tile);
+  --color-foreground: var(--foreground);
+  --color-foreground-strong: var(--foreground-strong);
+  --color-muted: var(--muted);
+  --color-lavender: var(--lavender);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-orbit: var(--orbit);
+  --color-primary: var(--primary);
+  --color-primary-deep: var(--primary-deep);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --shadow-glow: var(--glow-shadow);
+}
+
+@theme static {
+  /* Fonts (Figma: Space Grotesk, Inter, JetBrains Mono) */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type scale: fluid versions of the Figma text styles */
+  --text-display: clamp(2.5rem, 1.5rem + 2.6vw, 3.875rem); /* Display/H1 62px */
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.02em;
+  --text-heading: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); /* Heading/H2 36px */
+  --text-heading--line-height: 1.3;
+  --text-statement: clamp(1.375rem, 0.9rem + 1.7vw, 2.25rem);
+  --text-statement--line-height: 1.5;
+  --text-stat: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+  --text-stat--line-height: 1.3;
+  --text-title: 1.125rem; /* Heading/H2 18px */
+  --text-title--line-height: 1.3;
+  --text-detail: 0.8125rem; /* Body/x-small 13px */
+  --text-detail--line-height: 1.4;
+
+  /* Spacing */
+  --spacing-gutter: clamp(1rem, 3.82vw, 3.4375rem); /* 55px at 1440 */
+  --spacing-section: clamp(4rem, 2.5rem + 5.2vw, 7.5rem); /* 120px at 1440 */
+
+  /* Containers */
+  --container-wide: 83.125rem; /* 1330px: navbar, hero, tags, footer */
+  --container-content: 79rem; /* 1264px: stats */
+  --container-cards: 78.5rem; /* 1256px: project and blog grids */
+  --container-narrow: 47.5rem; /* 760px: career cards */
+
+  /* Radius */
+  --radius-card: 1rem;
+  --radius-button: 0.625rem;
+
+  /* Motion (used by the animation pass) */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   3. Utilities built from tokens
+   ========================================================================== */
+@utility container-wide {
+  margin-inline: auto;
+  width: min(100% - 2 * var(--spacing-gutter), var(--container-wide));
+}
+
+@utility container-content {
+  margin-inline: auto;
+  width: min(100% - 2 * var(--spacing-gutter), var(--container-content));
+}
+
+@utility container-cards {
+  margin-inline: auto;
+  width: min(100% - 2 * var(--spacing-gutter), var(--container-cards));
+}
+
+@utility container-narrow {
+  margin-inline: auto;
+  width: min(100% - 2 * var(--spacing-gutter), var(--container-narrow));
+}
+
+@utility bg-primary-gradient {
+  background-image: linear-gradient(102deg, var(--primary) 13%, var(--primary-deep) 112%);
+}
+
+@utility bg-glow-center {
+  background-image: radial-gradient(60% 90% at 50% 0%, var(--glow-color), transparent 75%);
+}
+
+@utility bg-glow-end {
+  background-image: radial-gradient(55% 80% at 80% 0%, var(--glow-color), transparent 75%);
+}
+
+@utility bg-glow-hero {
+  background-image: radial-gradient(55% 75% at 76% 64%, var(--hero-glow), transparent 72%);
+}
+
+/* ==========================================================================
+   4. Base
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes marquee-left {
+  to {
+    translate: -33.3333% 0;
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    translate: -33.3333% 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+/* Motion only runs for people who have not asked for less of it. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Page load entrance, staggered with --enter-delay. */
+  .enter {
+    animation: reveal-up 800ms var(--ease-smooth) var(--enter-delay, 0ms) backwards;
+  }
+
+  .enter-fade {
+    animation: pop-in 1100ms var(--ease-smooth) var(--enter-delay, 0ms) backwards;
+  }
+
+  /* Scroll reveal: hidden only when scripting is on, so content never depends on JS. */
+  @media (scripting: enabled) {
+    [data-reveal]:not([data-revealed]) .reveal-item {
+      opacity: 0;
+    }
+  }
+
+  [data-reveal][data-revealed] .reveal-item {
+    animation: reveal-up 700ms var(--ease-smooth) var(--reveal-delay, 0ms) backwards;
+  }
+
+  [data-reveal] .reveal-item:nth-child(2) {
+    --reveal-delay: 90ms;
+  }
+  [data-reveal] .reveal-item:nth-child(3) {
+    --reveal-delay: 180ms;
+  }
+  [data-reveal] .reveal-item:nth-child(4) {
+    --reveal-delay: 270ms;
+  }
+
+  /* Marquee: each row holds three identical copies, so one copy is a third of the track. */
+  .marquee-track {
+    animation: var(--marquee-name, marquee-left) var(--marquee-duration, 60s) linear infinite;
+  }
+
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+}

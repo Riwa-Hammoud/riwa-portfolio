@@ -1,0 +1,42 @@
+import type { IconName } from "@/types";
+
+/**
+ * Maps every icon the site uses to its Iconify class (collection and name joined by two hyphens).
+ * Class names are written out in full so Tailwind can find them at build time.
+ * To swap an icon, change one string here.
+ */
+export const ICON_CLASSES: Record<IconName, string> = {
+  // Interface (lucide)
+  check: "icon-[lucide--check]",
+  chevronUp: "icon-[lucide--chevron-up]",
+  chevronDown: "icon-[lucide--chevron-down]",
+  chevronLeft: "icon-[lucide--chevron-left]",
+  listChecks: "icon-[lucide--list-checks]",
+  lightbulb: "icon-[lucide--lightbulb]",
+  rocket: "icon-[lucide--rocket]",
+  arrowUpRight: "icon-[lucide--arrow-up-right]",
+  sun: "icon-[lucide--sun]",
+  moon: "icon-[lucide--moon]",
+  menu: "icon-[lucide--menu]",
+  close: "icon-[lucide--x]",
+
+  // Social (mdi)
+  email: "icon-[mdi--email]",
+  linkedin: "icon-[mdi--linkedin]",
+  github: "icon-[mdi--github]",
+
+  // Technologies (logos are multicolor, devicon-plain and mdi take the text color)
+  php: "icon-[logos--php]",
+  java: "icon-[logos--java]",
+  nginx: "icon-[logos--nginx]",
+  docker: "icon-[logos--docker-icon]",
+  python: "icon-[logos--python]",
+  spring: "icon-[logos--spring-icon]",
+  huggingFace: "icon-[logos--hugging-face-icon]",
+  mysql: "icon-[devicon-plain--mysql]",
+  postgresql: "icon-[devicon-plain--postgresql]",
+  server: "icon-[mdi--server]",
+  nodejs: "icon-[logos--nodejs-icon]",
+  mongodb: "icon-[logos--mongodb-icon]",
+  django: "icon-[devicon-plain--django]",
+};

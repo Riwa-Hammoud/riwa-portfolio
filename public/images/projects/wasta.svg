@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="704" height="550" viewBox="0 0 704 550" role="img" aria-label="Wasta">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e1b2e"/>
+      <stop offset="0.55" stop-color="#2e1a47"/>
+      <stop offset="1" stop-color="#5b2e91"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.22" r="0.6">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#ede9fe" stroke-opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="704" height="550" fill="url(#bg)"/>
+  <rect width="704" height="550" fill="url(#grid)"/>
+  <rect width="704" height="550" fill="url(#glow)"/>
+  <g fill="#8b5cf6" fill-opacity="0.3" stroke="#c4b5fd" stroke-opacity=".8" stroke-width="3"><rect x="330" y="130" width="180" height="96" rx="16"/><rect x="450" y="262" width="190" height="96" rx="16"/></g><g fill="#fafafa"><circle cx="372" cy="178" r="20"/><circle cx="492" cy="310" r="20"/></g><g stroke="#fafafa" stroke-opacity=".7" stroke-width="6" stroke-linecap="round"><path d="M412 168H480"/><path d="M412 190H456"/><path d="M532 300H610"/><path d="M532 322H580"/></g>
+  <text x="48" y="92" fill="#c4b5fd" font-family="'Space Grotesk','Inter','Segoe UI',Arial,sans-serif" font-size="20" font-weight="600" letter-spacing="4">JOB NETWORKING</text>
+  <text x="48" y="466" fill="#fafafa" font-family="'Space Grotesk','Inter','Segoe UI',Arial,sans-serif" font-size="64" font-weight="700" letter-spacing="-1.5">Wasta</text>
+</svg>

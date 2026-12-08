@@ -1,0 +1,82 @@
+import Image from "next/image";
+import { cn } from "@/lib/cn";
+import type { MediaCardProps } from "@/types";
+import { AppLink } from "./AppLink";
+import { Card } from "./Card";
+import { Icon } from "./Icon";
+
+/**
+ * Image, title and description card shared by projects and blog posts. When it has
+ * an `href` the whole card is clickable through the title link.
+ */
+export function MediaCard({
+  title,
+  description,
+  image,
+  href,
+  actionLabel,
+  footer,
+  featured = false,
+}: MediaCardProps) {
+  return (
+    <Card
+      as="article"
+      className={cn(
+        "group flex h-full flex-col gap-4 p-6 transition-[border-color,translate] duration-300 ease-smooth",
+        href && "hover:-translate-y-1 hover:border-accent/60",
+        featured && "lg:flex-row lg:gap-8",
+      )}
+    >
+      <div
+        className={cn(
+          "relative aspect-[3/2] overflow-hidden rounded-xl",
+          featured && "lg:w-[56%] lg:shrink-0",
+        )}
+      >
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          sizes={featured ? "(min-width: 1024px) 700px, 90vw" : "(min-width: 1024px) 600px, (min-width: 640px) 45vw, 90vw"}
+          style={image.position ? { objectPosition: image.position } : undefined}
+          className="object-cover transition-transform duration-500 ease-smooth group-hover:scale-105"
+        />
+      </div>
+
+      <div className={cn("flex flex-1 flex-col gap-4", featured && "lg:justify-center")}>
+        <div className="flex flex-col gap-1.5">
+          <h3 className="text-title font-semibold text-foreground">
+            {href ? (
+              <AppLink
+                href={href}
+                className="after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-card"
+              >
+                {title}
+              </AppLink>
+            ) : (
+              title
+            )}
+          </h3>
+          <p className={cn("text-detail text-muted", featured ? "lg:line-clamp-none" : "line-clamp-3")}>
+            {description}
+          </p>
+        </div>
+
+        {footer || href ? (
+          <div className="mt-auto flex items-center justify-between gap-4">
+            {footer ?? <span />}
+            {href ? (
+              <span
+                aria-hidden="true"
+                className="inline-flex items-center gap-1 text-sm font-medium text-accent-soft transition-colors duration-300 ease-smooth group-hover:text-foreground"
+              >
+                {actionLabel}
+                <Icon name="arrowUpRight" className="size-4" />
+              </span>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+    </Card>
+  );
+}
