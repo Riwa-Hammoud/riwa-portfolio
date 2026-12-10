@@ -1,20 +1,14 @@
 import type { CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { SocialLinks } from "@/components/ui/SocialLinks";
 import type { HeroProps } from "@/types";
 import { HeroVisual } from "./HeroVisual";
 
-export function Hero({ content, site, orbit }: HeroProps) {
-  const { greeting, name, titleLines, subtitle, command, cvLabel, portrait } = content;
+export function Hero({ content, site }: HeroProps) {
+  const { greeting, name, titleLines, subtitle, command, workCta, cvLabel, portrait } = content;
 
   return (
     <section aria-labelledby="hero-heading" className="relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-glow-hero [mask-image:linear-gradient(to_bottom,#000_70%,transparent)]"
-      />
-
       <Container
         size="wide"
         className="relative grid items-end gap-10 pt-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-6 lg:pt-8"
@@ -52,17 +46,17 @@ export function Hero({ content, site, orbit }: HeroProps) {
           </div>
 
           <div
-            className="enter flex flex-wrap items-center gap-4"
+            className="enter flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center"
             style={{ "--enter-delay": "240ms" } as CSSProperties}
           >
-            <ButtonLink href={site.cvHref} download size="md">
+            <ButtonLink href={workCta.href}>{workCta.label}</ButtonLink>
+            <ButtonLink href={site.cvHref} download variant="outline">
               {cvLabel}
             </ButtonLink>
-            <SocialLinks links={site.socialLinks} />
           </div>
         </div>
 
-        <HeroVisual portrait={portrait} orbit={orbit} />
+        <HeroVisual portrait={portrait} />
       </Container>
     </section>
   );

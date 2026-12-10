@@ -50,39 +50,9 @@ export interface HeroContent {
   titleLines: string[];
   subtitle: string;
   command: string;
+  workCta: LinkItem;
   cvLabel: string;
   portrait: ImageAsset;
-}
-
-export type OrbitTile = "circle" | "rounded" | "none";
-export type OrbitTone = "brand" | "muted" | "contrast";
-
-export interface OrbitItem {
-  id: string;
-  label: string;
-  icon: IconName;
-  /** Index into `OrbitConfig.rings`. */
-  ringIndex: number;
-  /** Degrees, clockwise from the positive x axis. */
-  angle: number;
-  /** Width of the badge in stage pixels. */
-  size: number;
-  /** Width divided by height. Defaults to 1. */
-  aspect?: number;
-  tile: OrbitTile;
-  tone: OrbitTone;
-  /** Rotation in degrees. */
-  rotate?: number;
-}
-
-export interface OrbitConfig {
-  /** Design size of the portrait stage in pixels. Everything scales from it. */
-  stage: { width: number; height: number };
-  /** Centre of the rings inside the stage. */
-  center: { x: number; y: number };
-  /** Ring radii in stage pixels. */
-  rings: number[];
-  items: OrbitItem[];
 }
 
 /* ---------- Tag marquee ---------- */

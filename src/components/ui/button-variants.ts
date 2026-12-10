@@ -2,7 +2,7 @@ import { cva } from "class-variance-authority";
 import type { ButtonSize, ButtonVariant } from "@/types";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: "bg-primary-gradient text-primary-foreground",
+  primary: "bg-primary-gradient text-primary-foreground shadow-glow",
   outline: "border-2 border-primary bg-background text-foreground",
 };
 
@@ -13,7 +13,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 };
 
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-button shadow-glow transition-[filter,box-shadow] duration-300 ease-smooth hover:brightness-125 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-button transition-[filter,box-shadow] duration-300 ease-smooth hover:brightness-125 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: { variant: VARIANT_CLASSES, size: SIZE_CLASSES },
     defaultVariants: { variant: "primary", size: "md" },

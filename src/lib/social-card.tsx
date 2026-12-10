@@ -13,13 +13,10 @@ const COLORS = {
   lavender: "#ede9fe",
   accentSoft: "#c4b5fd",
   accent: "#8b5cf6",
-  ring: "rgba(196, 181, 253, 0.28)",
   pill: "rgba(139, 92, 246, 0.16)",
   pillBorder: "rgba(196, 181, 253, 0.4)",
 } as const;
 
-const RING_CENTER = { x: 905, y: 500 };
-const RING_RADII = [210, 262, 322];
 const PILLS = ["PHP", "Java", "Spring Boot", "Docker"];
 const PORTRAIT_HEIGHT = 590;
 const PORTRAIT_WIDTH = Math.round((PORTRAIT_HEIGHT * 611) / 680);
@@ -48,21 +45,6 @@ export async function createSocialCard(): Promise<ImageResponse> {
         color: COLORS.foreground,
       }}
     >
-      {RING_RADII.map((radius) => (
-        <div
-          key={radius}
-          style={{
-            position: "absolute",
-            left: RING_CENTER.x - radius,
-            top: RING_CENTER.y - radius,
-            width: radius * 2,
-            height: radius * 2,
-            borderRadius: radius,
-            border: `2px solid ${COLORS.ring}`,
-          }}
-        />
-      ))}
-
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={portrait}

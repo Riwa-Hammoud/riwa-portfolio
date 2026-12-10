@@ -1,5 +1,5 @@
 import type { LinkItem, NavItem } from "@/types";
-import { LINKEDIN_URL } from "./site";
+import { siteConfig } from "./site";
 
 export const navItems: NavItem[] = [
   { label: "About", href: "/#about" },
@@ -9,6 +9,6 @@ export const navItems: NavItem[] = [
 ];
 
 export const navCta: LinkItem = {
-  label: "Let's Connect",
-  href: LINKEDIN_URL,
+  label: "Say Hello",
+  href: siteConfig.emailHref,
 };

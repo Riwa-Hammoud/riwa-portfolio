@@ -38,9 +38,8 @@
   --accent-soft: #5b2e91;
 
   /* Effects */
-  --orbit: rgb(91 46 145 / 0.3);
   --glow-color: rgb(91 46 145 / 0.1);
-  --hero-glow: rgb(91 46 145 / 0.12);
+  --hero-glow: rgb(91 46 145 / 0.2);
   --glow-shadow: 0 4px 14px rgb(91 46 145 / 0.35);
 }
 
@@ -59,9 +58,8 @@
   --accent: #8b5cf6; /* Purple/500 */
   --accent-soft: #c4b5fd; /* Code/Text */
 
-  --orbit: rgb(237 233 254 / 0.28);
   --glow-color: rgb(91 46 145 / 0.3);
-  --hero-glow: rgb(91 46 145 / 0.22);
+  --hero-glow: rgb(91 46 145 / 0.55);
   --glow-shadow: 0 0 12px rgb(91 46 145 / 0.8), 0 0 4px rgb(91 46 145 / 0.9);
 }
 
@@ -80,7 +78,6 @@
   --color-lavender: var(--lavender);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
-  --color-orbit: var(--orbit);
   --color-primary: var(--primary);
   --color-primary-deep: var(--primary-deep);
   --color-primary-foreground: var(--primary-foreground);
@@ -163,7 +160,7 @@
 }
 
 @utility bg-glow-hero {
-  background-image: radial-gradient(55% 75% at 76% 64%, var(--hero-glow), transparent 72%);
+  background-image: radial-gradient(closest-side, var(--hero-glow), transparent);
 }
 
 /* ==========================================================================

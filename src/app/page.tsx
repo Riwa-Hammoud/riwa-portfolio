@@ -10,7 +10,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { aboutContent } from "@/data/about";
 import { blogsContent } from "@/data/blogs";
 import { careerContent } from "@/data/career";
-import { heroContent, heroOrbit } from "@/data/hero";
+import { heroContent } from "@/data/hero";
 import { marqueeContent } from "@/data/marquee";
 import { projectsContent } from "@/data/projects";
 import { siteConfig } from "@/data/site";
@@ -21,7 +21,7 @@ export default function HomePage() {
     <>
       <JsonLd data={buildJsonLd()} />
       <PageShell mainClassName="flex flex-col gap-section">
-        <Hero content={heroContent} site={siteConfig} orbit={heroOrbit} />
+        <Hero content={heroContent} site={siteConfig} />
         <TagMarquee content={marqueeContent} />
         <Reveal>
           <About content={aboutContent} />

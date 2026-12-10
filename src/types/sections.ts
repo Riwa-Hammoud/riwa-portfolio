@@ -10,8 +10,6 @@ import type {
   LinkItem,
   MarqueeContent,
   NavItem,
-  OrbitConfig,
-  OrbitItem,
   BlogPost,
   Project,
   ProjectsContent,
@@ -31,17 +29,10 @@ export interface MobileMenuProps {
 export interface HeroProps {
   content: HeroContent;
   site: SiteConfig;
-  orbit: OrbitConfig;
 }
 
 export interface HeroVisualProps {
   portrait: ImageAsset;
-  orbit: OrbitConfig;
-}
-
-export interface OrbitBadgeProps {
-  item: OrbitItem;
-  orbit: OrbitConfig;
 }
 
 export interface TagMarqueeProps {
