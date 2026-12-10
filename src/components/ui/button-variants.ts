@@ -22,4 +22,4 @@ export const buttonVariants = cva(
 
 /** Round 46px outlined control used for social links and the theme toggle. */
 export const iconButtonClasses =
-  "inline-flex size-[2.875rem] shrink-0 items-center justify-center rounded-full border border-lavender text-lavender transition-colors duration-300 ease-smooth hover:bg-lavender/10";
+  "inline-flex size-[2.875rem] shrink-0 items-center justify-center rounded-full border-2 border-primary text-lavender transition-colors duration-300 ease-smooth hover:bg-lavender/10";

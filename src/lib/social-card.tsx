@@ -64,13 +64,9 @@ export async function createSocialCard(): Promise<ImageResponse> {
           paddingLeft: 80,
         }}
       >
-        <div style={{ display: "flex", fontSize: 23, color: COLORS.accentSoft }}>
-          {"$ Architecting the Backbone of a Connected {World}"}
-        </div>
         <div
           style={{
             display: "flex",
-            marginTop: 28,
             fontSize: 78,
             fontWeight: 700,
             lineHeight: 1.05,

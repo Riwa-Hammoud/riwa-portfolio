@@ -5,7 +5,7 @@ import type { HeroProps } from "@/types";
 import { HeroVisual } from "./HeroVisual";
 
 export function Hero({ content, site }: HeroProps) {
-  const { greeting, name, titleLines, subtitle, command, workCta, cvLabel, portrait } = content;
+  const { greeting, name, titleLines, subtitle, workCta, cvLabel, portrait } = content;
 
   return (
     <section aria-labelledby="hero-heading" className="relative overflow-hidden">
@@ -36,18 +36,11 @@ export function Hero({ content, site }: HeroProps) {
                 <p className="font-display text-xl text-foreground-strong capitalize">{subtitle}</p>
               </div>
             </div>
-
-            <p
-              className="enter font-mono text-sm text-balance text-accent-soft xl:text-base"
-              style={{ "--enter-delay": "160ms" } as CSSProperties}
-            >
-              {command}
-            </p>
           </div>
 
           <div
             className="enter flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center"
-            style={{ "--enter-delay": "240ms" } as CSSProperties}
+            style={{ "--enter-delay": "160ms" } as CSSProperties}
           >
             <ButtonLink href={workCta.href}>{workCta.label}</ButtonLink>
             <ButtonLink href={site.cvHref} download variant="outline">

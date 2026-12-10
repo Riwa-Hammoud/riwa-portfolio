@@ -7,7 +7,7 @@ import type { FooterProps } from "@/types";
 const LINK_CLASSES = "text-lavender transition-colors duration-300 ease-smooth hover:text-accent";
 
 export function Footer({ site, content, navItems }: FooterProps) {
-  const { brandName, bio, navigationHeading, contactHeading, copyrightOwner } = content;
+  const { bio, navigationHeading, contactHeading, copyrightOwner } = content;
   const year = new Date().getFullYear();
 
   return (
@@ -18,9 +18,6 @@ export function Footer({ site, content, navItems }: FooterProps) {
             <AppLink href="/" className="w-fit">
               <Logo />
             </AppLink>
-            <p className="font-display text-title font-semibold text-foreground uppercase">
-              {brandName}
-            </p>
             <p className="text-base text-lavender">{bio}</p>
           </div>
 

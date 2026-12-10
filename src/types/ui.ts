@@ -70,7 +70,6 @@ export type CardProps = ComponentPropsWithoutRef<"div"> & {
 
 export interface LogoProps {
   className?: string;
-  priority?: boolean;
 }
 
 export interface TechIconListProps {

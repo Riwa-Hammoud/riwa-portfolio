@@ -49,7 +49,6 @@ export interface HeroContent {
   name: string;
   titleLines: string[];
   subtitle: string;
-  command: string;
   workCta: LinkItem;
   cvLabel: string;
   portrait: ImageAsset;
@@ -196,7 +195,6 @@ export interface BlogsContent {
 /* ---------- Footer ---------- */
 
 export interface FooterContent {
-  brandName: string;
   bio: string;
   navigationHeading: string;
   contactHeading: string;

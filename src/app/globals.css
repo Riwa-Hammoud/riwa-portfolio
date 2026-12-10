@@ -118,7 +118,7 @@
 
   /* Radius */
   --radius-card: 1rem;
-  --radius-button: 0.625rem;
+  --radius-button: 9999px;
 
   /* Motion (used by the animation pass) */
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);

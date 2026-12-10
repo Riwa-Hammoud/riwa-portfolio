@@ -5,7 +5,6 @@ export const heroContent: HeroContent = {
   name: "Riwa",
   titleLines: ["Software Engineer"],
   subtitle: "Specializing in backend and infra",
-  command: "$ Architecting the Backbone of a Connected {World}",
   workCta: { label: "View My Work", href: "/#projects" },
   cvLabel: "Download my CV",
   portrait: {

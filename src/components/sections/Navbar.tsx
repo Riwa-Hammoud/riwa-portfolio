@@ -11,7 +11,7 @@ export function Navbar({ items, cta }: NavbarProps) {
     <header className="sticky top-0 z-50 bg-background/70 backdrop-blur-md">
       <Container size="wide" className="flex h-20 items-center justify-between gap-4">
         <AppLink href="/" className="shrink-0">
-          <Logo priority />
+          <Logo />
         </AppLink>
 
         <nav aria-label="Primary" className="hidden lg:block">
