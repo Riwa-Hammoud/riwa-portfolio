@@ -1,5 +1,5 @@
 
-# Riwa Hammoud | Portfolio
+# My Portfolio
 
 My personal portfolio showcasing my experience, projects, and journey as a software engineer.
 
