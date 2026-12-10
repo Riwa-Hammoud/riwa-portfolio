@@ -3,7 +3,7 @@ import type { HeroContent, OrbitConfig } from "@/types";
 export const heroContent: HeroContent = {
   greeting: "Hello, I am",
   name: "Riwa",
-  titleLines: ["Mid-Senior", "Software Engineer"],
+  titleLines: ["Software Engineer"],
   subtitle: "Specializing in backend and infra",
   command: "$ Architecting the Backbone of a Connected {World}",
   cvLabel: "Download my CV",
