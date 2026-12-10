@@ -103,7 +103,6 @@ export const careerContent: CareerContent = {
             "Enabled new revenue streams through reseller logic and enterprise contract pathways.",
             "Improved SEO visibility and customer acquisition by turning backend logic into marketing leverage.",
             "Delivered operational efficiency by giving admins real-time, backend-driven control, cutting manual overhead.",
-            "Positioned the platform to scale beyond 100k users without re-architecting core flows, ensuring growth readiness.",
           ],
         },
       ],
