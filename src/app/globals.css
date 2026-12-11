@@ -40,10 +40,12 @@
 
   /* Effects */
   --glow-color: rgb(91 54 166 / 0.1);
-  --hero-glow-core: rgb(112 72 200 / 0.22);
-  --hero-glow-mid: rgb(91 84 200 / 0.14);
-  --hero-glow-edge: rgb(40 140 230 / 0.08);
+  --aura-top: rgb(70 45 128 / 0.58);
+  --aura-bottom: rgb(52 36 104 / 0.42);
   --toggle: #ede9fe;
+  --glass: rgb(255 255 255 / 0.65);
+  --glass-border: rgb(91 54 166 / 0.22);
+  --glass-shadow: 0 8px 32px rgb(45 26 90 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.9);
 }
 
 .dark {
@@ -64,10 +66,12 @@
   --accent-soft: #c4b5fd; /* Code/Text */
 
   --glow-color: rgb(91 54 166 / 0.3);
-  --hero-glow-core: rgb(124 76 220 / 0.62);
-  --hero-glow-mid: rgb(84 66 190 / 0.38);
-  --hero-glow-edge: rgb(30 120 210 / 0.17);
+  --aura-top: rgb(128 98 196 / 0.62);
+  --aura-bottom: rgb(78 52 142 / 0.55);
   --toggle: #1c1828;
+  --glass: rgb(28 25 40 / 0.55);
+  --glass-border: rgb(196 181 253 / 0.2);
+  --glass-shadow: 0 8px 32px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.1);
 }
 
 /* ==========================================================================
@@ -88,6 +92,9 @@
   --color-toggle: var(--toggle);
   --color-button: var(--button);
   --color-button-border: var(--button-border);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+  --shadow-glass: var(--glass-shadow);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
 }
@@ -162,15 +169,11 @@
   background-image: radial-gradient(55% 80% at 80% 0%, var(--glow-color), transparent 75%);
 }
 
-/* Purple to blue light, gathered around the head and shoulders. */
-@utility bg-glow-hero {
-  background-image: radial-gradient(
-    42% 40% at 52% 42%,
-    var(--hero-glow-core) 0%,
-    var(--hero-glow-mid) 40%,
-    var(--hero-glow-edge) 70%,
-    transparent 100%
-  );
+/* One violet, deepening downwards, cut to the shape of the figure. */
+@utility bg-aura {
+  background-image: linear-gradient(to bottom, var(--aura-top) 20%, var(--aura-bottom) 90%);
+  mask-image: url("/images/riwa-aura.png");
+  mask-size: 100% 100%;
 }
 
 /* ==========================================================================

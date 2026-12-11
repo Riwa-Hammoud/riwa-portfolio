@@ -3,7 +3,7 @@ import Image from "next/image";
 import type { HeroVisualProps } from "@/types";
 
 /**
- * Portrait with one soft glow centred behind it. On desktop the width is also
+ * Portrait with a halo shaped from the figure itself. On desktop the width is also
  * capped by the viewport height, which keeps the hero from outgrowing short screens.
  */
 export function HeroVisual({ portrait }: HeroVisualProps) {
@@ -20,9 +20,10 @@ export function HeroVisual({ portrait }: HeroVisualProps) {
         } as CSSProperties
       }
     >
+      {/* Offsets match the padding baked into the aura image around the portrait. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-[10%] inset-y-0 bg-glow-hero"
+        className="pointer-events-none absolute -inset-x-1/4 -top-1/5 bottom-0 bg-aura"
       />
       <Image
         src={src}

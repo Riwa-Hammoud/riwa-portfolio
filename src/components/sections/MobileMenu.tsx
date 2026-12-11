@@ -9,7 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
 import type { MobileMenuProps } from "@/types";
 
-/** Navigation drawer for screens below the desktop breakpoint. */
+/** Full-screen navigation for screens below the desktop breakpoint. */
 export function MobileMenu({ items, cta }: MobileMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const panelId = useId();
@@ -21,8 +21,25 @@ export function MobileMenu({ items, cta }: MobileMenuProps) {
       if (event.key === "Escape") setIsOpen(false);
     };
 
+    // Close if the window grows to desktop width, where the menu is hidden.
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setIsOpen(false);
+    };
+
+    // Keep scrolling and focus off the page that the menu covers.
+    const covered = document.querySelectorAll<HTMLElement>("main, footer");
+    covered.forEach((element) => (element.inert = true));
+    document.documentElement.style.overflow = "hidden";
+
     document.addEventListener("keydown", closeOnEscape);
-    return () => document.removeEventListener("keydown", closeOnEscape);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      covered.forEach((element) => (element.inert = false));
+      document.documentElement.style.overflow = "";
+      document.removeEventListener("keydown", closeOnEscape);
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
   }, [isOpen]);
 
   return (
@@ -41,17 +58,17 @@ export function MobileMenu({ items, cta }: MobileMenuProps) {
       <div
         id={panelId}
         hidden={!isOpen}
-        className="absolute inset-x-0 top-full max-h-[calc(100svh-5rem)] overflow-y-auto border-b border-border bg-background shadow-lg"
+        className="fixed inset-x-0 top-0 -z-20 h-dvh overflow-y-auto bg-background"
       >
-        <Container size="wide" className="py-4">
+        <Container size="wide" className="flex min-h-full flex-col pt-24 pb-8">
           <nav aria-label="Mobile">
-            <ul className="flex flex-col">
+            <ul className="flex flex-col divide-y divide-glass-border">
               {items.map((item) => (
                 <li key={item.href}>
                   <AppLink
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className="block py-3 font-medium text-lavender transition-colors duration-300 ease-smooth hover:text-accent"
+                    className="block py-5 font-display text-3xl font-semibold text-foreground transition-colors duration-300 ease-smooth hover:text-accent"
                   >
                     {item.label}
                   </AppLink>
@@ -61,10 +78,9 @@ export function MobileMenu({ items, cta }: MobileMenuProps) {
           </nav>
           <ButtonLink
             href={cta.href}
-            variant="outline"
-            size="sm"
+            variant="primary"
             onClick={() => setIsOpen(false)}
-            className="mt-3 w-full sm:hidden"
+            className="mt-auto w-full sm:hidden"
           >
             {cta.label}
           </ButtonLink>
