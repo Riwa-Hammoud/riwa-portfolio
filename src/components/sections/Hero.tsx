@@ -10,7 +10,7 @@ export function Hero({ content, site }: HeroProps) {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden lg:flex lg:min-h-[calc(100svh-5rem-1px)]"
+      className="relative overflow-hidden lg:flex lg:min-h-[calc(100svh-5rem)]"
     >
       <Container
         size="wide"

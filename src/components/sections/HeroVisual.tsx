@@ -30,7 +30,7 @@ export function HeroVisual({ portrait }: HeroVisualProps) {
         fill
         priority
         sizes="(min-width: 1024px) 800px, 100vw"
-        className="z-10 [mask-image:linear-gradient(to_bottom,#000_82%,transparent)] object-contain object-bottom"
+        className="z-10 [mask-image:linear-gradient(to_bottom,#000_93%,transparent)] object-contain object-bottom"
       />
     </div>
   );

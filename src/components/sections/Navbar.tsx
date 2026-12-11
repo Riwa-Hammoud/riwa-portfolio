@@ -8,7 +8,7 @@ import { MobileMenu } from "./MobileMenu";
 
 export function Navbar({ items, cta }: NavbarProps) {
   return (
-    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/70 backdrop-blur-md">
+    <header className="sticky top-0 z-50 bg-background/70 backdrop-blur-md">
       <Container size="wide" className="flex h-20 items-center justify-between gap-4">
         <AppLink href="/" className="shrink-0">
           <Logo />
