@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
@@ -13,33 +13,46 @@ export function Hero({ content, site }: HeroProps) {
       aria-labelledby="hero-heading"
       className="relative overflow-x-clip lg:flex lg:min-h-[calc(100svh-5rem)]"
     >
+      {/* Ambient light for the whole hero, reaching up behind the navbar. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-20 bottom-0 bg-hero-wash"
+      />
       <Container
         size="wide"
-        className="relative grid items-end gap-10 pt-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:grid-rows-1 lg:gap-6 lg:pt-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]"
+        className="relative grid items-end gap-10 pt-6 lg:grid-cols-2 lg:grid-rows-1 lg:gap-6 lg:pt-2 xl:grid-cols-[40rem_minmax(0,1fr)]"
       >
-        <div className="relative z-10 flex flex-col lg:self-center lg:pb-[4svh]">
-          <p className="enter text-sm tracking-[0.14em] text-muted uppercase">
+        <div className="relative z-10 flex flex-col lg:self-center lg:pt-[7svh]">
+          <p className="enter text-sm tracking-widest text-foreground/80 uppercase">
             {greeting} <span className="font-semibold">{name}</span>
           </p>
 
           <h1
             id="hero-heading"
-            className="enter mt-4 text-[clamp(2.75rem,5.3vw,4.5rem)] leading-[1.1] font-bold tracking-[-0.025em] text-foreground"
+            className="enter mt-4 text-[clamp(2.75rem,4.9vw,4.5rem)] leading-[1.1] font-bold tracking-[-0.025em] text-foreground"
             style={{ "--enter-delay": "80ms" } as CSSProperties}
           >
             <span className="sr-only">{name}, </span>
-            {titleLines.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
+            {titleLines.map((word) => (
+              <Fragment key={word}>
+                <span className="block sm:inline">{word}</span>{" "}
+              </Fragment>
             ))}
           </h1>
 
           <p
-            className="enter mt-6 max-w-[30rem] text-lg leading-relaxed text-muted lg:text-xl"
+            className="enter mt-6 max-w-[34rem] text-lg leading-relaxed text-muted lg:text-xl"
             style={{ "--enter-delay": "160ms" } as CSSProperties}
           >
-            {subtitle}
+            {subtitle.map(({ text, highlight }) =>
+              highlight ? (
+                <strong key={text} className="font-medium text-foreground">
+                  {text}
+                </strong>
+              ) : (
+                text
+              ),
+            )}
           </p>
 
           <div

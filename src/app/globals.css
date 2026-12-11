@@ -40,7 +40,10 @@
 
   /* Effects */
   --glow-color: rgb(91 54 166 / 0.1);
-  --halo: rgb(91 74 190 / 0.26);
+  --halo: rgb(91 74 190 / 0.2);
+  --halo-cyan: rgb(0 190 220 / 0.075);
+  --portrait-fade: 89%;
+  --rim: rgb(91 54 166 / 0.22);
   --toggle: #ede9fe;
   --glass: rgb(255 255 255 / 0.65);
   --glass-border: rgb(91 54 166 / 0.22);
@@ -65,7 +68,10 @@
   --accent-soft: #c4b5fd; /* Code/Text */
 
   --glow-color: rgb(91 54 166 / 0.3);
-  --halo: rgb(84 66 182 / 0.32);
+  --halo: rgb(84 66 182 / 0.3);
+  --halo-cyan: rgb(0 240 255 / 0.065);
+  --portrait-fade: 95%;
+  --rim: rgb(154 124 255 / 0.34);
   --toggle: #1c1828;
   --glass: rgb(28 25 40 / 0.55);
   --glass-border: rgb(196 181 253 / 0.2);
@@ -167,16 +173,47 @@
   background-image: radial-gradient(55% 80% at 80% 0%, var(--glow-color), transparent 75%);
 }
 
-/* A round violet light with an eased falloff, so it never shows an edge. */
-@utility bg-halo {
-  background-image: radial-gradient(
-    closest-side,
-    var(--halo) 0%,
-    color-mix(in srgb, var(--halo) 86%, transparent) 36%,
-    color-mix(in srgb, var(--halo) 48%, transparent) 62%,
-    color-mix(in srgb, var(--halo) 15%, transparent) 82%,
-    transparent 100%
-  );
+/* A wide violet wash with a fainter cyan bounce from the mascot's side. */
+@utility bg-hero-wash {
+  background-image:
+    radial-gradient(
+      80% 26% at 92% 70%,
+      var(--halo-cyan) 0%,
+      color-mix(in srgb, var(--halo-cyan) 72%, transparent) 28%,
+      color-mix(in srgb, var(--halo-cyan) 38%, transparent) 52%,
+      color-mix(in srgb, var(--halo-cyan) 13%, transparent) 76%,
+      transparent 100%
+    ),
+    radial-gradient(
+      125% 44% at 60% 76%,
+      var(--halo) 0%,
+      color-mix(in srgb, var(--halo) 72%, transparent) 28%,
+      color-mix(in srgb, var(--halo) 38%, transparent) 52%,
+      color-mix(in srgb, var(--halo) 13%, transparent) 76%,
+      transparent 100%
+    );
+  mask-image: linear-gradient(to bottom, #000 84%, transparent);
+
+  @media (width >= 64rem) {
+    background-image:
+      radial-gradient(
+        36% 60% at 96% 26%,
+        var(--halo-cyan) 0%,
+        color-mix(in srgb, var(--halo-cyan) 72%, transparent) 28%,
+        color-mix(in srgb, var(--halo-cyan) 38%, transparent) 52%,
+        color-mix(in srgb, var(--halo-cyan) 13%, transparent) 76%,
+        transparent 100%
+      ),
+      radial-gradient(
+        58% 88% at 82% 42%,
+        var(--halo) 0%,
+        color-mix(in srgb, var(--halo) 72%, transparent) 28%,
+        color-mix(in srgb, var(--halo) 38%, transparent) 52%,
+        color-mix(in srgb, var(--halo) 13%, transparent) 76%,
+        transparent 100%
+      );
+    mask-image: linear-gradient(to bottom, #000 58%, transparent);
+  }
 }
 
 /* ==========================================================================

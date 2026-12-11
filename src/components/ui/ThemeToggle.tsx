@@ -52,7 +52,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={`Theme: ${MODE_NAMES[mode]}. Switch to ${MODE_NAMES[next]}`}
       onClick={() => setTheme(next)}
       className={cn(
-        "inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-toggle text-accent-soft transition-[filter] duration-300 ease-smooth hover:brightness-125",
+        "inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-toggle text-accent-soft transition-[filter] duration-300 ease-smooth hover:brightness-125",
         className,
       )}
     >

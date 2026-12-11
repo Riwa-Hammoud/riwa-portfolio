@@ -4,8 +4,13 @@ export const heroContent: HeroContent = {
   greeting: "Hello, I am",
   name: "Riwa Hammoud",
   titleLines: ["Software", "Engineer"],
-  subtitle:
-    "Specializing in backend and infra. I build multi-tenant SaaS platforms, from schema design to production deploys.",
+  subtitle: [
+    { text: "Specializing in " },
+    { text: "backend and infra", highlight: true },
+    { text: ". I build " },
+    { text: "multi-tenant SaaS platforms", highlight: true },
+    { text: ", from schema design to production deploys." },
+  ],
   workCta: { label: "View my work", href: "/#projects" },
   cvLabel: "Download my CV",
   portrait: {

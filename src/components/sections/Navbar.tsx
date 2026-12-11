@@ -36,12 +36,7 @@ export function Navbar({ items, cta }: NavbarProps) {
 
           <div className="flex items-center gap-3">
             <ThemeToggle />
-            <ButtonLink
-              href={cta.href}
-              variant="outline"
-              size="sm"
-              className="hidden sm:inline-flex"
-            >
+            <ButtonLink href={cta.href} variant="ghost" className="hidden sm:inline-flex">
               {cta.label}
             </ButtonLink>
             <MobileMenu items={items} cta={cta} />

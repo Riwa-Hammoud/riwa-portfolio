@@ -10,7 +10,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 const SIZE_CLASSES: Record<ButtonSize, string> = {
   xs: "h-[2.125rem] px-6 text-sm",
   sm: "h-10 px-8 text-base",
-  md: "h-[3.125rem] px-10 text-base",
+  md: "h-11 px-8 text-base",
 };
 
 export const buttonVariants = cva(

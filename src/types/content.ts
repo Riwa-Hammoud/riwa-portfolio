@@ -48,7 +48,7 @@ export interface HeroContent {
   greeting: string;
   name: string;
   titleLines: string[];
-  subtitle: string;
+  subtitle: TextSegment[];
   workCta: LinkItem;
   cvLabel: string;
   portrait: ImageAsset;

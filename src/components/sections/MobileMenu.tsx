@@ -50,7 +50,7 @@ export function MobileMenu({ items, cta }: MobileMenuProps) {
         aria-expanded={isOpen}
         aria-controls={panelId}
         onClick={() => setIsOpen((open) => !open)}
-        className={cn(iconButtonClasses, "size-10")}
+        className={cn(iconButtonClasses, "size-11")}
       >
         <Icon name={isOpen ? "close" : "menu"} className="size-5" />
       </button>
