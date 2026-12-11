@@ -9,6 +9,7 @@ export type IconName =
   | "lightbulb"
   | "rocket"
   | "arrowUpRight"
+  | "arrowRight"
   | "sun"
   | "moon"
   | "menu"

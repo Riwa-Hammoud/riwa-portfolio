@@ -11,7 +11,7 @@ export function HeroVisual({ portrait }: HeroVisualProps) {
 
   return (
     <div
-      className="enter-fade relative w-full max-w-[30rem] justify-self-center lg:max-w-[clamp(20rem,calc((100svh-8rem)*var(--portrait-ratio)),50rem)] lg:self-end lg:justify-self-end"
+      className="enter-fade relative w-full max-w-[30rem] justify-self-center lg:max-w-[clamp(20rem,calc((100svh-5.75rem)*var(--portrait-ratio)),50rem)] lg:self-end lg:justify-self-end"
       style={
         {
           aspectRatio: `${width} / ${height}`,
@@ -22,7 +22,7 @@ export function HeroVisual({ portrait }: HeroVisualProps) {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-[20%] inset-y-0 bg-glow-hero"
+        className="pointer-events-none absolute -inset-x-[10%] inset-y-0 bg-glow-hero"
       />
       <Image
         src={src}
@@ -30,7 +30,7 @@ export function HeroVisual({ portrait }: HeroVisualProps) {
         fill
         priority
         sizes="(min-width: 1024px) 800px, 100vw"
-        className="z-10 [mask-image:linear-gradient(to_bottom,#000_93%,transparent)] object-contain object-bottom"
+        className="z-10 [mask-image:linear-gradient(to_bottom,#000_95%,transparent)] object-contain object-bottom"
       />
     </div>
   );

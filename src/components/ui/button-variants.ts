@@ -2,7 +2,7 @@ import { cva } from "class-variance-authority";
 import type { ButtonSize, ButtonVariant } from "@/types";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: "bg-primary font-medium text-primary-foreground shadow-glow",
+  primary: "bg-cta-gradient font-medium text-primary-foreground shadow-glow",
   outline: "border-2 border-primary bg-background text-foreground",
 };
 

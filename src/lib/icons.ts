@@ -15,6 +15,7 @@ export const ICON_CLASSES: Record<IconName, string> = {
   lightbulb: "icon-[lucide--lightbulb]",
   rocket: "icon-[lucide--rocket]",
   arrowUpRight: "icon-[lucide--arrow-up-right]",
+  arrowRight: "icon-[lucide--arrow-right]",
   sun: "icon-[lucide--sun]",
   moon: "icon-[lucide--moon]",
   menu: "icon-[lucide--menu]",
