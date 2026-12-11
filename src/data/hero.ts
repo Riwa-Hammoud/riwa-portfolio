@@ -3,13 +3,11 @@ import type { HeroContent } from "@/types";
 export const heroContent: HeroContent = {
   greeting: "Hello, I am",
   name: "Riwa Hammoud",
-  titleLines: ["Software", "Engineer"],
+  titleLines: ["Software Engineer"],
   subtitle: [
-    { text: "Specializing in " },
-    { text: "backend and infra", highlight: true },
-    { text: ". I build " },
-    { text: "multi-tenant SaaS platforms", highlight: true },
-    { text: ", from schema design to production deploys." },
+    {
+      text: "I specialize in backend engineering and infrastructure, building multi-tenant SaaS platforms from database architecture to production deployment.",
+    },
   ],
   workCta: { label: "View my work", href: "/#projects" },
   cvLabel: "Download my CV",

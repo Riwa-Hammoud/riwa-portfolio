@@ -2,7 +2,6 @@ import { AppLink } from "@/components/ui/AppLink";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import type { NavbarProps } from "@/types";
 import { MobileMenu } from "./MobileMenu";
 
@@ -10,12 +9,12 @@ export function Navbar({ items, cta }: NavbarProps) {
   return (
     <header className="sticky top-0 z-50 flex h-20 items-center">
       <Container size="wide">
-        <div className="relative flex h-16 items-center justify-between gap-4 rounded-full border border-glass-border pr-3 pl-6 lg:pl-8">
+        <div className="relative grid h-16 grid-cols-[1fr_auto] items-center gap-4 rounded-full border border-glass-border px-3 lg:grid-cols-[1fr_auto_1fr]">
           <div
             aria-hidden="true"
             className="absolute inset-0 -z-10 rounded-full bg-glass shadow-glass backdrop-blur-xl backdrop-saturate-150"
           />
-          <AppLink href="/" className="shrink-0">
+          <AppLink href="/" className="ml-3 shrink-0 justify-self-start lg:ml-5">
             <Logo />
           </AppLink>
 
@@ -34,8 +33,7 @@ export function Navbar({ items, cta }: NavbarProps) {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-3">
-            <ThemeToggle />
+          <div className="flex items-center gap-3 justify-self-end">
             <ButtonLink href={cta.href} variant="ghost" className="hidden sm:inline-flex">
               {cta.label}
             </ButtonLink>

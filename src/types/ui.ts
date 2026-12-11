@@ -95,10 +95,6 @@ export interface MediaCardProps {
 
 /* ---------- Providers ---------- */
 
-export interface ThemeProviderProps {
-  children: ReactNode;
-}
-
 export interface RevealProps {
   children: ReactNode;
   className?: string;

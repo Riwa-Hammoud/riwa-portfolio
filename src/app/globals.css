@@ -6,73 +6,43 @@
 /* Iconify icons rendered at build time: the icon-lucide--name pattern */
 @plugin "@iconify/tailwind4";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 /* ==========================================================================
    1. Theme values
-   Light is the base. `.dark` overrides it. Dark values come straight from the
-   Figma variables (BG/Base, BG/Surface, Neutral/700, Text/Primary, ...).
-   Light values reuse the unused Figma neutrals (Neutral/50, Purple/100).
+   The site is dark only. Values come from the Figma variables (BG/Base,
+   BG/Surface, Neutral/700, Text/Primary, ...).
    ========================================================================== */
 :root {
-  /* Brand, shared by both themes */
+  color-scheme: dark;
+
+  /* Brand */
   --primary: #5b36a6; /* 30%: brand purple */
   --primary-foreground: #ffffff;
 
   /* Surfaces */
-  --background: #fafafa;
-  --surface: #efecf8;
-  --card: rgb(255 255 255 / 0.72);
-  --border: #d8d4e6;
-  --tile: #ede9fe;
-
-  /* Text */
-  --foreground: #111114;
-  --foreground-strong: #111114;
-  --muted: #5d5a70;
-  --lavender: #3f2766;
-
-  /* Accents */
-  --accent: #0e7490; /* darker cyan, readable on light */
-  --button: #5b36a6;
-  --button-border: #5b36a6;
-  --accent-soft: #5b36a6;
-
-  /* Effects */
-  --glow-color: rgb(91 54 166 / 0.1);
-  --halo: rgb(91 74 190 / 0.2);
-  --halo-cyan: rgb(0 190 220 / 0.075);
-  --portrait-fade: 89%;
-  --rim: rgb(91 54 166 / 0.22);
-  --toggle: #ede9fe;
-  --glass: rgb(255 255 255 / 0.65);
-  --glass-border: rgb(91 54 166 / 0.22);
-  --glass-shadow: 0 8px 32px rgb(45 26 90 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.9);
-}
-
-.dark {
   --background: #0a0a0c; /* BG/Base */
   --surface: #131316; /* BG/Surface */
   --card: rgb(19 19 22 / 0.3);
   --border: #3f3f46; /* Neutral/700 */
   --tile: #1e1b2e; /* Code/Background */
 
+  /* Text */
   --foreground: #f4f4f5; /* Text/Primary */
   --foreground-strong: #fafafa; /* Neutral/50 */
   --muted: #acabbb; /* Text/Secondary */
   --lavender: #ede9fe; /* Purple/100 */
 
+  /* Accents */
   --accent: #00f0ff; /* 10%: cyan */
   --button: #6d45c4;
   --button-border: #7e5fd0;
   --accent-soft: #c4b5fd; /* Code/Text */
 
+  /* Effects */
   --glow-color: rgb(91 54 166 / 0.3);
-  --halo: rgb(84 66 182 / 0.3);
-  --halo-cyan: rgb(0 240 255 / 0.065);
-  --portrait-fade: 95%;
-  --rim: rgb(154 124 255 / 0.34);
-  --toggle: #1c1828;
+  --halo: rgb(84 66 182 / 0.14);
+  --halo-cyan: rgb(0 240 255 / 0.04);
+  --star: rgb(255 255 255 / 0.95);
+  --star-dim: rgb(255 255 255 / 0.55);
   --glass: rgb(28 25 40 / 0.55);
   --glass-border: rgb(196 181 253 / 0.2);
   --glass-shadow: 0 8px 32px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.1);
@@ -93,7 +63,6 @@
   --color-lavender: var(--lavender);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
-  --color-toggle: var(--toggle);
   --color-button: var(--button);
   --color-button-border: var(--button-border);
   --color-glass: var(--glass);
@@ -171,6 +140,60 @@
 
 @utility bg-glow-end {
   background-image: radial-gradient(55% 80% at 80% 0%, var(--glow-color), transparent 75%);
+}
+
+/* Sparse stars, fainter on the text side. Light mode shows only faint dust. */
+@utility bg-stars {
+  background-image:
+    radial-gradient(1px 1px at 92px 222px, var(--star-dim) 55%, transparent),
+    radial-gradient(1px 1px at 333px 152px, var(--star-dim) 55%, transparent),
+    radial-gradient(1px 1px at 118px 413px, var(--star-dim) 55%, transparent),
+    radial-gradient(1px 1px at 270px 101px, var(--star-dim) 55%, transparent),
+    radial-gradient(1px 1px at 128px 411px, var(--star) 55%, transparent),
+    radial-gradient(1px 1px at 197px 307px, var(--star-dim) 55%, transparent),
+    radial-gradient(1px 1px at 82px 414px, var(--star-dim) 55%, transparent),
+    radial-gradient(1px 1px at 127px 363px, var(--star) 55%, transparent),
+    radial-gradient(1px 1px at 592px 179px, var(--star-dim) 55%, transparent),
+    radial-gradient(1px 1px at 291px 498px, var(--star-dim) 55%, transparent),
+    radial-gradient(1px 1px at 553px 548px, var(--star) 55%, transparent),
+    radial-gradient(1px 1px at 675px 639px, var(--star-dim) 55%, transparent),
+    radial-gradient(1px 1px at 336px 711px, var(--star-dim) 55%, transparent),
+    radial-gradient(1px 1px at 463px 296px, var(--star-dim) 55%, transparent),
+    radial-gradient(1px 1px at 658px 80px, var(--star) 55%, transparent),
+    radial-gradient(1px 1px at 324px 538px, var(--star-dim) 55%, transparent),
+    radial-gradient(1px 1px at 61px 630px, var(--star-dim) 55%, transparent),
+    radial-gradient(1px 1px at 701px 444px, var(--star-dim) 55%, transparent),
+    radial-gradient(1px 1px at 295px 335px, var(--star-dim) 55%, transparent),
+    radial-gradient(1px 1px at 705px 259px, var(--star) 55%, transparent),
+    radial-gradient(1px 1px at 65px 334px, var(--star-dim) 55%, transparent),
+    radial-gradient(1px 1px at 299px 226px, var(--star-dim) 55%, transparent);
+  background-size:
+    460px 460px,
+    460px 460px,
+    460px 460px,
+    460px 460px,
+    460px 460px,
+    460px 460px,
+    460px 460px,
+    460px 460px,
+    760px 760px,
+    760px 760px,
+    760px 760px,
+    760px 760px,
+    760px 760px,
+    760px 760px,
+    760px 760px,
+    760px 760px,
+    760px 760px,
+    760px 760px,
+    760px 760px,
+    760px 760px,
+    760px 760px,
+    760px 760px;
+  mask-image:
+    linear-gradient(to right, rgb(0 0 0 / 0.4) 30%, #000 85%),
+    linear-gradient(to bottom, #000 55%, transparent);
+  mask-composite: intersect;
 }
 
 /* A wide violet wash with a fainter cyan bounce from the mascot's side. */

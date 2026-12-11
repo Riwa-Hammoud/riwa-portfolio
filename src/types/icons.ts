@@ -10,8 +10,6 @@ export type IconName =
   | "rocket"
   | "arrowUpRight"
   | "arrowRight"
-  | "sun"
-  | "moon"
   | "menu"
   | "close"
   // Social

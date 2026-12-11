@@ -1,4 +1,4 @@
-import { Fragment, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
@@ -18,25 +18,29 @@ export function Hero({ content, site }: HeroProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 -top-20 bottom-0 bg-hero-wash"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-20 bottom-0 bg-stars"
+      />
       <Container
         size="wide"
         className="relative grid items-end gap-10 pt-6 lg:grid-cols-2 lg:grid-rows-1 lg:gap-6 lg:pt-2 xl:grid-cols-[40rem_minmax(0,1fr)]"
       >
-        <div className="relative z-10 flex flex-col lg:self-center lg:pt-[7svh]">
-          <p className="enter text-sm tracking-widest text-foreground/80 uppercase">
-            {greeting} <span className="font-semibold">{name}</span>
+        <div className="relative z-10 flex flex-col pl-[25px] lg:-mr-[33px] lg:ml-[33px] lg:self-center lg:pt-[7svh] lg:pl-0">
+          <p className="enter text-base text-muted">
+            {greeting} <span className="font-medium text-foreground">{name}</span>
           </p>
 
           <h1
             id="hero-heading"
-            className="enter mt-4 text-[clamp(2.75rem,4.9vw,4.5rem)] leading-[1.1] font-bold tracking-[-0.025em] text-foreground"
+            className="enter mt-4 text-[clamp(2.75rem,4.9vw,4.5rem)] leading-[1.1] font-semibold tracking-[-0.025em] text-foreground"
             style={{ "--enter-delay": "80ms" } as CSSProperties}
           >
             <span className="sr-only">{name}, </span>
-            {titleLines.map((word) => (
-              <Fragment key={word}>
-                <span className="block sm:inline">{word}</span>{" "}
-              </Fragment>
+            {titleLines.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
             ))}
           </h1>
 

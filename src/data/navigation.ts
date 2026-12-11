@@ -3,9 +3,9 @@ import { siteConfig } from "./site";
 
 export const navItems: NavItem[] = [
   { label: "About", href: "/#about" },
-  { label: "My Career", href: "/#career" },
-  { label: "My Projects", href: "/#projects" },
-  { label: "Blogs", href: "/#blogs" },
+  { label: "Experience", href: "/#career" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Blog", href: "/#blogs" },
 ];
 
 export const navCta: LinkItem = {

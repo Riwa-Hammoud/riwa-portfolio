@@ -21,6 +21,6 @@ export const buttonVariants = cva(
   },
 );
 
-/** Round 46px outlined control used for social links and the theme toggle. */
+/** Round 46px outlined control used for social links and the mobile menu button. */
 export const iconButtonClasses =
   "inline-flex size-[2.875rem] shrink-0 items-center justify-center rounded-full border-2 border-button-border text-lavender transition-colors duration-300 ease-smooth hover:bg-lavender/10";
