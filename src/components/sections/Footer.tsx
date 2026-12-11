@@ -22,7 +22,7 @@ export function Footer({ site, content, navItems }: FooterProps) {
           </div>
 
           <nav aria-labelledby="footer-navigation-heading" className="flex flex-col gap-4">
-            <h2 id="footer-navigation-heading" className="text-xl font-semibold text-accent">
+            <h2 id="footer-navigation-heading" className="text-xl font-semibold text-accent-soft">
               {navigationHeading}
             </h2>
             <ul className="flex flex-col gap-3">
@@ -37,7 +37,7 @@ export function Footer({ site, content, navItems }: FooterProps) {
           </nav>
 
           <div className="flex flex-col gap-4">
-            <h2 className="text-xl font-semibold text-accent">{contactHeading}</h2>
+            <h2 className="text-xl font-semibold text-accent-soft">{contactHeading}</h2>
             <address className="flex flex-col gap-3 not-italic">
               <AppLink href={site.phoneHref} className={LINK_CLASSES}>
                 {site.phone}

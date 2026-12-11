@@ -15,10 +15,13 @@
    Light values reuse the unused Figma neutrals (Neutral/50, Purple/100).
    ========================================================================== */
 :root {
-  /* Brand, shared by both themes (Figma: Purple/700, Neutral/900) */
-  --primary: #5b2e91;
-  --primary-deep: #2e1a47;
+  /* Brand, shared by both themes */
+  --primary: #5b36a6; /* 30%: brand purple */
   --primary-foreground: #ffffff;
+
+  /* 10%: filled actions, the same in both themes */
+  --cta: #00f0ff;
+  --cta-foreground: #0a0e27;
 
   /* Surfaces */
   --background: #fafafa;
@@ -34,13 +37,13 @@
   --lavender: #3f2766;
 
   /* Accents */
-  --accent: #6d3fd4;
-  --accent-soft: #5b2e91;
+  --accent: #0e7490; /* darker cyan, readable on light */
+  --accent-soft: #5b36a6;
 
   /* Effects */
-  --glow-color: rgb(91 46 145 / 0.1);
-  --hero-glow: rgb(91 46 145 / 0.2);
-  --glow-shadow: 0 4px 14px rgb(91 46 145 / 0.35);
+  --glow-color: rgb(91 54 166 / 0.1);
+  --hero-glow: rgb(91 54 166 / 0.2);
+  --glow-shadow: 0 4px 14px rgb(91 54 166 / 0.35);
 }
 
 .dark {
@@ -55,12 +58,12 @@
   --muted: #acabbb; /* Text/Secondary */
   --lavender: #ede9fe; /* Purple/100 */
 
-  --accent: #8b5cf6; /* Purple/500 */
+  --accent: #00f0ff; /* 10%: cyan */
   --accent-soft: #c4b5fd; /* Code/Text */
 
-  --glow-color: rgb(91 46 145 / 0.3);
-  --hero-glow: rgb(91 46 145 / 0.55);
-  --glow-shadow: 0 0 12px rgb(91 46 145 / 0.8), 0 0 4px rgb(91 46 145 / 0.9);
+  --glow-color: rgb(91 54 166 / 0.3);
+  --hero-glow: rgb(91 54 166 / 0.55);
+  --glow-shadow: 0 0 12px rgb(91 54 166 / 0.8), 0 0 4px rgb(91 54 166 / 0.9);
 }
 
 /* ==========================================================================
@@ -78,8 +81,9 @@
   --color-lavender: var(--lavender);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-cta: var(--cta);
+  --color-cta-foreground: var(--cta-foreground);
   --color-primary: var(--primary);
-  --color-primary-deep: var(--primary-deep);
   --color-primary-foreground: var(--primary-foreground);
 
   --shadow-glow: var(--glow-shadow);
@@ -145,10 +149,6 @@
 @utility container-narrow {
   margin-inline: auto;
   width: min(100% - 2 * var(--spacing-gutter), var(--container-narrow));
-}
-
-@utility bg-primary-gradient {
-  background-image: linear-gradient(102deg, var(--primary) 13%, var(--primary-deep) 112%);
 }
 
 @utility bg-glow-center {

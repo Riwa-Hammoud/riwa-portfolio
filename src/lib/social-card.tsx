@@ -12,7 +12,7 @@ const COLORS = {
   foreground: "#fafafa",
   lavender: "#ede9fe",
   accentSoft: "#c4b5fd",
-  accent: "#8b5cf6",
+  accent: "#00f0ff",
   pill: "rgba(139, 92, 246, 0.16)",
   pillBorder: "rgba(196, 181, 253, 0.4)",
 } as const;
@@ -41,7 +41,7 @@ export async function createSocialCard(): Promise<ImageResponse> {
         overflow: "hidden",
         backgroundColor: COLORS.background,
         backgroundImage:
-          "radial-gradient(circle at 78% 55%, rgba(91, 46, 145, 0.55), rgba(10, 10, 12, 0) 62%)",
+          "radial-gradient(circle at 78% 55%, rgba(91, 54, 166, 0.55), rgba(10, 10, 12, 0) 62%)",
         color: COLORS.foreground,
       }}
     >
@@ -106,7 +106,7 @@ export async function createSocialCard(): Promise<ImageResponse> {
           bottom: 0,
           width,
           height: 8,
-          backgroundImage: `linear-gradient(90deg, ${COLORS.accent}, rgba(91, 46, 145, 0))`,
+          backgroundImage: `linear-gradient(90deg, ${COLORS.accent}, rgba(91, 54, 166, 0))`,
         }}
       />
     </div>,

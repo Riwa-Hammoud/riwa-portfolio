@@ -28,7 +28,7 @@ export function About({ content }: AboutProps) {
               glow="center"
               className="reveal-item flex min-h-[9.375rem] flex-col items-center justify-center gap-2 px-4 py-6 text-center"
             >
-              <p className="font-display text-stat font-semibold text-foreground">{stat.value}</p>
+              <p className="font-display text-stat font-semibold text-accent">{stat.value}</p>
               <p className="text-lg text-muted sm:text-xl">{stat.label}</p>
             </Card>
           ))}
