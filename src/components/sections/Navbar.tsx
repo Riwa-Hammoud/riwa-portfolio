@@ -10,7 +10,7 @@ export function Navbar({ items, cta }: NavbarProps) {
   return (
     <header className="sticky top-0 z-50 flex h-20 items-center">
       <Container size="wide">
-        <div className="relative mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 rounded-full border border-glass-border pr-3 pl-6">
+        <div className="relative flex h-16 items-center justify-between gap-4 rounded-full border border-glass-border pr-3 pl-6 lg:pl-8">
           <div
             aria-hidden="true"
             className="absolute inset-0 -z-10 rounded-full bg-glass shadow-glass backdrop-blur-xl backdrop-saturate-150"
@@ -20,7 +20,7 @@ export function Navbar({ items, cta }: NavbarProps) {
           </AppLink>
 
           <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-x-6 xl:gap-x-10">
+            <ul className="flex items-center gap-x-6 xl:gap-x-14">
               {items.map((item) => (
                 <li key={item.href}>
                   <AppLink

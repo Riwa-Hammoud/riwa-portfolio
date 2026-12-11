@@ -3,7 +3,7 @@ import Image from "next/image";
 import type { HeroVisualProps } from "@/types";
 
 /**
- * Portrait with a halo shaped from the figure itself. On desktop the width is also
+ * Portrait with one soft light behind it. On desktop the width is also
  * capped by the viewport height, which keeps the hero from outgrowing short screens.
  */
 export function HeroVisual({ portrait }: HeroVisualProps) {
@@ -11,7 +11,7 @@ export function HeroVisual({ portrait }: HeroVisualProps) {
 
   return (
     <div
-      className="enter-fade relative w-full max-w-[30rem] justify-self-center lg:max-w-[clamp(20rem,calc((100svh-5.75rem)*var(--portrait-ratio)),50rem)] lg:self-end lg:justify-self-end"
+      className="enter-fade relative w-full max-w-[30rem] justify-self-center lg:max-w-[clamp(20rem,calc((100svh-5.75rem)*var(--portrait-ratio)),50rem)] lg:self-end lg:justify-self-center"
       style={
         {
           aspectRatio: `${width} / ${height}`,
@@ -20,10 +20,10 @@ export function HeroVisual({ portrait }: HeroVisualProps) {
         } as CSSProperties
       }
     >
-      {/* Offsets match the padding baked into the aura image around the portrait. */}
+      {/* A single wide light that stands apart from the figure, not traced around it. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-1/4 -top-1/5 bottom-0 bg-aura"
+        className="pointer-events-none absolute -top-[19%] -left-[32%] aspect-square w-[165%] bg-halo"
       />
       <Image
         src={src}

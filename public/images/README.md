@@ -30,12 +30,3 @@ No width or height is needed. Raster images are resized and compressed automatic
   (any CSS `object-position` value works, such as `"center"`, `"bottom"` or `"20% 0%"`).
 - Do not put the project name inside the image. The card already shows it as text.
 - Write a real `alt`. Describe what the image shows, not "project image".
-
-## Replacing the hero portrait
-
-The halo behind the portrait (`riwa-aura.png`) is cut from the photo's transparency.
-After changing `riwa-portrait.png`, rebuild it from the project root (needs Python with Pillow):
-
-```bash
-python3 scripts/portrait_aura.py
-```

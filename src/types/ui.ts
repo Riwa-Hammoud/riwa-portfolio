@@ -21,7 +21,7 @@ export interface SectionHeadingProps {
 
 /* ---------- Actions ---------- */
 
-export type ButtonVariant = "primary" | "outline";
+export type ButtonVariant = "primary" | "outline" | "ghost";
 export type ButtonSize = "xs" | "sm" | "md";
 
 export interface ButtonStyleProps {

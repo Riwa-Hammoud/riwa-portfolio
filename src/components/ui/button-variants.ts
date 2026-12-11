@@ -3,6 +3,7 @@ import type { ButtonSize, ButtonVariant } from "@/types";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary: "bg-button font-medium text-primary-foreground",
+  ghost: "border border-glass-border text-foreground hover:bg-lavender/10",
   outline: "border-2 border-button-border bg-background text-foreground",
 };
 

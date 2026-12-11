@@ -40,8 +40,7 @@
 
   /* Effects */
   --glow-color: rgb(91 54 166 / 0.1);
-  --aura-top: rgb(70 45 128 / 0.58);
-  --aura-bottom: rgb(52 36 104 / 0.42);
+  --halo: rgb(91 74 190 / 0.26);
   --toggle: #ede9fe;
   --glass: rgb(255 255 255 / 0.65);
   --glass-border: rgb(91 54 166 / 0.22);
@@ -66,8 +65,7 @@
   --accent-soft: #c4b5fd; /* Code/Text */
 
   --glow-color: rgb(91 54 166 / 0.3);
-  --aura-top: rgb(128 98 196 / 0.62);
-  --aura-bottom: rgb(78 52 142 / 0.55);
+  --halo: rgb(84 66 182 / 0.32);
   --toggle: #1c1828;
   --glass: rgb(28 25 40 / 0.55);
   --glass-border: rgb(196 181 253 / 0.2);
@@ -169,11 +167,16 @@
   background-image: radial-gradient(55% 80% at 80% 0%, var(--glow-color), transparent 75%);
 }
 
-/* One violet, deepening downwards, cut to the shape of the figure. */
-@utility bg-aura {
-  background-image: linear-gradient(to bottom, var(--aura-top) 20%, var(--aura-bottom) 90%);
-  mask-image: url("/images/riwa-aura.png");
-  mask-size: 100% 100%;
+/* A round violet light with an eased falloff, so it never shows an edge. */
+@utility bg-halo {
+  background-image: radial-gradient(
+    closest-side,
+    var(--halo) 0%,
+    color-mix(in srgb, var(--halo) 86%, transparent) 36%,
+    color-mix(in srgb, var(--halo) 48%, transparent) 62%,
+    color-mix(in srgb, var(--halo) 15%, transparent) 82%,
+    transparent 100%
+  );
 }
 
 /* ==========================================================================
