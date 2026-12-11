@@ -38,8 +38,8 @@
 
   /* Effects */
   --glow-color: rgb(91 54 166 / 0.1);
-  --hero-glow: rgb(91 54 166 / 0.2);
-  --hero-glow-blue: rgb(0 190 255 / 0.12);
+  --hero-glow: rgb(91 54 166 / 0.13);
+  --hero-glow-blue: rgb(0 190 255 / 0.13);
   --toggle: #ede9fe;
   --glow-shadow: 0 6px 16px -6px rgb(91 54 166 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.18);
 }
@@ -60,8 +60,8 @@
   --accent-soft: #c4b5fd; /* Code/Text */
 
   --glow-color: rgb(91 54 166 / 0.3);
-  --hero-glow: rgb(91 54 166 / 0.55);
-  --hero-glow-blue: rgb(0 240 255 / 0.16);
+  --hero-glow: rgb(91 54 166 / 0.42);
+  --hero-glow-blue: rgb(0 220 255 / 0.2);
   --toggle: #1c1828;
   --glow-shadow: 0 8px 24px -8px rgb(91 54 166 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.16);
 }
@@ -158,10 +158,18 @@
   background-image: radial-gradient(55% 80% at 80% 0%, var(--glow-color), transparent 75%);
 }
 
+/* Light behind the head and shoulders that has faded out before the hero's bottom edge. */
 @utility bg-glow-hero {
   background-image:
-    radial-gradient(32% 30% at 67% 62%, var(--hero-glow-blue), transparent),
-    radial-gradient(closest-side, var(--hero-glow), transparent);
+    radial-gradient(24% 24% at 63% 33%, var(--hero-glow-blue), transparent),
+    radial-gradient(30% 30% at 50% 36%, var(--hero-glow), transparent),
+    radial-gradient(
+      50% 46% at 50% 44%,
+      var(--hero-glow) 0%,
+      color-mix(in srgb, var(--hero-glow) 45%, transparent) 45%,
+      color-mix(in srgb, var(--hero-glow) 12%, transparent) 75%,
+      transparent 100%
+    );
 }
 
 /* ==========================================================================
