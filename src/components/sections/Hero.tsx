@@ -47,7 +47,9 @@ export function Hero({ content, site }: HeroProps) {
             className="enter mt-4 flex max-w-[30rem] gap-[1ch] font-mono text-[0.9375rem] leading-7 text-muted"
             style={{ "--enter-delay": "160ms" } as CSSProperties}
           >
-            <span aria-hidden="true">$</span>
+            <span aria-hidden="true" className="text-accent">
+              $
+            </span>
             <span className="text-balance">{tagline}</span>
           </p>
 
