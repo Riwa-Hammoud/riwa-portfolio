@@ -5,13 +5,16 @@ import type { HeroProps } from "@/types";
 import { HeroVisual } from "./HeroVisual";
 
 export function Hero({ content, site }: HeroProps) {
-  const { greeting, name, titleLines, subtitle, workCta, cvLabel, portrait } = content;
+  const { greeting, name, titleLines, subtitle, tagline, workCta, cvLabel, portrait } = content;
 
   return (
-    <section aria-labelledby="hero-heading" className="relative overflow-hidden">
+    <section
+      aria-labelledby="hero-heading"
+      className="relative overflow-hidden lg:flex lg:min-h-[calc(100svh-5rem-1px)]"
+    >
       <Container
         size="wide"
-        className="relative grid items-end gap-10 pt-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-6 lg:pt-8"
+        className="relative grid items-end gap-10 pt-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:grid-rows-1 lg:gap-6 lg:pt-8 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]"
       >
         <div className="flex flex-col gap-8 lg:gap-10 lg:self-center lg:pb-12">
           <div className="flex flex-col gap-6">
@@ -33,14 +36,24 @@ export function Hero({ content, site }: HeroProps) {
                     </span>
                   ))}
                 </h1>
-                <p className="font-display text-xl text-foreground-strong capitalize">{subtitle}</p>
+                <p className="font-display text-xl text-foreground-strong">{subtitle}</p>
               </div>
             </div>
+
+            <p
+              className="enter max-w-xl font-mono text-sm leading-6 text-muted xl:text-base"
+              style={{ "--enter-delay": "160ms" } as CSSProperties}
+            >
+              <span aria-hidden="true" className="text-accent">
+                ${" "}
+              </span>
+              {tagline}
+            </p>
           </div>
 
           <div
             className="enter flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center"
-            style={{ "--enter-delay": "160ms" } as CSSProperties}
+            style={{ "--enter-delay": "240ms" } as CSSProperties}
           >
             <ButtonLink href={workCta.href}>{workCta.label}</ButtonLink>
             <ButtonLink href={site.cvHref} download variant="outline">

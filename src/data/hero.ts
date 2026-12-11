@@ -4,8 +4,9 @@ export const heroContent: HeroContent = {
   greeting: "Hello, I am",
   name: "Riwa",
   titleLines: ["Software Engineer"],
-  subtitle: "Specializing in backend and infra",
-  workCta: { label: "View My Work", href: "/#projects" },
+  subtitle: "Specializing in backend and infrastructure",
+  tagline: "I build multi-tenant SaaS platforms and the infrastructure they run on.",
+  workCta: { label: "View my work", href: "/#projects" },
   cvLabel: "Download my CV",
   portrait: {
     src: "/images/riwa-portrait.png",
