@@ -34,6 +34,8 @@
 
   /* Accents */
   --accent: #0e7490; /* darker cyan, readable on light */
+  --button: #5b36a6;
+  --button-border: #5b36a6;
   --accent-soft: #5b36a6;
 
   /* Effects */
@@ -42,7 +44,6 @@
   --hero-glow-mid: rgb(91 84 200 / 0.14);
   --hero-glow-edge: rgb(40 140 230 / 0.08);
   --toggle: #ede9fe;
-  --glow-shadow: 0 6px 16px -6px rgb(91 54 166 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.18);
 }
 
 .dark {
@@ -58,6 +59,8 @@
   --lavender: #ede9fe; /* Purple/100 */
 
   --accent: #00f0ff; /* 10%: cyan */
+  --button: #6d45c4;
+  --button-border: #7e5fd0;
   --accent-soft: #c4b5fd; /* Code/Text */
 
   --glow-color: rgb(91 54 166 / 0.3);
@@ -65,7 +68,6 @@
   --hero-glow-mid: rgb(84 66 190 / 0.38);
   --hero-glow-edge: rgb(30 120 210 / 0.17);
   --toggle: #1c1828;
-  --glow-shadow: 0 8px 24px -8px rgb(91 54 166 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.16);
 }
 
 /* ==========================================================================
@@ -84,10 +86,10 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-toggle: var(--toggle);
+  --color-button: var(--button);
+  --color-button-border: var(--button-border);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-
-  --shadow-glow: var(--glow-shadow);
 }
 
 @theme static {
@@ -171,11 +173,6 @@
   );
 }
 
-/* Brand purple that turns slightly cyan towards the end. */
-@utility bg-cta-gradient {
-  background-image: linear-gradient(100deg, #5b36a6 45%, #44509f 74%, #1f7d9e 112%);
-}
-
 /* ==========================================================================
    4. Base
    ========================================================================== */
@@ -197,7 +194,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--accent-soft);
     outline-offset: 3px;
   }
 

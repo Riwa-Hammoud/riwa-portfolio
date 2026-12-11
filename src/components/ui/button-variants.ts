@@ -2,8 +2,8 @@ import { cva } from "class-variance-authority";
 import type { ButtonSize, ButtonVariant } from "@/types";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: "bg-cta-gradient font-medium text-primary-foreground shadow-glow",
-  outline: "border-2 border-primary bg-background text-foreground",
+  primary: "bg-button font-medium text-primary-foreground",
+  outline: "border-2 border-button-border bg-background text-foreground",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -13,7 +13,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 };
 
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-button transition-[filter,box-shadow] duration-300 ease-smooth hover:brightness-125 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-button transition-[filter] duration-300 ease-smooth hover:brightness-110 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: { variant: VARIANT_CLASSES, size: SIZE_CLASSES },
     defaultVariants: { variant: "primary", size: "md" },
@@ -22,4 +22,4 @@ export const buttonVariants = cva(
 
 /** Round 46px outlined control used for social links and the theme toggle. */
 export const iconButtonClasses =
-  "inline-flex size-[2.875rem] shrink-0 items-center justify-center rounded-full border-2 border-primary text-lavender transition-colors duration-300 ease-smooth hover:bg-lavender/10";
+  "inline-flex size-[2.875rem] shrink-0 items-center justify-center rounded-full border-2 border-button-border text-lavender transition-colors duration-300 ease-smooth hover:bg-lavender/10";

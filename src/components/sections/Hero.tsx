@@ -17,39 +17,42 @@ export function Hero({ content, site }: HeroProps) {
         size="wide"
         className="relative grid items-end gap-10 pt-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:grid-rows-1 lg:gap-6 lg:pt-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]"
       >
-        <div className="flex flex-col lg:self-center lg:pb-[14svh]">
-          <p className="enter font-display font-semibold text-lavender">
-            <span className="text-lg">{greeting} </span>
-            <span className="text-2xl font-medium text-accent">{name}</span>
+        <div className="flex flex-col lg:self-center lg:pb-[10svh]">
+          {/* One level per size: headline, then subtitle, then supporting text. */}
+          <p className="enter text-lg text-muted">
+            {greeting} <span className="font-semibold text-foreground">{name}</span>
           </p>
 
-          <div
-            className="enter mt-4 flex flex-col gap-3"
+          <h1
+            id="hero-heading"
+            className="enter mt-3 text-[clamp(3rem,min(6vw,11svh),5.5rem)] leading-[0.98] font-bold tracking-[-0.03em] text-foreground"
             style={{ "--enter-delay": "80ms" } as CSSProperties}
           >
-            <h1 id="hero-heading" className="text-display font-semibold text-foreground">
-              <span className="sr-only">{name}, </span>
-              {titleLines.map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
-            </h1>
-            <p className="font-display text-xl font-medium text-accent-soft">{subtitle}</p>
-          </div>
+            <span className="sr-only">{name}, </span>
+            {titleLines.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </h1>
 
           <p
-            className="enter mt-8 flex max-w-[26rem] gap-[1ch] font-mono text-sm leading-7 text-muted lg:mt-10"
+            className="enter mt-5 font-display text-xl font-medium text-foreground lg:text-2xl"
+            style={{ "--enter-delay": "120ms" } as CSSProperties}
+          >
+            {subtitle}
+          </p>
+
+          <p
+            className="enter mt-4 flex max-w-[30rem] gap-[1ch] font-mono text-[0.9375rem] leading-7 text-muted"
             style={{ "--enter-delay": "160ms" } as CSSProperties}
           >
-            <span aria-hidden="true" className="text-accent">
-              $
-            </span>
+            <span aria-hidden="true">$</span>
             <span className="text-balance">{tagline}</span>
           </p>
 
           <div
-            className="enter mt-6 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center"
+            className="enter mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center"
             style={{ "--enter-delay": "240ms" } as CSSProperties}
           >
             <ButtonLink href={workCta.href} className="group">
