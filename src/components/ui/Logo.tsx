@@ -13,7 +13,7 @@ export function Logo({ className }: LogoProps) {
       width={WORDMARK.width}
       height={WORDMARK.height}
       priority
-      className={cn("h-7 w-auto select-none", className)}
+      className={cn("h-5 w-auto select-none", className)}
     />
   );
 }
