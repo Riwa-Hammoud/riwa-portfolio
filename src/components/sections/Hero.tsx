@@ -70,7 +70,7 @@ export function Hero({ content, site }: HeroProps) {
                 className="size-4 transition-transform duration-300 ease-smooth motion-safe:group-hover:translate-x-1"
               />
             </ButtonLink>
-            <ButtonLink href={site.cvHref} download variant="ghost">
+            <ButtonLink href={site.cvHref} download variant="ghost" data-robot-celebrate>
               {cvLabel}
             </ButtonLink>
           </div>
