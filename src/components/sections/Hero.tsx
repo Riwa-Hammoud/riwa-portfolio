@@ -24,7 +24,7 @@ export function Hero({ content, site }: HeroProps) {
       />
       <Container
         size="wide"
-        className="relative grid items-end gap-10 pt-6 lg:grid-cols-2 lg:grid-rows-1 lg:gap-6 lg:pt-2 xl:grid-cols-[40rem_minmax(0,1fr)]"
+        className="relative grid items-end gap-6 pt-6 sm:gap-10 lg:grid-cols-2 lg:grid-rows-1 lg:gap-6 lg:pt-2 xl:grid-cols-[40rem_minmax(0,1fr)]"
       >
         <div className="relative z-10 flex flex-col px-2 sm:pr-0 sm:pl-[25px] lg:-mr-[33px] lg:ml-[33px] lg:self-center lg:pt-[7svh] lg:pl-0">
           <p className="enter text-base text-muted">
@@ -33,7 +33,7 @@ export function Hero({ content, site }: HeroProps) {
 
           <h1
             id="hero-heading"
-            className="enter mt-4 text-[length:min(2.375rem,calc((100vw_-_3rem)/8.8))] min-[640px]:text-[length:clamp(2.75rem,4.9vw,4.5rem)] leading-[1.1] font-semibold tracking-[-0.025em] text-foreground"
+            className="enter mt-3 text-[length:min(2.375rem,calc((100vw_-_3rem)/8.8))] leading-[1.1] font-semibold tracking-[-0.025em] text-foreground min-[640px]:text-[length:clamp(2.75rem,4.9vw,4.5rem)] sm:mt-4"
             style={{ "--enter-delay": "80ms" } as CSSProperties}
           >
             <span className="sr-only">{name}, </span>
@@ -45,7 +45,7 @@ export function Hero({ content, site }: HeroProps) {
           </h1>
 
           <p
-            className="enter mt-6 max-w-[34rem] text-lg leading-relaxed text-muted lg:text-xl"
+            className="enter mt-4 max-w-[34rem] text-lg leading-relaxed text-muted sm:mt-6 lg:text-xl"
             style={{ "--enter-delay": "160ms" } as CSSProperties}
           >
             {subtitle.map(({ text, highlight }) =>
@@ -60,7 +60,7 @@ export function Hero({ content, site }: HeroProps) {
           </p>
 
           <div
-            className="enter mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center"
+            className="enter mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
             style={{ "--enter-delay": "240ms" } as CSSProperties}
           >
             <ButtonLink href={workCta.href} className="group">
