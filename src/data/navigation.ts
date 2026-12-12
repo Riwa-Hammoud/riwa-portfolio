@@ -9,6 +9,6 @@ export const navItems: NavItem[] = [
 ];
 
 export const navCta: LinkItem = {
-  label: "Say Hello",
+  label: "Let's Connect",
   href: siteConfig.emailHref,
 };
