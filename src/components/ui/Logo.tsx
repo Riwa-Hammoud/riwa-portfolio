@@ -1,13 +1,19 @@
+import Image from "next/image";
 import { cn } from "@/lib/cn";
 import type { LogoProps } from "@/types";
 
-/** Text wordmark, so it follows the theme colours and stays sharp at any size. */
+const WORDMARK = { width: 384, height: 96 } as const;
+
+/** The white "riwa" wordmark, drawn for the dark theme. The file is 3x the displayed height. */
 export function Logo({ className }: LogoProps) {
   return (
-    <span
-      className={cn("font-display text-3xl font-bold tracking-tight text-foreground", className)}
-    >
-      Riwa<span className="text-accent">.</span>
-    </span>
+    <Image
+      src="/images/brand/riwa-wordmark.png"
+      alt="Riwa"
+      width={WORDMARK.width}
+      height={WORDMARK.height}
+      priority
+      className={cn("h-7 w-auto select-none", className)}
+    />
   );
 }
