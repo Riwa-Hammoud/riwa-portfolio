@@ -14,7 +14,7 @@ export const heroContent: HeroContent = {
   portrait: {
     src: "/images/riwa-portrait.png",
     alt: "Portrait of Riwa Hammoud",
-    width: 611,
-    height: 680,
+    width: 947,
+    height: 1056,
   },
 };
