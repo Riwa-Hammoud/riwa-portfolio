@@ -1,17 +1,17 @@
 import type { SeoContent } from "@/types";
 
 export const seoContent: SeoContent = {
-  title: "Riwa Hammoud, Software Engineer",
+  title: "Riwa Hammoud | Software Engineer",
   description:
-    "Riwa Hammoud is a backend engineer in Lebanon building scalable SaaS backends, clean APIs and infrastructure with PHP, Java, Spring Boot and Docker.",
+    "Hello! I'm Riwa Hammoud, software engineer in Lebanon specializing in backend development, building scalable SaaS, clean APIs and infrastructure.",
   keywords: [
     "Riwa Hammoud",
     "backend engineer",
+    "software engineer",
     "software engineer Lebanon",
     "SaaS backend developer",
     "API design",
     "system design",
-    "PHP",
     "Java",
     "Spring Boot",
     "PostgreSQL",
@@ -57,6 +57,5 @@ export const seoContent: SeoContent = {
   summary: [
     "Riwa Hammoud is a backend engineer based in Lebanon who specializes in backend architecture, clean APIs and infrastructure for SaaS platforms.",
     "She has 3+ years of experience and has worked on B2B and HealthTech products.",
-    "She works with PHP, Java, Spring Boot, PostgreSQL, MySQL, Docker and Nginx, and speaks Arabic, English and French.",
   ],
 };
