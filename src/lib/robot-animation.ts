@@ -181,7 +181,7 @@ export function startRobot(root: HTMLElement): () => void {
 
   const scheduleBlink = () => {
     timers.push(
-      gsap.delayedCall(rand(2.6, 6), () => {
+      gsap.delayedCall(rand(1.8, 4.2), () => {
         if (active && !celebrating) blink(Math.random() < 0.2);
         scheduleBlink();
       }),
@@ -267,10 +267,11 @@ export function startRobot(root: HTMLElement): () => void {
       .call(() => blink(), undefined, end + 0.35);
   };
 
-  const scheduleTyping = (firstDelay?: number) => {
+  const scheduleTyping = (firstDelay?: number, onLoad = false) => {
     timers.push(
       gsap.delayedCall(firstDelay ?? rand(16, 26), () => {
-        const pointerQuiet = performance.now() - pointer.lastMove > 2200;
+        // The very first run (on load) types even if a pointer is around, so the page opens with it.
+        const pointerQuiet = onLoad || performance.now() - pointer.lastMove > 2200;
         if (active && pointerQuiet && !celebrating && !typing && !poking) startTyping();
         scheduleTyping(typing ? undefined : pointerQuiet ? undefined : 3);
       }),
@@ -448,7 +449,7 @@ export function startRobot(root: HTMLElement): () => void {
 
   scheduleBlink();
   scheduleGlance();
-  scheduleTyping(rand(6, 9));
+  scheduleTyping(0.9, true);
 
   return () => {
     gsap.ticker.remove(render);
