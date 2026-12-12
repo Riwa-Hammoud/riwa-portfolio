@@ -9,6 +9,7 @@ import {
   ROBOT_FRAME,
   ROBOT_GLOW,
   ROBOT_ORIGINS,
+  ROBOT_SHADOW,
 } from "@/lib/robot-config";
 
 const LAYER = "pointer-events-none absolute inset-0 size-full select-none";
@@ -65,6 +66,21 @@ export function HeroRobot() {
 
   return (
     <div ref={rootRef} aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <div className="absolute" style={ROBOT_SHADOW.frame}>
+        <Image
+          data-robot="shadow"
+          src={ROBOT_SHADOW.src}
+          alt=""
+          width={ROBOT_SHADOW.crop.width}
+          height={ROBOT_SHADOW.crop.height}
+          sizes="(min-width: 1024px) 260px, 32vw"
+          unoptimized
+          draggable={false}
+          loading="eager"
+          className={`${LAYER} will-change-[opacity]`}
+        />
+      </div>
+
       <div className="absolute" style={ROBOT_FRAME}>
         <div
           data-robot="stack"
