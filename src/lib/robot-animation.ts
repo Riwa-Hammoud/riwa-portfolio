@@ -36,6 +36,7 @@ export function startRobot(root: HTMLElement): () => void {
   const eyeLeft = part(root, "eye-left");
   const eyeRight = part(root, "eye-right");
   const glow = part(root, "glow");
+  const shadow = part(root, "shadow");
   const celebrate = part(root, "celebrate");
   const confetti = Array.from(root.querySelectorAll<HTMLElement>('[data-robot="confetti"]'));
 
@@ -61,7 +62,7 @@ export function startRobot(root: HTMLElement): () => void {
   const pointer = { x: 0, y: 0, lastMove: -Infinity };
   // Smoothed output.
   const out = { ex: 0, ey: 0, hx: 0, hy: 0, hr: 0 };
-  const written = { stack: "", head: "", eyeLeft: "", eyeRight: "", glow: -1 };
+  const written = { stack: "", head: "", eyeLeft: "", eyeRight: "", glow: -1, shadow: -1 };
 
   let active = true;
   let typing: gsap.core.Timeline | null = null;
@@ -142,6 +143,11 @@ export function startRobot(root: HTMLElement): () => void {
     if (eyeT !== written.eyeLeft) {
       eyeLeft.style.transform = eyeRight.style.transform = written.eyeLeft = eyeT;
     }
+    // The shadow stays on the shoulder: it thins out while the robot is in the air.
+    const shadowOpacity = Math.max(0.3, 1 - Math.min(1, v.hop / 14) * 0.7);
+    if (shadowOpacity !== written.shadow) {
+      shadow.style.opacity = String((written.shadow = shadowOpacity));
+    }
     if (v.glow !== written.glow) glow.style.opacity = String((written.glow = v.glow));
   };
 
@@ -151,8 +157,11 @@ export function startRobot(root: HTMLElement): () => void {
 
   const blink = (double = false) => {
     const tl = gsap.timeline();
-    tl.to(v, { blink: 0.06, duration: 0.075, ease: "power2.in" })
-      .to(v, { blink: 1, duration: 0.12, ease: "power2.out" }, ">0.025");
+    tl.to(v, { blink: 0.06, duration: 0.075, ease: "power2.in" }).to(
+      v,
+      { blink: 1, duration: 0.12, ease: "power2.out" },
+      ">0.025",
+    );
     if (double) {
       tl.to(v, { blink: 0.06, duration: 0.07, ease: "power2.in" }, ">0.12").to(v, {
         blink: 1,
@@ -185,7 +194,11 @@ export function startRobot(root: HTMLElement): () => void {
               duration: 0.25,
               ease: "power2.out",
             })
-            .to(v, { glanceX: 0, glanceY: 0, duration: 0.35, ease: "power2.inOut" }, `>${rand(0.7, 1.4)}`);
+            .to(
+              v,
+              { glanceX: 0, glanceY: 0, duration: 0.35, ease: "power2.inOut" },
+              `>${rand(0.7, 1.4)}`,
+            );
         }
         scheduleGlance();
       }),
@@ -372,6 +385,7 @@ export function startRobot(root: HTMLElement): () => void {
     document.removeEventListener("click", onClick);
     for (const el of [stack, head, eyeLeft, eyeRight]) el.style.transform = "";
     glow.style.opacity = "0";
+    shadow.style.opacity = "";
     showPose(false);
   };
 }

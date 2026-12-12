@@ -18,6 +18,21 @@ export const ROBOT_FRAME = {
   height: `${((ROBOT_CROP.height / ROBOT_CANVAS.height) * 100).toFixed(3)}%`,
 } as const;
 
+/**
+ * Soft contact shadow on the shoulder, under the shoes and seat. It is a separate, larger crop
+ * of the same canvas (it reaches below the feet), already masked to the portrait.
+ */
+export const ROBOT_SHADOW = {
+  src: "/images/robot/shadow.webp",
+  crop: { x: 540, y: 430, width: 290, height: 210 },
+  frame: {
+    left: `${((540 / ROBOT_CANVAS.width) * 100).toFixed(3)}%`,
+    top: `${((430 / ROBOT_CANVAS.height) * 100).toFixed(3)}%`,
+    width: `${((290 / ROBOT_CANVAS.width) * 100).toFixed(3)}%`,
+    height: `${((210 / ROBOT_CANVAS.height) * 100).toFixed(3)}%`,
+  },
+} as const;
+
 /** Pivot points for each moving layer. */
 export const ROBOT_ORIGINS = {
   /** Base of the shoes, so a hop lifts the whole robot off the shoulder. */
