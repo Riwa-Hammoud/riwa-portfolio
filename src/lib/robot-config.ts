@@ -58,3 +58,19 @@ export const ROBOT_CONFETTI_ORIGIN = {
 } as const;
 
 export const CONFETTI_COUNT = 26;
+
+/** Clickable area over the robot (head and body), so a poke on the portrait itself does nothing. */
+export const ROBOT_HIT = {
+  left: `${((585 / ROBOT_CANVAS.width) * 100).toFixed(3)}%`,
+  top: `${((250 / ROBOT_CANVAS.height) * 100).toFixed(3)}%`,
+  width: `${((215 / ROBOT_CANVAS.width) * 100).toFixed(3)}%`,
+  height: `${((340 / ROBOT_CANVAS.height) * 100).toFixed(3)}%`,
+} as const;
+
+/** Where hearts leave from: just above the head. */
+export const ROBOT_HEART_ORIGIN = {
+  left: `${((705 / ROBOT_CANVAS.width) * 100).toFixed(3)}%`,
+  top: `${((262 / ROBOT_CANVAS.height) * 100).toFixed(3)}%`,
+} as const;
+
+export const HEART_COUNT = 3;

@@ -4,7 +4,7 @@ import { ROBOT_CANVAS } from "./robot-config";
 /**
  * Animation for the robot layers in HeroRobot.
  *
- * Design: GSAP tweens plain number objects (blink, typing, hop), and one ticker callback
+ * Design: GSAP tweens plain number objects (blink, typing, hop, poke), and one ticker callback
  * blends them with the pointer, smooths the result and writes `transform` on at most five
  * elements per frame. Only transforms and opacity change, so the layers stay on the
  * compositor and nothing repaints. Offsets are written in cqw, so they scale with the
@@ -37,6 +37,8 @@ export function startRobot(root: HTMLElement): () => void {
   const eyeRight = part(root, "eye-right");
   const glow = part(root, "glow");
   const shadow = part(root, "shadow");
+  const hit = part(root, "hit");
+  const hearts = Array.from(root.querySelectorAll<SVGElement>('[data-robot="heart"]'));
   const celebrate = part(root, "celebrate");
   const confetti = Array.from(root.querySelectorAll<HTMLElement>('[data-robot="confetti"]'));
 
@@ -56,6 +58,10 @@ export function startRobot(root: HTMLElement): () => void {
     hop: 0, // source pixels above the shoulder
     rock: 0, // degrees
     squash: 0, // 0..1
+    grow: 0, // eyes widen when poked
+    squint: 0, // eyes narrow into a smile
+    wiggle: 0, // degrees, a giggle
+    poke: 0, // head recoil, source pixels
   };
 
   // Pointer, in -1..1 relative to the robot.
@@ -128,15 +134,17 @@ export function startRobot(root: HTMLElement): () => void {
 
     // A slow breath, switched off while typing so the head is steady.
     const breath = Math.sin(now * ((Math.PI * 2) / 4.4)) * (1 - v.look);
-    const headRotate = out.hr + v.nod + breath * 0.12;
-    const headY = out.hy + v.nodY + v.tap + breath * 0.7;
+    const headRotate = out.hr + v.nod + v.wiggle + breath * 0.12;
+    const headY = out.hy + v.nodY + v.tap + v.poke + breath * 0.7;
 
     // Eyes narrow a little toward the side they look at, which reads as depth.
     const squeeze = 1 - 0.07 * Math.min(1, Math.abs(out.ex) / EYE_RANGE.x);
 
     const stackT = `translate3d(0, ${px(-v.hop)}, 0) rotate(${v.rock.toFixed(3)}deg) scale(${(1 + v.squash * 0.025).toFixed(4)}, ${(1 - v.squash * 0.04).toFixed(4)})`;
     const headT = `translate3d(${px(out.hx)}, ${px(headY)}, 0) rotate(${headRotate.toFixed(3)}deg)`;
-    const eyeT = `translate3d(${px(out.ex)}, ${px(out.ey)}, 0) scale(${squeeze.toFixed(4)}, ${v.blink.toFixed(4)})`;
+    const widen = 1 + v.grow * 0.2;
+    const eyeSy = v.blink * widen * (1 - v.squint * 0.55);
+    const eyeT = `translate3d(${px(out.ex)}, ${px(out.ey)}, 0) scale(${(squeeze * widen).toFixed(4)}, ${eyeSy.toFixed(4)})`;
 
     if (stackT !== written.stack) stack.style.transform = written.stack = stackT;
     if (headT !== written.head) head.style.transform = written.head = headT;
@@ -263,7 +271,7 @@ export function startRobot(root: HTMLElement): () => void {
     timers.push(
       gsap.delayedCall(firstDelay ?? rand(16, 26), () => {
         const pointerQuiet = performance.now() - pointer.lastMove > 2200;
-        if (active && pointerQuiet && !celebrating && !typing) startTyping();
+        if (active && pointerQuiet && !celebrating && !typing && !poking) startTyping();
         scheduleTyping(typing ? undefined : pointerQuiet ? undefined : 3);
       }),
     );
@@ -335,6 +343,75 @@ export function startRobot(root: HTMLElement): () => void {
       .to(v, { squash: 0, duration: 0.2, ease: "power2.out" });
   };
 
+  // ---- A poke: the robot reacts when someone clicks it ---------------------------------
+
+  const pokes: number[] = [];
+  let poking: gsap.core.Timeline | null = null;
+
+  const floatHearts = (count: number, scale: number) => {
+    hearts.slice(0, count).forEach((el, i) => {
+      const side = i === 1 ? 0 : i === 0 ? -1 : 1;
+      gsap.killTweensOf(el);
+      gsap.set(el, { x: side * 6, y: 0, rotation: side * 8, scale: 0.4, opacity: 0 });
+      const tl = gsap.timeline({ delay: 0.1 + i * 0.12 });
+      tl.to(el, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2)" }, 0)
+        .to(
+          el,
+          {
+            y: -(46 + i * 10) * scale,
+            x: side * rand(14, 24) * scale,
+            rotation: side * rand(10, 22),
+            duration: 1.1,
+            ease: "power1.out",
+          },
+          0,
+        )
+        .to(el, { opacity: 0, duration: 0.4, ease: "none" }, 0.7);
+    });
+  };
+
+  const poke = () => {
+    if (celebrating || !active) return;
+    if (typing) endTyping();
+    const now = performance.now();
+    pokes.push(now);
+    while (pokes.length && now - pokes[0]! > 2500) pokes.shift();
+    // Poke it again and again and it gets more excited.
+    const excitement = Math.min(1, (pokes.length - 1) / 3);
+    const dir = pokes.length % 2 === 0 ? -1 : 1;
+    const scale = clamp(rect.width / 190, 0.7, 1.7);
+
+    poking?.kill();
+    gsap.killTweensOf(v, "grow,squint,wiggle,poke");
+    Object.assign(v, { grow: 0, squint: 0, wiggle: 0, poke: 0 });
+    rect = stack.getBoundingClientRect();
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        poking = null;
+      },
+    });
+    poking = tl;
+
+    // Surprise: eyes open wide and the head tips back a touch. The body stays put.
+    tl.to(v, { grow: 1, poke: -1.6, wiggle: dir * -1.6, duration: 0.16, ease: "power2.out" });
+
+    // Giggle: eyes squint into a smile and the head wobbles side to side.
+    const wobble = 2.4 + excitement * 1.4;
+    tl.to(v, { grow: 0, squint: 1, poke: 0, duration: 0.18, ease: "power2.out" }, 0.3)
+      .to(v, { wiggle: dir * wobble, duration: 0.1, ease: "sine.inOut" }, 0.3)
+      .to(
+        v,
+        { wiggle: -dir * wobble, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 3 },
+        ">",
+      )
+      .to(v, { wiggle: 0, duration: 0.14, ease: "sine.out" }, ">")
+      .to(v, { squint: 0, duration: 0.25, ease: "power2.inOut" }, ">0.1")
+      .call(() => blink(), undefined, "<0.15");
+
+    tl.call(() => floatHearts(excitement > 0.5 ? 3 : 2, scale), undefined, 0.28);
+  };
+
   const onClick = (event: MouseEvent) => {
     const target = event.target;
     if (target instanceof Element && target.closest("[data-robot-celebrate]")) startCelebration();
@@ -360,6 +437,9 @@ export function startRobot(root: HTMLElement): () => void {
   }
   window.addEventListener("scroll", markRectDirty, { passive: true });
   document.addEventListener("click", onClick);
+  hit.style.pointerEvents = "auto";
+  hit.style.cursor = "pointer";
+  hit.addEventListener("click", poke);
   gsap.ticker.add(render);
 
   // Decode the celebrating pose now so the swap never hitches.
@@ -383,6 +463,11 @@ export function startRobot(root: HTMLElement): () => void {
     document.documentElement.removeEventListener("pointerleave", onPointerLeave);
     window.removeEventListener("scroll", markRectDirty);
     document.removeEventListener("click", onClick);
+    hit.removeEventListener("click", poke);
+    hit.style.pointerEvents = "";
+    hit.style.cursor = "";
+    poking?.kill();
+    gsap.killTweensOf(hearts);
     for (const el of [stack, head, eyeLeft, eyeRight]) el.style.transform = "";
     glow.style.opacity = "0";
     shadow.style.opacity = "";
