@@ -26,14 +26,14 @@ export function Hero({ content, site }: HeroProps) {
         size="wide"
         className="relative grid items-end gap-10 pt-6 lg:grid-cols-2 lg:grid-rows-1 lg:gap-6 lg:pt-2 xl:grid-cols-[40rem_minmax(0,1fr)]"
       >
-        <div className="relative z-10 flex flex-col pl-[25px] lg:-mr-[33px] lg:ml-[33px] lg:self-center lg:pt-[7svh] lg:pl-0">
+        <div className="relative z-10 flex flex-col pl-0 sm:pl-[25px] lg:-mr-[33px] lg:ml-[33px] lg:self-center lg:pt-[7svh] lg:pl-0">
           <p className="enter text-base text-muted">
             {greeting} <span className="font-medium text-foreground">{name}</span>
           </p>
 
           <h1
             id="hero-heading"
-            className="enter mt-4 text-[clamp(2.75rem,4.9vw,4.5rem)] leading-[1.1] font-semibold tracking-[-0.025em] text-foreground"
+            className="enter mt-4 text-[length:min(2.75rem,calc((100vw_-_2rem)/8.8))] min-[640px]:text-[length:clamp(2.75rem,4.9vw,4.5rem)] leading-[1.1] font-semibold tracking-[-0.025em] text-foreground"
             style={{ "--enter-delay": "80ms" } as CSSProperties}
           >
             <span className="sr-only">{name}, </span>
