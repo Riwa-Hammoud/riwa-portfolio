@@ -339,29 +339,6 @@
   }
 }
 
-/* About mascot: a greeting wave and an occasional blink. */
-@keyframes mascot-wave {
-  20%,
-  60% {
-    rotate: 7deg;
-  }
-  40%,
-  80% {
-    rotate: -5deg;
-  }
-}
-
-@keyframes mascot-blink {
-  0%,
-  94%,
-  100% {
-    scale: 1 1;
-  }
-  97% {
-    scale: 1 0.1;
-  }
-}
-
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -405,18 +382,5 @@
   }
   [data-reveal] .reveal-item:nth-child(4) {
     --reveal-delay: 270ms;
-  }
-
-  /* The pivot sits inside the body, so the shoulder never comes apart. */
-  .mascot-arm {
-    transform-origin: 63.6% 50.5%;
-  }
-
-  .mascot[data-waving] .mascot-arm {
-    animation: mascot-wave 1.4s ease-in-out;
-  }
-
-  .mascot-eye {
-    animation: mascot-blink 5s ease-in-out infinite;
   }
 }

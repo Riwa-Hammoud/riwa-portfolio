@@ -12,10 +12,21 @@ export const statsContent: StatsContent = {
 export const aboutContent: AboutContent = {
   title: "About",
   lead: "What I enjoy most is the thinking behind software.",
-  story: [
-    "It started with “informatique” class at school: a bit of Python, binary and AI research, and I was sure I wanted to code. A course came next, then a university degree, where I also grew to love the business side.",
-    "Every project I've built since started with a real problem, and I see it through from planning to delivery. Deployment was my bottleneck, so I learned it. Now I'm building my own SaaS, launching soon.",
-    "In a few years, I want to lead a team and grow that SaaS, so my ideas make an impact instead of staying on my laptop.",
+  intro:
+    "Every project I've built started with a real problem, and I see it through from planning to delivery.",
+  chapters: [
+    {
+      title: "How it started",
+      text: "An “informatique” class at school, with a bit of Python, binary and AI research. A course came next, then a university degree, where I also grew to love the business side.",
+    },
+    {
+      title: "What I'm doing",
+      text: "Deployment was my bottleneck, so I learned it. Now I'm building my own SaaS, launching soon.",
+    },
+    {
+      title: "Where I'm going",
+      text: "I want to lead a team and grow that SaaS, so my ideas make an impact instead of staying on my laptop.",
+    },
   ],
   contactLabel: "Say Hello",
 };

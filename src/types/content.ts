@@ -69,7 +69,8 @@ export interface Stat {
 export interface AboutContent {
   title: string;
   lead: string;
-  story: string[];
+  intro: string;
+  chapters: { title: string; text: string }[];
   contactLabel: string;
 }
 
