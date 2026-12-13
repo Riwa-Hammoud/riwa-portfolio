@@ -17,8 +17,8 @@ export const projectsContent: ProjectsContent = {
       description:
         "Specialist-discovery platform I am co-founding. I build its Spring Boot backend, while my co-founder owns the frontend.",
       image: {
-        src: "/images/projects/nemouw.svg",
-        alt: "Nemouw project cover with a network of connected nodes",
+        src: "/images/projects/nemouw.png",
+        alt: "Nemouw project cover",
       },
       tech: ["java", "spring", "postgresql", "docker"],
       study: nemouwStudy,
@@ -29,8 +29,8 @@ export const projectsContent: ProjectsContent = {
       description:
         "SaaS platform that turns user profiles into business-ready landing pages. I built and maintained its backend APIs at Codendot, serving nearly 500 customers.",
       image: {
-        src: "/images/projects/linfolio.svg",
-        alt: "Linfolio project cover with profile page blocks",
+        src: "/images/projects/linfolio.png",
+        alt: "Linfolio project cover",
       },
       tech: [],
       study: linfolioStudy,
