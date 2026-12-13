@@ -14,11 +14,11 @@ export function Stats({ content }: StatsProps) {
               key={stat.value}
               className="reveal-item rounded-card border border-border bg-card p-5"
             >
-              <p className="font-display text-2xl font-semibold text-accent-soft lg:text-3xl">
+              <p className="font-display text-2xl leading-tight font-semibold text-foreground lg:text-3xl">
                 {stat.value}
               </p>
-              <p className="font-medium text-foreground">{stat.label}</p>
-              <p className="mt-3 text-sm text-muted">{stat.detail}</p>
+              <p className="mt-1 text-sm font-medium text-accent-soft">{stat.label}</p>
+              <p className="mt-4 text-sm leading-normal text-muted">{stat.detail}</p>
             </li>
           ))}
         </ul>

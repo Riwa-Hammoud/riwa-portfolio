@@ -23,7 +23,7 @@ export const statsContent: StatsContent = {
 
 export const aboutContent: AboutContent = {
   title: "About",
-  lead: "What I enjoy most is the thinking behind software.",
+  lead: "I think my favorite part of software is figuring out what should exist in the first place.",
   story: [
     "I loved the “informatique” class that everyone else at school hated. We learned some simple Python, binary and AI research there, and that's when I knew I wanted to code. I took a course, then went to university, where I found out I love the business side too and started dreaming about bringing my own projects to life.",
     "Since then, every project I've built has started with a real problem I wanted to solve, and I've taken it from planning to delivery. Deploying was where I got stuck, so I dived in and learned it. Now I'm planning and building my own SaaS, Nemouw, launching soon.",
