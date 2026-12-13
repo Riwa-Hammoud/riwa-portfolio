@@ -10,7 +10,7 @@ export function Stats({ content }: StatsProps) {
         <li
           key={stat.value}
           /* The same glass as the navbar. */
-          className="reveal-item flex flex-col gap-2 rounded-2xl border border-white/8 bg-white/[0.025] px-6 py-8"
+          className="reveal-item flex flex-col gap-2 rounded-2xl border border-white/8 bg-linear-to-b from-[#1c1b24] to-[#121217] px-6 py-8 shadow-[inset_0_1px_0_rgb(255_255_255/0.09),0_16px_32px_-16px_rgb(0_0_0/0.8)]"
         >
           <p className="font-display text-3xl leading-tight font-semibold text-foreground md:text-xl lg:text-2xl xl:text-4xl">
             {stat.value}
