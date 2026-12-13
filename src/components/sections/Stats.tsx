@@ -13,7 +13,7 @@ export function Stats({ content }: StatsProps) {
             <li
               key={stat.value}
               /* The same glass as the navbar. */
-              className="reveal-item flex flex-col items-center justify-center gap-2 rounded-2xl border border-glass-border bg-glass px-4 py-7 text-center shadow-glass backdrop-blur-xl backdrop-saturate-150"
+              className="reveal-item flex flex-col items-center justify-center gap-2 rounded-2xl border border-glass-border bg-glass px-4 py-12 text-center shadow-glass backdrop-blur-xl backdrop-saturate-150"
             >
               <p className="font-display text-3xl leading-tight font-semibold text-foreground md:text-2xl lg:text-4xl">
                 {stat.value}
