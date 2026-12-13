@@ -16,7 +16,7 @@ export function About({ content, stats, site }: AboutProps) {
     <Section id="about" aria-labelledby="about-heading">
       <Container
         size="content"
-        className="grid items-center gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20"
+        className="grid items-center gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-end lg:gap-20"
       >
         <div className="reveal-item mx-auto w-44 md:w-full md:max-w-xs">
           <Image
