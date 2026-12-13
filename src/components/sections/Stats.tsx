@@ -1,19 +1,7 @@
 import { Container } from "@/components/ui/Container";
+import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import type { StatsProps } from "@/types";
-
-/** Tints the joining symbols (`+`, `&`) so each figure has one point of colour. */
-function accentSymbols(value: string) {
-  return value.split(/([+&])/).map((part, index) =>
-    index % 2 ? (
-      <span key={index} className="text-accent-soft">
-        {part}
-      </span>
-    ) : (
-      part
-    ),
-  );
-}
 
 export function Stats({ content }: StatsProps) {
   const { label, items } = content;
@@ -21,22 +9,24 @@ export function Stats({ content }: StatsProps) {
   return (
     <Section aria-label={label}>
       <Container size="content">
-        <dl className="glow-outline reveal-item grid rounded-3xl bg-card/40 md:grid-cols-[1fr_1fr_1.5fr]">
+        <ul className="grid gap-4 md:grid-cols-3 lg:gap-6">
           {items.map((stat) => (
-            <div
+            <li
               key={stat.label}
-              className="flex flex-col gap-3 border-border px-8 py-7 not-first:border-t md:not-first:border-t-0 md:not-first:border-l"
+              className="glow-outline reveal-item flex flex-col items-start gap-8 rounded-3xl bg-linear-to-b from-primary/12 to-card/40 to-70% p-6 lg:p-8"
             >
-              <dt className="flex items-center gap-3 text-xs font-medium tracking-[0.18em] text-muted uppercase">
-                <span aria-hidden="true" className="h-px w-6 bg-accent-soft" />
-                {stat.label}
-              </dt>
-              <dd className="font-display text-4xl font-semibold tracking-tight text-foreground lg:text-5xl">
-                {accentSymbols(stat.value)}
-              </dd>
-            </div>
+              <span className="flex size-12 items-center justify-center rounded-2xl border border-primary/30 bg-primary/15 text-accent-soft">
+                <Icon name={stat.icon} className="size-6" />
+              </span>
+              <p className="flex flex-col-reverse gap-1">
+                <span className="font-display text-3xl font-semibold text-foreground md:text-2xl lg:text-4xl">
+                  {stat.value}
+                </span>
+                <span className="text-sm text-muted">{stat.label}</span>
+              </p>
+            </li>
           ))}
-        </dl>
+        </ul>
       </Container>
     </Section>
   );

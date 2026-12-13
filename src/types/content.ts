@@ -64,13 +64,13 @@ export interface TextSegment {
 export interface Stat {
   value: string;
   label: string;
+  icon: Extract<IconName, "briefcase" | "layers" | "building">;
 }
 
 export interface AboutContent {
   title: string;
   lead: string;
-  intro: string;
-  chapters: { title: string; text: string }[];
+  story: string[];
   contactLabel: string;
 }
 

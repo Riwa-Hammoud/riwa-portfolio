@@ -19,6 +19,9 @@ export const ICON_CLASSES: Record<IconName, string> = {
   menu: "icon-[lucide--menu]",
   mail: "icon-[lucide--mail]",
   close: "icon-[lucide--x]",
+  briefcase: "icon-[lucide--briefcase-business]",
+  layers: "icon-[lucide--layers]",
+  building: "icon-[lucide--building-2]",
 
   // Social (mdi)
   email: "icon-[mdi--email]",
