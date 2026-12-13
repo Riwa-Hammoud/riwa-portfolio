@@ -11,17 +11,14 @@ export function Stats({ content }: StatsProps) {
         <ul className="grid gap-3 md:grid-cols-3 lg:gap-4">
           {items.map((stat) => (
             <li
-              key={stat.path}
-              className="reveal-item rounded-2xl border border-primary/30 bg-primary/10 px-5 py-4"
+              key={stat.value}
+              className="reveal-item rounded-card border border-border bg-card p-5"
             >
-              <p aria-hidden="true" className="font-mono text-xs text-accent-soft">
-                {stat.path}
-              </p>
-              <p className="mt-3 font-display text-2xl font-semibold text-accent-soft lg:text-3xl">
+              <p className="font-display text-2xl font-semibold text-accent-soft lg:text-3xl">
                 {stat.value}
               </p>
               <p className="font-medium text-foreground">{stat.label}</p>
-              <p className="mt-2 text-sm text-muted">{stat.detail}</p>
+              <p className="mt-3 text-sm text-muted">{stat.detail}</p>
             </li>
           ))}
         </ul>
