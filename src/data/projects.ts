@@ -41,7 +41,7 @@ export const projectsContent: ProjectsContent = {
       description:
         "AI platform that matches surplus restaurant food with charities to cut food waste. I built the donor and recipient data model and the matching logic in Django, lifting model accuracy from 30% to 88%.",
       image: {
-        src: "/images/projects/foodbridge.svg",
+        src: "/images/projects/foodbridge.png",
         alt: "FoodBridge project cover with a bridge over a river",
       },
       tech: ["django", "python"],
@@ -53,7 +53,7 @@ export const projectsContent: ProjectsContent = {
       description:
         "Networking app that connects job seekers with employers. As backend team lead I designed the API schema, built the REST endpoints and implemented authentication end to end on Node.js and MongoDB.",
       image: {
-        src: "/images/projects/wasta.svg",
+        src: "/images/projects/wasta.jpeg",
         alt: "Wasta project cover with connected profile cards",
       },
       tech: ["nodejs", "mongodb"],
@@ -65,7 +65,7 @@ export const projectsContent: ProjectsContent = {
       description:
         "RAG dietary chatbot with personalized recommendations, built as the final project of the Zaka AI training. I prepared 100K+ recipe records and fine-tuned the models under GPU limits.",
       image: {
-        src: "/images/projects/wajbati.svg",
+        src: "/images/projects/wajbati.jpg",
         alt: "Wajbati project cover with chat bubbles",
       },
       tech: ["python", "huggingFace"],

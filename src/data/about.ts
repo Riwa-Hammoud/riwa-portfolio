@@ -11,11 +11,11 @@ export const statsContent: StatsContent = {
 
 export const aboutContent: AboutContent = {
   title: "About",
-  lead: "More than writing code, I enjoy all the thinking behind building software.",
+  lead: "It starts with a problem...",
   story: [
-    "I was passionate about the “informatique” class everyone hated in school. We learned some simple Python and binary, and I even did some AI research. That's when I was sure I wanted to learn software. I started with a course, then my university degree, where I discovered my love for the business side too and dreamt of bringing my own projects to life.",
-    "Since day one, what I've enjoyed most about building is more than writing code, it's all the thinking behind building software. So every project I've built ever since had its idea come from a real problem I wanted to solve, from planning till delivering. My bottleneck was deploying, so I started diving into it, learned it, and now I'm planning and building my own SaaS, Nemouw, launching soon.",
-    "In a few years, I dream of becoming a team lead and improving my SaaS further. I want to have impact instead of keeping my ideas and projects on my laptop. Some problems can't be solved on the ground, but software solutions can help solve the problem, or part of it, digitally.",
+    "I was passionate about the \"informatique\" class everyone hated in school. We learned some basic Python and binary. That's when I knew I wanted to pursue software. I studied Computer Science at university, where I also discovered my interest in the business side.",
+    "What I've enjoyed most since day one is the thinking behind building software, not just writing code. Every project I've built started with a real problem I wanted to solve. When deployment became my bottleneck, I decided to learn that too. Now, I'm building my own SaaS, Nemouw, which is getting ready to launch.",
+    "In a few years, I hope to become a team lead and keep growing Nemouw. I want to see my ideas and projects make an impact beyond my laptop. Some problems are difficult to solve on the ground, but software can help tackle them, or at least part of them, digitally.",
   ],
   contactLabel: "Say Hello",
 };

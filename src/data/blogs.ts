@@ -14,7 +14,7 @@ export const blogsContent: BlogsContent = {
       description:
         "I took university students from a laptop to Docker, a server, a domain and HTTPS, one stage at a time.",
       image: {
-        src: "/images/blog/hazel-coffee.svg",
+        src: "/images/blog/hazel-coffee.jpeg",
         alt: "Cover illustration with steps climbing from a laptop to a secured server",
       },
       publishedAt: "2026-12-02",
@@ -64,7 +64,7 @@ export const blogsContent: BlogsContent = {
       description:
         "Debugging a Docker build that overloaded a droplet, then moving the build to GitHub Actions and GHCR.",
       image: {
-        src: "/images/blog/deployment.svg",
+        src: "/images/blog/deployment.png",
         alt: "Cover illustration with stacked container boxes",
       },
       publishedAt: "2026-05-13",
