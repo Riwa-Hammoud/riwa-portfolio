@@ -4,7 +4,6 @@ import { Blogs } from "@/components/sections/Blogs";
 import { Career } from "@/components/sections/Career";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
-import { Stats } from "@/components/sections/Stats";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
 import { aboutContent, statsContent } from "@/data/about";
@@ -22,10 +21,7 @@ export default function HomePage() {
       <PageShell mainClassName="flex flex-col gap-section">
         <Hero content={heroContent} site={siteConfig} />
         <Reveal>
-          <Stats content={statsContent} />
-        </Reveal>
-        <Reveal>
-          <About content={aboutContent} site={siteConfig} />
+          <About content={aboutContent} stats={statsContent} site={siteConfig} />
         </Reveal>
         <Reveal>
           <Career content={careerContent} />

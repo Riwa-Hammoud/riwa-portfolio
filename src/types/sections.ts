@@ -41,6 +41,7 @@ export interface StatsProps {
 
 export interface AboutProps {
   content: AboutContent;
+  stats: StatsContent;
   site: SiteConfig;
 }
 

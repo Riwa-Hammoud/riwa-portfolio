@@ -5,8 +5,9 @@ import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import type { AboutProps } from "@/types";
+import { Stats } from "./Stats";
 
-export function About({ content, site }: AboutProps) {
+export function About({ content, stats, site }: AboutProps) {
   const { title, lead, story, contactLabel } = content;
   /* The button already sends an email, so the email icon would repeat it. */
   const profiles = site.socialLinks.filter((link) => link.platform !== "email");
@@ -52,6 +53,10 @@ export function About({ content, site }: AboutProps) {
             <SocialLinks links={profiles} />
           </div>
         </div>
+      </Container>
+
+      <Container size="content" className="mt-12">
+        <Stats content={stats} />
       </Container>
     </Section>
   );
