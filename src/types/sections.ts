@@ -8,12 +8,12 @@ import type {
   HeroContent,
   ImageAsset,
   LinkItem,
-  MarqueeContent,
   NavItem,
   BlogPost,
   Project,
   ProjectsContent,
   SiteConfig,
+  StatsContent,
 } from "./content";
 
 export interface NavbarProps {
@@ -35,12 +35,13 @@ export interface HeroVisualProps {
   portrait: ImageAsset;
 }
 
-export interface TagMarqueeProps {
-  content: MarqueeContent;
+export interface StatsProps {
+  content: StatsContent;
 }
 
 export interface AboutProps {
   content: AboutContent;
+  site: SiteConfig;
 }
 
 export interface CareerProps {

@@ -339,18 +339,26 @@
   }
 }
 
-@keyframes marquee-left {
-  to {
-    translate: -33.3333% 0;
+/* About mascot: a greeting wave and an occasional blink. */
+@keyframes mascot-wave {
+  20%,
+  60% {
+    rotate: 9deg;
+  }
+  40%,
+  80% {
+    rotate: -5deg;
   }
 }
 
-@keyframes marquee-right {
-  from {
-    translate: -33.3333% 0;
+@keyframes mascot-blink {
+  0%,
+  94%,
+  100% {
+    scale: 1 1;
   }
-  to {
-    translate: 0 0;
+  97% {
+    scale: 1 0.1;
   }
 }
 
@@ -399,13 +407,20 @@
     --reveal-delay: 270ms;
   }
 
-  /* Marquee: each row holds three identical copies, so one copy is a third of the track. */
-  .marquee-track {
-    animation: var(--marquee-name, marquee-left) var(--marquee-duration, 60s) linear infinite;
+  [data-revealed] .mascot-wave {
+    animation: mascot-wave 1.8s ease-in-out 500ms 2;
   }
 
-  .marquee:hover .marquee-track,
-  .marquee:focus-within .marquee-track {
-    animation-play-state: paused;
+  .mascot:hover .mascot-wave-again {
+    animation: mascot-wave 1.8s ease-in-out;
+  }
+
+  .mascot-wave,
+  .mascot-wave-again {
+    transform-origin: 65% 50.5%;
+  }
+
+  .mascot-eye {
+    animation: mascot-blink 5s ease-in-out infinite;
   }
 }

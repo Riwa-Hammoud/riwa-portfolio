@@ -54,23 +54,6 @@ export interface HeroContent {
   portrait: ImageAsset;
 }
 
-/* ---------- Tag marquee ---------- */
-
-export interface MarqueeRowConfig {
-  /** Index of the tag the row starts with. */
-  startAt: number;
-  /** Seconds for one full loop. Larger is slower. */
-  duration: number;
-  /** Direction the row travels. */
-  direction: "left" | "right";
-}
-
-export interface MarqueeContent {
-  label: string;
-  tags: string[];
-  rows: MarqueeRowConfig[];
-}
-
 /* ---------- About ---------- */
 
 export interface TextSegment {
@@ -85,7 +68,13 @@ export interface Stat {
 
 export interface AboutContent {
   statement: TextSegment[];
-  stats: Stat[];
+  story: string[];
+  contactLabel: string;
+}
+
+export interface StatsContent {
+  label: string;
+  items: Stat[];
 }
 
 /* ---------- Career ---------- */
