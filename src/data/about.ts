@@ -10,17 +10,12 @@ export const statsContent: StatsContent = {
 };
 
 export const aboutContent: AboutContent = {
-  statement: [
-    { text: "I build the backend of " },
-    { text: "multi-tenant SaaS", highlight: true },
-    {
-      text: " products: data models, APIs, authentication, and the infrastructure that gets them to production.",
-    },
-  ],
+  title: "About",
+  lead: "What I enjoy most is the thinking behind software.",
   story: [
-    "I was passionate about my “informatique” class at school, where we learned some Python, binary and AI research. That's when I knew I wanted to learn to code. I started with a course, then went on to a university degree, where I also discovered a love for the business side and dreamt of bringing my own projects to life.",
-    "Since day one, what I've enjoyed most is more than writing code: it's all the thinking behind building software. Every project I've built since started from a real problem I wanted to solve, from planning to delivery. Deployment was my bottleneck, so I dived in and learned it, and now I'm planning and building my own SaaS, launching soon.",
-    "In a few years, I dream of becoming a team lead and taking my SaaS further. I want to have an impact instead of keeping my ideas and projects on my laptop. Not every problem can be solved on the ground, but software can help solve it, or part of it, digitally.",
+    "It started with “informatique” class at school: a bit of Python, binary and AI research, and I was sure I wanted to code. A course came next, then a university degree, where I also grew to love the business side.",
+    "Every project I've built since started with a real problem, and I see it through from planning to delivery. Deployment was my bottleneck, so I learned it. Now I'm building my own SaaS, launching soon.",
+    "In a few years, I want to lead a team and grow that SaaS, so my ideas make an impact instead of staying on my laptop.",
   ],
   contactLabel: "Say Hello",
 };

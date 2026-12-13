@@ -343,7 +343,7 @@
 @keyframes mascot-wave {
   20%,
   60% {
-    rotate: 9deg;
+    rotate: 7deg;
   }
   40%,
   80% {
@@ -407,17 +407,13 @@
     --reveal-delay: 270ms;
   }
 
-  [data-revealed] .mascot-wave {
-    animation: mascot-wave 1.8s ease-in-out 500ms 2;
+  /* The pivot sits inside the body, so the shoulder never comes apart. */
+  .mascot-arm {
+    transform-origin: 63.6% 50.5%;
   }
 
-  .mascot:hover .mascot-wave-again {
-    animation: mascot-wave 1.8s ease-in-out;
-  }
-
-  .mascot-wave,
-  .mascot-wave-again {
-    transform-origin: 65% 50.5%;
+  .mascot[data-waving] .mascot-arm {
+    animation: mascot-wave 1.4s ease-in-out;
   }
 
   .mascot-eye {

@@ -6,7 +6,7 @@ export const heroContent: HeroContent = {
   titleLines: ["Software Engineer"],
   subtitle: [
     {
-      text: "I specialize in backend engineering and infrastructure, building multi-tenant SaaS platforms from database architecture to production deployment.",
+      text: "I build the backend of multi-tenant SaaS products: data models, APIs, authentication, and the infrastructure that gets them to production.",
     },
   ],
   workCta: { label: "View my work", href: "/#projects" },

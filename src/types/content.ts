@@ -67,7 +67,8 @@ export interface Stat {
 }
 
 export interface AboutContent {
-  statement: TextSegment[];
+  title: string;
+  lead: string;
   story: string[];
   contactLabel: string;
 }
