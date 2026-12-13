@@ -64,8 +64,7 @@ export interface TextSegment {
 export interface Stat {
   value: string;
   label: string;
-  /** The steps drawn along the foot of the card, in order. */
-  track: { name: string; note?: string }[];
+  detail: string;
 }
 
 export interface AboutContent {
