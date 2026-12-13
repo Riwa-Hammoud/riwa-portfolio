@@ -13,9 +13,6 @@ export type IconName =
   | "menu"
   | "mail"
   | "close"
-  | "briefcase"
-  | "layers"
-  | "building"
   // Social
   | "email"
   | "linkedin"

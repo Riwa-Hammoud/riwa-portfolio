@@ -64,7 +64,6 @@ export interface TextSegment {
 export interface Stat {
   value: string;
   label: string;
-  icon: Extract<IconName, "briefcase" | "layers" | "building">;
 }
 
 export interface AboutContent {

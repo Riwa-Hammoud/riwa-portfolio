@@ -35,7 +35,7 @@ export function About({ content, site }: AboutProps) {
           >
             {title}
           </h2>
-          <p className="mt-4 text-3xl leading-tight font-semibold text-balance text-foreground lg:text-5xl">
+          <p className="mt-4 text-2xl leading-snug font-semibold text-balance text-foreground lg:text-4xl">
             {lead}
           </p>
           <div className="mt-6 flex max-w-[38rem] flex-col gap-4 leading-relaxed text-muted">
