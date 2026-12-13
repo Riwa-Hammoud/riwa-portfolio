@@ -10,9 +10,9 @@ export function Stats({ content }: StatsProps) {
         <li
           key={stat.value}
           /* The same glass as the navbar. */
-          className="reveal-item flex flex-col items-center justify-center gap-2 rounded-2xl border border-glass-border bg-glass px-4 py-8 text-center shadow-glass backdrop-blur-xl backdrop-saturate-150"
+          className="reveal-item flex flex-col gap-2 rounded-2xl border border-white/8 bg-white/[0.025] px-6 py-8"
         >
-          <p className="font-display text-3xl leading-tight font-semibold text-foreground md:text-xl lg:text-3xl xl:text-4xl">
+          <p className="font-display text-3xl leading-tight font-semibold text-foreground md:text-xl lg:text-2xl xl:text-4xl">
             {stat.value}
           </p>
           <p className="text-sm text-muted">{stat.label}</p>
