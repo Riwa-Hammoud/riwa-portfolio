@@ -1,4 +1,3 @@
-import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import type { StatsProps } from "@/types";
@@ -9,15 +8,21 @@ export function Stats({ content }: StatsProps) {
   return (
     <Section aria-label={label}>
       <Container size="content">
-        {/* The last figure is the longest, so its card gets the extra width. */}
-        <ul className="grid gap-4 md:grid-cols-[1fr_1fr_1.5fr]">
+        <ul className="grid gap-3 md:grid-cols-3 lg:gap-4">
           {items.map((stat) => (
-            <Card key={stat.label} as="li" className="reveal-item flex flex-col-reverse gap-2 p-6">
-              <p className="font-display text-3xl font-semibold text-foreground md:text-2xl lg:text-4xl">
+            <li
+              key={stat.path}
+              className="reveal-item rounded-2xl border border-primary/30 bg-primary/10 px-5 py-4"
+            >
+              <p aria-hidden="true" className="font-mono text-xs text-accent-soft">
+                {stat.path}
+              </p>
+              <p className="mt-3 font-display text-2xl font-semibold text-accent-soft lg:text-3xl">
                 {stat.value}
               </p>
-              <p className="text-sm text-muted">{stat.label}</p>
-            </Card>
+              <p className="font-medium text-foreground">{stat.label}</p>
+              <p className="mt-2 text-sm text-muted">{stat.detail}</p>
+            </li>
           ))}
         </ul>
       </Container>

@@ -62,8 +62,11 @@ export interface TextSegment {
 }
 
 export interface Stat {
+  /** Short path-style tag, a nod to the `~` on the mascot's laptop. */
+  path: string;
   value: string;
   label: string;
+  detail: string;
 }
 
 export interface AboutContent {
