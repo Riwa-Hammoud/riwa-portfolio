@@ -20,7 +20,7 @@ function renderBlock(block: ContentBlock, index: number) {
       return (
         <blockquote
           key={index}
-          className="border-l-2 border-accent pl-4 text-base leading-7 text-lavender italic"
+          className="border-l-2 border-accent pl-4 text-base leading-7 text-lavender"
         >
           {block.text}
         </blockquote>
@@ -40,7 +40,7 @@ function renderBlock(block: ContentBlock, index: number) {
       return (
         <ul key={index} className="grid gap-4 sm:grid-cols-2">
           {block.items.map((item) => (
-            <Card key={item.title} as="li" className="flex flex-col gap-2 p-5">
+            <Card key={item.title} as="li" className="flex flex-col gap-2 p-6">
               <h3 className="font-display text-lg font-semibold text-foreground">{item.title}</h3>
               <p className="text-sm leading-6 text-muted">{item.text}</p>
             </Card>

@@ -12,10 +12,10 @@ export interface CardLayout {
  */
 export function getCardLayout(count: number): CardLayout {
   if (count > 0 && count % 3 === 0) {
-    return { gridClasses: "gap-7 sm:grid-cols-2 lg:grid-cols-3", hasFeaturedLead: false };
+    return { gridClasses: "gap-6 sm:grid-cols-2 lg:grid-cols-3", hasFeaturedLead: false };
   }
 
-  return { gridClasses: "gap-7 sm:grid-cols-2", hasFeaturedLead: count >= 3 && count % 2 === 1 };
+  return { gridClasses: "gap-6 sm:grid-cols-2", hasFeaturedLead: count >= 3 && count % 2 === 1 };
 }
 
 export function isFeaturedCard(index: number, layout: CardLayout): boolean {

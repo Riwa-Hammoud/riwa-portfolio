@@ -6,7 +6,6 @@ import { absoluteUrl } from "@/lib/site-url";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: absoluteUrl("/"), changeFrequency: "monthly", priority: 1 },
-    { url: absoluteUrl("/blog"), changeFrequency: "monthly", priority: 0.7 },
     ...blogsContent.items.map((post) => ({
       url: absoluteUrl(`/blog/${post.id}`),
       lastModified: new Date(post.publishedAt),

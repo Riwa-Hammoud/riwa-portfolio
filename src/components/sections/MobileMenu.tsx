@@ -6,7 +6,6 @@ import { ButtonLink } from "@/components/ui/Button";
 import { iconButtonClasses } from "@/components/ui/button-variants";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
-import { cn } from "@/lib/cn";
 import type { MobileMenuProps } from "@/types";
 
 /** Full-screen navigation for screens below the desktop breakpoint. */
@@ -50,7 +49,7 @@ export function MobileMenu({ items, cta }: MobileMenuProps) {
         aria-expanded={isOpen}
         aria-controls={panelId}
         onClick={() => setIsOpen((open) => !open)}
-        className={cn(iconButtonClasses, "size-11")}
+        className={iconButtonClasses}
       >
         <Icon name={isOpen ? "close" : "menu"} className="size-5" />
       </button>
@@ -82,6 +81,7 @@ export function MobileMenu({ items, cta }: MobileMenuProps) {
             onClick={() => setIsOpen(false)}
             className="mt-auto w-full sm:hidden"
           >
+            <Icon name="mail" className="size-4" />
             {cta.label}
           </ButtonLink>
         </Container>

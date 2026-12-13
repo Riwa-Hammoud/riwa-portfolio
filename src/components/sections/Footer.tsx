@@ -1,10 +1,12 @@
 import { AppLink } from "@/components/ui/AppLink";
+import { textLinkClasses } from "@/components/ui/button-variants";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import { cn } from "@/lib/cn";
 import type { FooterProps } from "@/types";
 
-const LINK_CLASSES = "text-lavender transition-colors duration-300 ease-smooth hover:text-accent";
+const LINK_CLASSES = cn(textLinkClasses, "text-muted");
 
 export function Footer({ site, content, navItems }: FooterProps) {
   const { bio, navigationHeading, contactHeading, copyrightOwner } = content;
@@ -12,17 +14,17 @@ export function Footer({ site, content, navItems }: FooterProps) {
 
   return (
     <footer className="mt-section rounded-t-3xl bg-surface">
-      <Container size="wide" className="flex flex-col gap-10 py-8 lg:gap-12">
+      <Container size="wide" className="flex flex-col gap-8 py-10">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_21rem_13.5rem]">
           <div className="flex max-w-lg flex-col gap-4">
             <AppLink href="/" className="w-fit">
               <Logo />
             </AppLink>
-            <p className="text-base text-lavender">{bio}</p>
+            <p className="text-base text-muted">{bio}</p>
           </div>
 
           <nav aria-labelledby="footer-navigation-heading" className="flex flex-col gap-4">
-            <h2 id="footer-navigation-heading" className="text-xl font-semibold text-accent-soft">
+            <h2 id="footer-navigation-heading" className="text-title font-semibold text-foreground">
               {navigationHeading}
             </h2>
             <ul className="flex flex-col gap-3">
@@ -37,7 +39,7 @@ export function Footer({ site, content, navItems }: FooterProps) {
           </nav>
 
           <div className="flex flex-col gap-4">
-            <h2 className="text-xl font-semibold text-accent-soft">{contactHeading}</h2>
+            <h2 className="text-title font-semibold text-foreground">{contactHeading}</h2>
             <address className="flex flex-col gap-3 not-italic">
               <AppLink href={site.phoneHref} className={LINK_CLASSES}>
                 {site.phone}
@@ -45,15 +47,15 @@ export function Footer({ site, content, navItems }: FooterProps) {
               <AppLink href={site.emailHref} className={`${LINK_CLASSES} break-all`}>
                 {site.email}
               </AppLink>
-              <SocialLinks links={site.socialLinks} variant="plain" className="gap-2" />
+              <SocialLinks links={site.socialLinks} className="mt-1" />
             </address>
           </div>
         </div>
 
         <hr className="border-border" />
 
-        <p className="pb-2 text-center font-display text-base font-semibold text-foreground">
-          Copyright© {year} {copyrightOwner}. All Rights Reserved.
+        <p className="text-center text-sm text-muted">
+          Copyright © {year} {copyrightOwner}. All rights reserved
         </p>
       </Container>
     </footer>

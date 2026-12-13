@@ -1,6 +1,7 @@
 import { AppLink } from "@/components/ui/AppLink";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import type { NavbarProps } from "@/types";
 import { MobileMenu } from "./MobileMenu";
@@ -34,7 +35,8 @@ export function Navbar({ items, cta }: NavbarProps) {
           </nav>
 
           <div className="flex items-center gap-3 justify-self-end">
-            <ButtonLink href={cta.href} variant="ghost" className="hidden sm:inline-flex">
+            <ButtonLink href={cta.href} variant="secondary" className="hidden sm:inline-flex">
+              <Icon name="mail" className="size-4" />
               {cta.label}
             </ButtonLink>
             <MobileMenu items={items} cta={cta} />

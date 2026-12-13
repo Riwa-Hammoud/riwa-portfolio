@@ -53,10 +53,6 @@ export const linfolioStudy: CaseStudy = {
               text: "Backend-enforced RBAC, JWT sessions, password hashing, email verification and rate limiting. Google and Apple sign-in sit behind a Firebase abstraction layer.",
             },
             {
-              title: "Subscription billing",
-              text: "PayPal subscription billing with webhook-based payment-state reconciliation, so subscription status matches payment events. Tier features are validated at the API level.",
-            },
-            {
               title: "Custom domains and SEO",
               text: "Custom domain linking and backend-driven SEO that turn user profiles into business-ready landing pages.",
             },

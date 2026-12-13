@@ -189,7 +189,6 @@ export interface BlogsContent {
   subtitle: string;
   actionLabel: string;
   items: BlogPost[];
-  viewAll?: LinkItem;
 }
 
 /* ---------- Footer ---------- */

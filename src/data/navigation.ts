@@ -5,10 +5,10 @@ export const navItems: NavItem[] = [
   { label: "About", href: "/#about" },
   { label: "Experience", href: "/#career" },
   { label: "Projects", href: "/#projects" },
-  { label: "Blog", href: "/#blogs" },
+  { label: "Notes", href: "/#notes" },
 ];
 
 export const navCta: LinkItem = {
-  label: "Let's Connect",
+  label: "Say Hello",
   href: siteConfig.emailHref,
 };

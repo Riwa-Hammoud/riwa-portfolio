@@ -1,7 +1,7 @@
 import type { CareerContent } from "@/types";
 
 export const careerContent: CareerContent = {
-  title: "My Career",
+  title: "Experience",
   subtitle: "My professional journey and work experience",
   showLabel: "Show details",
   hideLabel: "Hide details",
@@ -19,7 +19,7 @@ export const careerContent: CareerContent = {
       sections: [
         {
           id: "technical-ownership",
-          title: "Technical Ownership",
+          title: "Technical ownership",
           icon: "listChecks",
           span: "full",
           items: [
@@ -48,7 +48,7 @@ export const careerContent: CareerContent = {
       sections: [
         {
           id: "technical-ownership",
-          title: "Technical Ownership",
+          title: "Technical ownership",
           icon: "listChecks",
           span: "full",
           items: [
@@ -73,7 +73,7 @@ export const careerContent: CareerContent = {
             "Implemented backend-enforced RBAC and secure authentication using JWT, password hashing, email verification, and rate limiting to protect APIs and enforce role-based access.",
             "Added Google and Apple sign-in through a Firebase abstraction layer, allowing new identity providers to be added with no core code changes.",
             "Owned a production data migration to a redesigned schema during a full platform re-architecture: 34 tables, 47 foreign keys, and approximately 80,000 rows migrated with zero data discrepancy, keeping the legacy database intact as a rollback backup.",
-            "Integrated PayPal subscription billing and webhook-based payment-state reconciliation, keeping subscription status synchronized with payment events.",
+            "Followed PayPal subscription billing with the team lead, including how webhook-based payment reconciliation works.",
             "Implemented queue-based email processing, decoupling mail delivery from API requests and reducing response latency.",
             "Implemented server-side media uploads with image optimization, validation, and per-tier storage controls.",
           ],
@@ -119,7 +119,7 @@ export const careerContent: CareerContent = {
       sections: [
         {
           id: "technical-ownership",
-          title: "Technical Ownership",
+          title: "Technical ownership",
           icon: "listChecks",
           span: "full",
           items: [

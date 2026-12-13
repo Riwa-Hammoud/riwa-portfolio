@@ -2,16 +2,16 @@ import Image from "next/image";
 import { BackLink } from "@/components/ui/BackLink";
 import { Container } from "@/components/ui/Container";
 import { ContentBlocks } from "@/components/ui/ContentBlocks";
-import { Tag } from "@/components/ui/Tag";
+import { Chip } from "@/components/ui/Chip";
 import { AppLink } from "@/components/ui/AppLink";
 import { formatDate, getReadingMinutes } from "@/lib/format";
 import type { BlogPostViewProps } from "@/types";
 
 export function BlogPostView({ post }: BlogPostViewProps) {
   return (
-    <article className="pt-28 pb-section">
+    <article className="pt-10">
       <Container size="narrow" className="flex flex-col gap-8">
-        <BackLink href="/blog">All posts</BackLink>
+        <BackLink href="/#notes">Back to notes</BackLink>
 
         <header className="flex flex-col gap-4">
           <p className="text-sm text-muted">
@@ -23,7 +23,7 @@ export function BlogPostView({ post }: BlogPostViewProps) {
           <ul aria-label="Topics" className="flex flex-wrap gap-2">
             {post.tags.map((tag) => (
               <li key={tag}>
-                <Tag>{tag}</Tag>
+                <Chip>{tag}</Chip>
               </li>
             ))}
           </ul>
@@ -46,7 +46,7 @@ export function BlogPostView({ post }: BlogPostViewProps) {
         {post.sourceUrl ? (
           <p className="text-sm text-muted">
             Originally shared on{" "}
-            <AppLink href={post.sourceUrl} className="text-accent-soft underline underline-offset-4">
+            <AppLink href={post.sourceUrl} className="text-accent-soft underline underline-offset-4 transition-colors duration-200 hover:text-foreground">
               LinkedIn
             </AppLink>
             .

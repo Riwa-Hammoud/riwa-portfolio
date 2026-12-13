@@ -1,26 +1,32 @@
 import { cva } from "class-variance-authority";
-import type { ButtonSize, ButtonVariant } from "@/types";
+import type { ButtonVariant } from "@/types";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: "bg-button font-medium text-primary-foreground",
-  ghost: "border border-glass-border text-foreground hover:bg-lavender/10",
-  outline: "border-2 border-button-border bg-background text-foreground",
+  primary: "border-transparent bg-button text-primary-foreground hover:bg-button-hover",
+  secondary: "glow-outline border-transparent bg-transparent text-foreground",
 };
 
-const SIZE_CLASSES: Record<ButtonSize, string> = {
-  xs: "h-[2.125rem] px-6 text-sm",
-  sm: "h-10 px-8 text-base",
-  md: "h-11 px-8 text-base",
-};
+/** Hover, press and timing shared by every button-shaped control. */
+const INTERACTION_CLASSES =
+  "transition-[background-color,border-color,color,scale] duration-200 ease-smooth active:scale-[0.98]";
 
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-button transition-[filter] duration-300 ease-smooth hover:brightness-110 disabled:pointer-events-none disabled:opacity-50",
-  {
-    variants: { variant: VARIANT_CLASSES, size: SIZE_CLASSES },
-    defaultVariants: { variant: "primary", size: "md" },
-  },
+  `inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-button border px-8 text-base font-medium whitespace-nowrap ${INTERACTION_CLASSES}`,
+  { variants: { variant: VARIANT_CLASSES }, defaultVariants: { variant: "primary" } },
 );
 
-/** Round 46px outlined control used for social links and the mobile menu button. */
-export const iconButtonClasses =
-  "inline-flex size-[2.875rem] shrink-0 items-center justify-center rounded-full border-2 border-button-border text-lavender transition-colors duration-300 ease-smooth hover:bg-lavender/10";
+/** Round 44px control for social links and the mobile menu, styled like the secondary button. */
+export const iconButtonClasses = `inline-flex size-11 shrink-0 items-center justify-center rounded-full border ${VARIANT_CLASSES.secondary} ${INTERACTION_CLASSES}`;
+
+/** Every text link and text toggle: 24px tap height, color change on hover. Add the color and size. */
+export const textLinkClasses =
+  "group inline-flex min-h-6 w-fit items-center gap-1 transition-colors duration-200 ease-smooth hover:text-foreground";
+
+/** Arrows beside a label move slightly when their `group` parent is hovered. */
+const ARROW_MOTION = "size-4 transition-transform duration-200 ease-smooth";
+
+export const arrowNudge = {
+  right: `${ARROW_MOTION} motion-safe:group-hover:translate-x-1`,
+  left: `${ARROW_MOTION} motion-safe:group-hover:-translate-x-1`,
+  upRight: `${ARROW_MOTION} motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5`,
+};

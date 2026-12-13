@@ -18,7 +18,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
 
 - **Career:** My professional experience and education.
 - **Projects:** Selected projects and case studies.
-- **Blog:** My thoughts, learnings, and technical articles.
+- **Field Notes:** A deployment teaching session and a production debugging story.
 
 ## Updating Content
 

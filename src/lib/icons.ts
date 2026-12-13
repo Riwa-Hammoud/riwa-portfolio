@@ -17,6 +17,7 @@ export const ICON_CLASSES: Record<IconName, string> = {
   arrowUpRight: "icon-[lucide--arrow-up-right]",
   arrowRight: "icon-[lucide--arrow-right]",
   menu: "icon-[lucide--menu]",
+  mail: "icon-[lucide--mail]",
   close: "icon-[lucide--x]",
 
   // Social (mdi)

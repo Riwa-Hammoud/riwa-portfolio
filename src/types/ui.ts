@@ -4,7 +4,7 @@ import type { IconName, TechKey } from "./icons";
 
 /* ---------- Layout ---------- */
 
-export type ContainerSize = "wide" | "content" | "cards" | "narrow";
+export type ContainerSize = "wide" | "content" | "narrow";
 
 export type ContainerProps = ComponentPropsWithoutRef<"div"> & {
   size?: ContainerSize;
@@ -21,15 +21,11 @@ export interface SectionHeadingProps {
 
 /* ---------- Actions ---------- */
 
-export type ButtonVariant = "primary" | "outline" | "ghost";
-export type ButtonSize = "xs" | "sm" | "md";
+export type ButtonVariant = "primary" | "secondary";
 
 export interface ButtonStyleProps {
   variant?: ButtonVariant;
-  size?: ButtonSize;
 }
-
-export type ButtonProps = ComponentPropsWithoutRef<"button"> & ButtonStyleProps;
 
 export type AppLinkProps = Omit<ComponentPropsWithoutRef<"a">, "href"> & {
   href: string;
@@ -41,11 +37,8 @@ export type IconLinkProps = Omit<AppLinkProps, "aria-label"> & {
   label: string;
 };
 
-export type SocialLinksVariant = "circle" | "plain";
-
 export interface SocialLinksProps {
   links: SocialLink[];
-  variant?: SocialLinksVariant;
   className?: string;
 }
 
@@ -61,11 +54,8 @@ export interface TagProps {
   className?: string;
 }
 
-export type CardGlow = "center" | "end" | "none";
-
 export type CardProps = ComponentPropsWithoutRef<"div"> & {
   as?: "div" | "article" | "li";
-  glow?: CardGlow;
 };
 
 export interface LogoProps {

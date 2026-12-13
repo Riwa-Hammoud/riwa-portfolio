@@ -115,7 +115,6 @@ export function buildLlmsTxt(): string {
     "## Pages",
     "",
     `- [Home](${absoluteUrl("/")}): overview, projects, career and contact details`,
-    `- [Blog](${absoluteUrl("/blog")}): all posts`,
     ...blogsContent.items.map(
       (post) => `- [${post.title}](${absoluteUrl(getPostPath(post))}): ${post.description}`,
     ),
@@ -186,7 +185,7 @@ export function buildLlmsFullTxt(): string {
     "## Projects",
     "",
     ...projects,
-    "## Writing",
+    "## Field Notes",
     "",
     ...posts,
     "",

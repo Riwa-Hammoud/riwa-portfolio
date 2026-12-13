@@ -78,7 +78,3 @@ export interface ProjectDetailProps {
 export interface BlogPostViewProps {
   post: BlogPost;
 }
-
-export interface BlogIndexProps {
-  content: BlogsContent;
-}

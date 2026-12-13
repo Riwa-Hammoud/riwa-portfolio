@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { PointerGlow } from "@/components/ui/PointerGlow";
 import { seoContent } from "@/data/seo";
 import { siteConfig } from "@/data/site";
 import { getSiteUrl } from "@/lib/site-url";
@@ -59,7 +60,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <PointerGlow />
+      </body>
     </html>
   );
 }

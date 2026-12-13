@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { cn } from "@/lib/cn";
 import { AppLink } from "@/components/ui/AppLink";
+import { arrowNudge, textLinkClasses } from "@/components/ui/button-variants";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import type { ExperienceCardProps } from "@/types";
@@ -17,11 +18,7 @@ export function ExperienceCard({ experience, showLabel, hideLabel }: ExperienceC
   const panelId = useId();
 
   return (
-    <Card
-      as="article"
-      glow="end"
-      className="p-6 transition-colors duration-300 ease-smooth hover:border-accent/50"
-    >
+    <Card as="article" className="p-6">
       <div className="flex flex-col gap-2">
         <div className="flex flex-col gap-1">
           <h3 className="text-title font-semibold text-foreground">{role}</h3>
@@ -40,10 +37,13 @@ export function ExperienceCard({ experience, showLabel, hideLabel }: ExperienceC
               <li key={link.href}>
                 <AppLink
                   href={link.href}
-                  className="inline-flex items-center gap-1 text-sm font-medium text-accent-soft transition-colors duration-300 ease-smooth hover:text-foreground"
+                  className={cn(textLinkClasses, "text-sm font-medium text-accent-soft")}
                 >
                   {link.label}
-                  <Icon name="arrowUpRight" className="size-4" />
+                  <Icon
+                    name={link.href.startsWith("/") ? "arrowRight" : "arrowUpRight"}
+                    className={link.href.startsWith("/") ? arrowNudge.right : arrowNudge.upRight}
+                  />
                 </AppLink>
               </li>
             ))}
@@ -56,7 +56,7 @@ export function ExperienceCard({ experience, showLabel, hideLabel }: ExperienceC
             aria-expanded={isOpen}
             aria-controls={panelId}
             onClick={() => setIsOpen((open) => !open)}
-            className="flex w-fit items-center gap-1 text-sm text-muted transition-colors duration-300 ease-smooth hover:text-foreground"
+            className={cn(textLinkClasses, "text-sm font-medium text-muted")}
           >
             {isOpen ? hideLabel : showLabel}
             <Icon name={isOpen ? "chevronUp" : "chevronDown"} className="size-4" />

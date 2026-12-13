@@ -4,7 +4,6 @@ import type { ContainerProps, ContainerSize } from "@/types";
 const SIZE_CLASSES: Record<ContainerSize, string> = {
   wide: "container-wide",
   content: "container-content",
-  cards: "container-cards",
   narrow: "container-narrow",
 };
 

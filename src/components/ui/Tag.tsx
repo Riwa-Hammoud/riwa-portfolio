@@ -6,7 +6,7 @@ export function Tag({ children, className }: TagProps) {
   return (
     <span
       className={cn(
-        "relative flex h-[3.125rem] items-center overflow-hidden rounded-2xl border border-border bg-card bg-glow-end px-6 text-xs whitespace-nowrap text-foreground capitalize",
+        "relative flex h-[3.125rem] items-center overflow-hidden rounded-2xl border border-border bg-card px-6 text-xs whitespace-nowrap text-foreground",
         className,
       )}
     >

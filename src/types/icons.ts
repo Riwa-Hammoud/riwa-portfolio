@@ -11,6 +11,7 @@ export type IconName =
   | "arrowUpRight"
   | "arrowRight"
   | "menu"
+  | "mail"
   | "close"
   // Social
   | "email"

@@ -1,7 +1,7 @@
 import type { HeroContent } from "@/types";
 
 export const heroContent: HeroContent = {
-  greeting: "Hello, I am",
+  greeting: "Hello, I'm",
   name: "Riwa Hammoud",
   titleLines: ["Software Engineer"],
   subtitle: [

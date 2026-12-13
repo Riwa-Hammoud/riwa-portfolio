@@ -18,7 +18,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
   ];
 
   return (
-    <article className="pt-28 pb-section">
+    <article className="pt-10">
       <Container size="narrow" className="flex flex-col gap-8">
         <BackLink href="/#projects">Back to projects</BackLink>
 
@@ -41,7 +41,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
               <ButtonLink
                 key={link.href + link.label}
                 href={link.href}
-                variant={index === 0 ? "primary" : "outline"}
+                variant={index === 0 ? "primary" : "secondary"}
               >
                 {link.label}
               </ButtonLink>

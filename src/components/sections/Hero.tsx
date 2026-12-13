@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/Button";
+import { arrowNudge } from "@/components/ui/button-variants";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import type { HeroProps } from "@/types";
@@ -67,10 +68,10 @@ export function Hero({ content, site }: HeroProps) {
               {workCta.label}
               <Icon
                 name="arrowRight"
-                className="size-4 transition-transform duration-300 ease-smooth motion-safe:group-hover:translate-x-1"
+                className={arrowNudge.right}
               />
             </ButtonLink>
-            <ButtonLink href={site.cvHref} download variant="ghost" data-robot-celebrate>
+            <ButtonLink href={site.cvHref} download variant="secondary" data-robot-celebrate>
               {cvLabel}
             </ButtonLink>
           </div>

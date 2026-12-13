@@ -34,11 +34,13 @@
   /* Accents */
   --accent: #00f0ff; /* 10%: cyan */
   --button: #6d45c4;
+  --button-hover: #623db3;
   --button-border: #7e5fd0;
   --accent-soft: #c4b5fd; /* Code/Text */
 
   /* Effects */
-  --glow-color: rgb(91 54 166 / 0.3);
+  --glow-purple: rgb(124 58 237 / 0.24);
+  --glow-blue: rgb(37 99 235 / 0.24);
   --halo: rgb(84 66 182 / 0.14);
   --halo-cyan: rgb(0 240 255 / 0.04);
   --star: rgb(255 255 255 / 0.95);
@@ -64,6 +66,7 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-button: var(--button);
+  --color-button-hover: var(--button-hover);
   --color-button-border: var(--button-border);
   --color-glass: var(--glass);
   --color-glass-border: var(--glass-border);
@@ -99,8 +102,7 @@
 
   /* Containers */
   --container-wide: 83.125rem; /* 1330px: navbar, hero, tags, footer */
-  --container-content: 79rem; /* 1264px: stats */
-  --container-cards: 78.5rem; /* 1256px: project and blog grids */
+  --container-content: 79rem; /* 1264px: stats and card grids */
   --container-narrow: 47.5rem; /* 760px: career cards */
 
   /* Radius */
@@ -124,22 +126,9 @@
   width: min(100% - 2 * var(--spacing-gutter), var(--container-content));
 }
 
-@utility container-cards {
-  margin-inline: auto;
-  width: min(100% - 2 * var(--spacing-gutter), var(--container-cards));
-}
-
 @utility container-narrow {
   margin-inline: auto;
   width: min(100% - 2 * var(--spacing-gutter), var(--container-narrow));
-}
-
-@utility bg-glow-center {
-  background-image: radial-gradient(60% 90% at 50% 0%, var(--glow-color), transparent 75%);
-}
-
-@utility bg-glow-end {
-  background-image: radial-gradient(55% 80% at 80% 0%, var(--glow-color), transparent 75%);
 }
 
 /* Sparse stars, fainter on the text side. Light mode shows only faint dust. */
@@ -273,6 +262,67 @@
     html {
       scroll-behavior: auto;
     }
+  }
+}
+
+/* ---------- Outline button glow ---------- */
+
+/* A dim violet outline at rest. A soft light follows the pointer inside the
+   button, purple on the left and blue on the right. PointerGlow sets
+   --glow-x (0 to 1), --glow-y and data-pressed. */
+@layer components {
+  .glow-outline {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .glow-outline::before,
+  .glow-outline::after {
+    content: "";
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  /* Outline: brighter at the bottom left and top right corners. */
+  .glow-outline::before {
+    inset: -1px;
+    padding: 1px;
+    background: linear-gradient(
+      to top right,
+      var(--button-border),
+      color-mix(in srgb, var(--primary) 45%, transparent) 30% 70%,
+      var(--button-border)
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  /* Light: sits behind the label. */
+  .glow-outline::after {
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      55% 120% at calc(var(--glow-x, 0.5) * 100%) var(--glow-y, 50%),
+      color-mix(in srgb, var(--glow-blue) calc(var(--glow-x, 0.5) * 100%), var(--glow-purple)),
+      transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 600ms var(--ease-smooth);
+  }
+
+  @media (hover: hover) {
+    .glow-outline:hover::after {
+      opacity: 1;
+      transition-duration: 250ms;
+    }
+  }
+
+  .glow-outline[data-pressed]::after,
+  .glow-outline:focus-visible::after {
+    opacity: 1;
+    transition-duration: 150ms;
   }
 }
 

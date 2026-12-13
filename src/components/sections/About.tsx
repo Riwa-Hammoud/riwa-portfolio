@@ -8,7 +8,7 @@ export function About({ content }: AboutProps) {
 
   return (
     <Section id="about" aria-labelledby="about-heading">
-      <Container size="content" className="flex flex-col items-center gap-10">
+      <Container size="content" className="flex flex-col items-center gap-8">
         <h2
           id="about-heading"
           className="reveal-item max-w-5xl text-center text-statement font-semibold text-foreground"
@@ -25,7 +25,6 @@ export function About({ content }: AboutProps) {
             <Card
               key={stat.value}
               as="li"
-              glow="center"
               className="reveal-item flex min-h-[9.375rem] flex-col items-center justify-center gap-2 px-4 py-6 text-center"
             >
               <p className="font-display text-stat font-semibold text-foreground">{stat.value}</p>

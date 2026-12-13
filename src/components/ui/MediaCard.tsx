@@ -4,6 +4,7 @@ import type { MediaCardProps } from "@/types";
 import { AppLink } from "./AppLink";
 import { Card } from "./Card";
 import { Icon } from "./Icon";
+import { arrowNudge } from "./button-variants";
 
 /**
  * Image, title and description card shared by projects and blog posts. When it has
@@ -22,8 +23,8 @@ export function MediaCard({
     <Card
       as="article"
       className={cn(
-        "group flex h-full flex-col gap-4 p-6 transition-[border-color,translate] duration-300 ease-smooth",
-        href && "hover:-translate-y-1 hover:border-accent/60",
+        "group flex h-full flex-col gap-4 p-6 transition-colors duration-200 ease-smooth",
+        href && "hover:border-accent-soft/60",
         featured && "lg:flex-row lg:gap-8",
       )}
     >
@@ -39,7 +40,7 @@ export function MediaCard({
           fill
           sizes={featured ? "(min-width: 1024px) 700px, 90vw" : "(min-width: 1024px) 600px, (min-width: 640px) 45vw, 90vw"}
           style={image.position ? { objectPosition: image.position } : undefined}
-          className="object-cover transition-transform duration-500 ease-smooth group-hover:scale-105"
+          className="object-cover"
         />
       </div>
 
@@ -68,10 +69,13 @@ export function MediaCard({
             {href ? (
               <span
                 aria-hidden="true"
-                className="inline-flex items-center gap-1 text-sm font-medium text-accent-soft transition-colors duration-300 ease-smooth group-hover:text-foreground"
+                className="inline-flex items-center gap-1 text-sm font-medium text-accent-soft transition-colors duration-200 ease-smooth group-hover:text-foreground"
               >
                 {actionLabel}
-                <Icon name="arrowUpRight" className="size-4" />
+                <Icon
+                  name="arrowRight"
+                  className={arrowNudge.right}
+                />
               </span>
             ) : null}
           </div>
