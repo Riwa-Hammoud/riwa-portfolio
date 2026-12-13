@@ -64,7 +64,6 @@ export interface TextSegment {
 export interface Stat {
   value: string;
   label: string;
-  detail: string;
 }
 
 export interface AboutContent {

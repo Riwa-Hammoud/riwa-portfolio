@@ -3,9 +3,9 @@ import type { AboutContent, StatsContent } from "@/types";
 export const statsContent: StatsContent = {
   label: "At a glance",
   items: [
-    { value: "3+ years", label: "building software", detail: "Since FoodBridge, in 2023" },
-    { value: "SaaS", label: "backends, end to end", detail: "Data models, auth, APIs, deployment" },
-    { value: "B2B & HealthTech", label: "products I've worked on", detail: "Linfolio and Nemouw" },
+    { value: "3+ years", label: "building software" },
+    { value: "SaaS", label: "backends, end to end" },
+    { value: "B2B & HealthTech", label: "products I've worked on" },
   ],
 };
 
