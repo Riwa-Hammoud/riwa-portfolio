@@ -2,13 +2,9 @@ import type { CareerContent } from "@/types";
 
 export const careerContent: CareerContent = {
   title: "Experience",
-  showLabel: "Show details",
-  hideLabel: "Hide details",
-  showAllLabel: "Show all highlights",
-  hideAllLabel: "Show fewer highlights",
   organizations: {
-    Nemouw: { location: "Lebanon" },
-    Codendot: { location: "Tripoli, Lebanon", period: "Dec 2024 - Sep 2026" },
+    Nemouw: { period: "Sep 2026 - Present", location: "Lebanon" },
+    Codendot: { period: "Dec 2024 - Sep 2026", location: "Tripoli, Lebanon" },
   },
   experiences: [
     {
@@ -20,30 +16,15 @@ export const careerContent: CareerContent = {
       period: "Sep 2026 - Present",
       employmentType: "Co-founder",
       context: "Pre-launch",
-      summary:
-        "Specialist-discovery platform for child development and therapy. I own the backend, database and DevOps.",
-      highlights: [],
-      areas: [
-        {
-          title: "Architecture",
-          text: "Migrated from Spark Java to Spring Boot (Java 25) and Spring Security, packaged by feature, with Spring Modulith tests that fail the build when one module reaches into another.",
-        },
-        {
-          title: "Security",
-          text: "OTP-verified signup, rate-limited attempts, HttpOnly-cookie JWT sessions, rotating refresh tokens with reuse detection, and Argon2 password hashing following OWASP practices.",
-        },
-        {
-          title: "API",
-          text: "The MVP's core API for specialist profiles, syndicates, credential review and role-based access, with one error shape and an OpenAPI spec the frontend builds against.",
-        },
-        {
-          title: "Data and infrastructure",
-          text: "Flyway-versioned PostgreSQL schema, a Docker Compose environment, unit tests, and an S3 media pipeline that validates uploads and converts them to WebP.",
-        },
+      summary: "Helps families find verified child development and therapy specialists.",
+      highlights: [
+        { label: "Architecture", text: "Moved Spark Java to Spring Boot, packaged by feature." },
+        { label: "Security", text: "OTP signup, rotating refresh tokens, Argon2 hashing." },
+        { label: "API", text: "Core MVP endpoints, documented with OpenAPI." },
+        { label: "Infrastructure", text: "PostgreSQL with Flyway, Docker Compose, S3 media pipeline." },
       ],
-      details: [],
       tech: ["Java 25", "Spring Boot", "PostgreSQL", "Docker"],
-      links: [{ label: "Read the case study", href: "/projects/nemouw" }],
+      link: { label: "Read the case study", href: "/projects/nemouw" },
     },
     {
       id: "linfolio-backend-engineer",
@@ -55,25 +36,14 @@ export const careerContent: CareerContent = {
       employmentType: "Full-time",
       workMode: "On-site",
       context: "Linfolio",
-      summary:
-        "Profile and mini-website builder serving nearly 500 customers. I was one of two backend engineers in a team of five.",
+      summary: "Profile and mini-website builder with nearly 500 customers.",
       highlights: [
-        "Owned authentication with a provider-agnostic design. Google and Apple sign-in sit behind a Firebase layer, and adding Apple took barely half an hour.",
-        "Owned the production data migration: 34 tables, 47 foreign keys and about 80,000 rows, with no discrepancy in the profiles I checked by hand.",
-        "Validated login, signup, guest-to-user migration and payments on the server, following OWASP principles.",
+        { text: "Owned authentication, including Google and Apple sign-in." },
+        { text: "Migrated about 80,000 rows across 34 tables to a new schema." },
+        { text: "Built custom domains, SEO and the admin API." },
       ],
-      areas: [],
-      details: [
-        "Built REST APIs for the multi-tenant platform, including some onboarding APIs, with RBAC, JWT sessions, email verification and rate limiting.",
-        "Enforced subscription tier features at the API level, so plan rules cannot be bypassed.",
-        "Added queue-based email processing and server-side media uploads with image optimization and per-tier storage controls.",
-        "Built custom domain linking, backend-driven SEO and an admin API with filtering, pagination, CRUD and alerting.",
-      ],
-      tech: ["PHP", "Yii2", "Vue 3", "MySQL", "Firebase"],
-      links: [
-        { label: "Read the case study", href: "/projects/linfolio" },
-        { label: "linfolio.com", href: "https://linfolio.com" },
-      ],
+      tech: ["PHP", "Yii2", "Vue 3", "MySQL"],
+      link: { label: "Read the case study", href: "/projects/linfolio" },
     },
     {
       id: "codendot-full-stack-engineer",
@@ -84,14 +54,11 @@ export const careerContent: CareerContent = {
       period: "Dec 2024 - Sep 2026",
       employmentType: "Full-time",
       workMode: "On-site",
-      highlights: [],
-      areas: [],
-      details: [
-        "Built and maintained features across a PHP/Yii2 and Vue 3 multi-tenant SaaS platform with admin, reseller, and customer user types.",
-        "Optimized MySQL schemas through indexing, normalization, and PHP Yii2 migrations, and reduced N+1 queries using eager loading to improve dashboard and report performance.",
-        "Integrated and extended the MMEPay platform around external payment APIs, implementing backend features, configuration, database schema changes, permissions, agent management, and transaction reporting.",
-        "Built database-driven multilingual support for TreeTreat, enabling new language launches through database migrations without application-code changes.",
-        "Implemented server-side filtering, pagination, validation, and input handling to reject invalid data prior to persistence.",
+      summary: "Multi-tenant SaaS and client platforms.",
+      highlights: [
+        { text: "Sped up dashboards and reports by removing N+1 queries." },
+        { text: "Extended the MMEPay payment platform: agents, permissions, reporting." },
+        { text: "Added database-driven multilingual support to TreeTreat." },
       ],
       tech: ["PHP", "Yii2", "Vue 3", "MySQL"],
     },

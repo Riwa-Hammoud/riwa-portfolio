@@ -19,20 +19,20 @@ export function Career({ content }: CareerProps) {
 
         <ul className="border-b border-white/10">
           {Object.entries(groups).map(([name, roles]) => (
-            <li key={name} className="reveal-item border-t border-white/10 py-8 md:py-12">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <li
+              key={name}
+              className="reveal-item grid gap-6 border-t border-white/10 py-10 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 md:py-14 lg:grid-cols-[22rem_minmax(0,1fr)]"
+            >
+              <div>
                 <h3 className="font-display text-2xl font-semibold text-foreground">{name}</h3>
-                <p className="text-sm text-muted">
-                  {[organizations[name]?.location, roles.length > 1 ? organizations[name]?.period : null]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
+                <p className="mt-1 text-sm text-muted">{organizations[name]?.period}</p>
+                <p className="text-sm text-muted">{organizations[name]?.location}</p>
               </div>
 
-              <ul className="mt-6 flex flex-col gap-10 md:mt-8 md:gap-12">
+              <ul className="flex flex-col gap-12">
                 {roles.map((experience) => (
                   <li key={experience.id}>
-                    <ExperienceRole experience={experience} content={content} />
+                    <ExperienceRole experience={experience} showPeriod={roles.length > 1} />
                   </li>
                 ))}
               </ul>

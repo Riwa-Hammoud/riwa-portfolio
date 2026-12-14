@@ -80,8 +80,9 @@ export interface StatsContent {
 
 /* ---------- Career ---------- */
 
-export interface ExperienceArea {
-  title: string;
+export interface ExperienceHighlight {
+  /** Optional lead word, for example "Security". */
+  label?: string;
   text: string;
 }
 
@@ -98,30 +99,20 @@ export interface Experience {
   workMode?: string;
   /** Product or stage shown under the role. */
   context?: string;
-  summary?: string;
-  /** Bullets that are always visible. */
-  highlights: string[];
-  /** Titled paragraphs that are always visible, two per row on wide screens. */
-  areas: ExperienceArea[];
-  /** Bullets behind the show details toggle. */
-  details: string[];
+  summary: string;
+  highlights: ExperienceHighlight[];
   tech: string[];
-  /** Optional links, for example the product website or a case study. */
-  links?: LinkItem[];
+  /** At most one link per role, usually its case study. */
+  link?: LinkItem;
 }
 
 export interface Organization {
+  period: string;
   location: string;
-  /** Total time there, shown when it has more than one role. */
-  period?: string;
 }
 
 export interface CareerContent {
   title: string;
-  showLabel: string;
-  hideLabel: string;
-  showAllLabel: string;
-  hideAllLabel: string;
   organizations: Record<string, Organization>;
   experiences: Experience[];
 }
