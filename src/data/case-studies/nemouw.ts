@@ -4,7 +4,7 @@ export const NEMOUW_REPO_URL = "https://github.com/nemouw-platform/nemouw";
 
 export const nemouwStudy: CaseStudy = {
   summary:
-    "A trusted discovery platform where families find the right child development and therapy specialists, and specialists showcase verified qualifications. I co-founded it and own the backend, database and DevOps.",
+    "A trusted discovery platform where patients find verified speech, occupational and psychomotor therapists, special educators and other allied health specialists, and specialists showcase their qualifications. I co-founded it and own the backend, database and DevOps.",
   role: "Co-founder, backend and DevOps",
   period: "Sep 2026 - Present",
   status: "Pre-launch MVP, launching by the end of January 2027",
@@ -16,11 +16,11 @@ export const nemouwStudy: CaseStudy = {
       blocks: [
         {
           type: "paragraph",
-          text: "Families struggle to find the right child development and therapy specialists. Nemouw lets them discover suitable care based on their child's needs, location and expertise.",
+          text: "Patients struggle to find the right speech, occupational and psychomotor therapists, special educators and other allied health specialists. Nemouw lets them discover suitable care based on their needs, location and expertise.",
         },
         {
           type: "paragraph",
-          text: "For specialists, it is a place to improve their visibility, present their qualifications and be discovered by other professionals, so they can collaborate and refer families to the right colleague.",
+          text: "For specialists, it is a place to improve their visibility, present their qualifications and be discovered by other professionals, so they can collaborate and refer patients to the right colleague.",
         },
         {
           type: "paragraph",
