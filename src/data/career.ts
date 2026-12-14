@@ -41,7 +41,7 @@ export const careerContent: CareerContent = {
       highlights: [
         { text: "Owned authentication, including Google and Apple sign-in." },
         { text: "Migrated about 80,000 rows across 34 tables to a new schema." },
-        { text: "Built custom domains, SEO and the admin API." },
+        { text: "Built custom domains, custom SEO for each profile and the admin API." },
       ],
       tech: ["PHP", "Yii2", "Vue 3", "MySQL"],
       link: { label: "Read the case study", href: "/projects/linfolio" },
