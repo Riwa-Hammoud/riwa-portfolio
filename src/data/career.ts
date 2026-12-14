@@ -16,7 +16,8 @@ export const careerContent: CareerContent = {
       period: "Sep 2026 - Present",
       employmentType: "Co-founder",
       context: "Pre-launch",
-      summary: "Helps families find verified child development and therapy specialists.",
+      summary:
+        "Nemouw helps patients find verified speech, occupational and psychomotor therapists, special educators and other allied health specialists.",
       highlights: [
         { label: "Architecture", text: "Moved Spark Java to Spring Boot, packaged by feature." },
         { label: "Security", text: "OTP signup, rotating refresh tokens, Argon2 hashing." },
@@ -58,7 +59,7 @@ export const careerContent: CareerContent = {
       highlights: [
         {
           label: "Client websites",
-          text: "Built from A to Z for clients in Lebanon and Saudi Arabia, including Al Faris Trading, SWS and Mawared Baladi.",
+          text: "Built from A to Z for clients in Lebanon and Saudi Arabia, from a professional order to a food products company, and fixed many others.",
         },
         {
           label: "MME",
