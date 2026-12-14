@@ -1,4 +1,4 @@
-import type { IconName, SocialPlatform, TechKey } from "./icons";
+import type { SocialPlatform, TechKey } from "./icons";
 
 /* ---------- Shared ---------- */
 
@@ -80,38 +80,49 @@ export interface StatsContent {
 
 /* ---------- Career ---------- */
 
-export type ExperienceSectionIcon = Extract<IconName, "listChecks" | "lightbulb" | "rocket">;
-
-export interface ExperienceSection {
-  id: string;
+export interface ExperienceArea {
   title: string;
-  icon: ExperienceSectionIcon;
-  items: string[];
-  /** `full` spans both columns on wide screens. */
-  span: "full" | "half";
+  text: string;
 }
 
 export interface Experience {
   id: string;
+  /** Key into `CareerContent.organizations`; roles sharing one are listed together. */
+  organization: string;
   role: string;
   company: string;
   location: string;
   period: string;
-  duration: string;
   employmentType: string;
   /** Optional, left out when the role has no fixed work mode. */
   workMode?: string;
-  defaultOpen?: boolean;
-  /** Optional links shown under the role, for example the product website or a case study. */
+  /** Product or stage shown under the role. */
+  context?: string;
+  summary?: string;
+  /** Bullets that are always visible. */
+  highlights: string[];
+  /** Titled paragraphs that are always visible, two per row on wide screens. */
+  areas: ExperienceArea[];
+  /** Bullets behind the show details toggle. */
+  details: string[];
+  tech: string[];
+  /** Optional links, for example the product website or a case study. */
   links?: LinkItem[];
-  sections: ExperienceSection[];
+}
+
+export interface Organization {
+  location: string;
+  /** Total time there, shown when it has more than one role. */
+  period?: string;
 }
 
 export interface CareerContent {
   title: string;
-  subtitle: string;
   showLabel: string;
   hideLabel: string;
+  showAllLabel: string;
+  hideAllLabel: string;
+  organizations: Record<string, Organization>;
   experiences: Experience[];
 }
 

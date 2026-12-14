@@ -3,7 +3,6 @@ import type {
   BlogsContent,
   CareerContent,
   Experience,
-  ExperienceSection,
   FooterContent,
   HeroContent,
   ImageAsset,
@@ -49,14 +48,9 @@ export interface CareerProps {
   content: CareerContent;
 }
 
-export interface ExperienceCardProps {
+export interface ExperienceRoleProps {
   experience: Experience;
-  showLabel: string;
-  hideLabel: string;
-}
-
-export interface ExperienceDetailsProps {
-  sections: ExperienceSection[];
+  content: CareerContent;
 }
 
 export interface ProjectsProps {

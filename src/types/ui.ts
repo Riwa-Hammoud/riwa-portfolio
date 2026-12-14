@@ -67,11 +67,6 @@ export interface TechIconListProps {
   className?: string;
 }
 
-export interface CheckListProps {
-  items: string[];
-  className?: string;
-}
-
 export interface MediaCardProps {
   title: string;
   description: string;

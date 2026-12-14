@@ -143,11 +143,11 @@ export function buildLlmsFullTxt(): string {
     `### ${job.role}, ${job.company}`,
     `${job.location} | ${job.period} | ${[job.employmentType, job.workMode].filter(Boolean).join(" | ")}`,
     "",
-    ...job.sections.flatMap((section) => [
-      `#### ${section.title}`,
-      ...section.items.map((item) => `- ${item}`),
-      "",
-    ]),
+    ...(job.summary ? [job.summary] : []),
+    ...job.areas.map((area) => `- ${area.title}: ${area.text}`),
+    ...[...job.highlights, ...job.details].map((item) => `- ${item}`),
+    `Technologies: ${job.tech.join(", ")}`,
+    "",
   ]);
 
   const projects = projectsContent.items.flatMap((project) => [
