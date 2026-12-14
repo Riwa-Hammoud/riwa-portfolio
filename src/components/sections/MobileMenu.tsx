@@ -67,7 +67,7 @@ export function MobileMenu({ items, cta }: MobileMenuProps) {
                   <AppLink
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className="block py-5 font-display text-3xl font-semibold text-foreground transition-colors duration-300 ease-smooth hover:text-accent"
+                    className="block py-5 font-display text-3xl font-semibold text-foreground transition-colors duration-300 ease-smooth hover:text-blue"
                   >
                     {item.label}
                   </AppLink>

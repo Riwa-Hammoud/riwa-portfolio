@@ -37,11 +37,11 @@
   --button-hover: #623db3;
   --button-border: #7e5fd0;
   --accent-soft: #c4b5fd; /* Code/Text */
-  --blue: #2563eb; /* Button hover light, stat card edge */
+  --blue: rgb(101 142 220); /* Nav hover, stat card edge */
 
   /* Effects */
   --glow-purple: rgb(124 58 237 / 0.24);
-  --glow-blue: color-mix(in srgb, var(--blue) 24%, transparent);
+  --glow-blue: rgb(37 99 235 / 0.24);
   --halo: rgb(84 66 182 / 0.14);
   --halo-cyan: rgb(0 240 255 / 0.04);
   --star: rgb(255 255 255 / 0.95);
@@ -66,6 +66,7 @@
   --color-lavender: var(--lavender);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-blue: var(--blue);
   --color-button: var(--button);
   --color-button-hover: var(--button-hover);
   --color-button-border: var(--button-border);

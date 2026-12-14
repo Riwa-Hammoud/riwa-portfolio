@@ -25,7 +25,7 @@ export function Navbar({ items, cta }: NavbarProps) {
                 <li key={item.href}>
                   <AppLink
                     href={item.href}
-                    className="relative inline-block p-2.5 font-medium text-lavender transition-colors duration-300 ease-smooth after:absolute after:inset-x-2.5 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent after:transition-transform after:duration-300 after:ease-smooth hover:text-foreground hover:after:scale-x-100 focus-visible:after:scale-x-100"
+                    className="relative inline-block p-2.5 font-medium text-lavender transition-colors duration-300 ease-smooth after:absolute after:inset-x-2.5 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-blue after:transition-transform after:duration-300 after:ease-smooth hover:text-foreground hover:after:scale-x-100 focus-visible:after:scale-x-100"
                   >
                     {item.label}
                   </AppLink>
