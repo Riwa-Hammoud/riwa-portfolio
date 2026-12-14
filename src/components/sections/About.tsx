@@ -36,16 +36,16 @@ export function About({ content, stats, site }: AboutProps) {
           >
             {title}
           </h2>
-          <p className="mt-4 text-2xl leading-snug font-semibold text-balance text-foreground lg:text-4xl">
+          <p className="mt-3 text-2xl leading-tight font-semibold text-balance text-foreground lg:text-4xl">
             {lead}
           </p>
-          <div className="mt-6 flex max-w-[38rem] flex-col gap-4 leading-relaxed text-muted">
+          <div className="mt-6 flex max-w-[38rem] flex-col gap-5 leading-relaxed text-muted lg:mt-8">
             {story.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 lg:mt-10">
             <ButtonLink href={site.emailHref}>
               <Icon name="email" />
               {contactLabel}
