@@ -113,6 +113,7 @@ export interface Organization {
 
 export interface CareerContent {
   title: string;
+  subtitle: string;
   organizations: Record<string, Organization>;
   experiences: Experience[];
 }

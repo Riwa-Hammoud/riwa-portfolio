@@ -2,6 +2,7 @@ import type { CareerContent } from "@/types";
 
 export const careerContent: CareerContent = {
   title: "Experience",
+  subtitle: "My professional journey and work experience",
   organizations: {
     Nemouw: { period: "Sep 2026 - Present", location: "Lebanon" },
     Codendot: { period: "Dec 2024 - Sep 2026", location: "Tripoli, Lebanon" },

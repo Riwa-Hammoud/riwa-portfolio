@@ -10,7 +10,7 @@ export function ExperienceRole({ experience, showPeriod }: ExperienceRoleProps) 
   const meta = [context, showPeriod ? period : null].filter(Boolean).join(" · ");
 
   return (
-    <article className="max-w-[62ch]">
+    <article className="max-w-[68ch]">
       <h4 className="font-display text-xl font-semibold text-foreground">{role}</h4>
       {meta ? <p className="mt-1 text-sm text-muted">{meta}</p> : null}
 
