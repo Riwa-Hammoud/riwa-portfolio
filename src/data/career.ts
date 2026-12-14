@@ -57,7 +57,7 @@ export const careerContent: CareerContent = {
       summary: "Multi-tenant SaaS and client platforms.",
       highlights: [
         { text: "Sped up dashboards and reports by removing N+1 queries." },
-        { text: "Added MMEPay features for the representatives who offer its services, with permissions and reporting." },
+        { text: "Added per-agent permissions, reports and invoices to the internal system of MME, which has 550+ agent locations." },
         { text: "Added database-driven multilingual support to TreeTreat." },
       ],
       tech: ["PHP", "Yii2", "Vue 3", "MySQL"],
