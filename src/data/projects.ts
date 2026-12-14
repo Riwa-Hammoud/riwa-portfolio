@@ -8,7 +8,7 @@ import type { ProjectsContent } from "@/types";
 /** The first card leads the grid. Cards without a `study` stay summaries. */
 export const projectsContent: ProjectsContent = {
   title: "Projects",
-  subtitle: "Selected work and things I have built",
+  subtitle: "Started with a problem, ended up with a product",
   actionLabel: "View case study",
   items: [
     {

@@ -5,7 +5,7 @@ const POSTS_BASE = "https://www.linkedin.com/posts/riwa-hammoud_";
 /** Stories published on the site, newest first. Everything else lives on LinkedIn. */
 export const blogsContent: BlogsContent = {
   title: "Field Notes",
-  subtitle: "Experiments, lessons, and stories from building software.",
+  subtitle: "Things I figured out the hard way",
   actionLabel: "Read post",
   items: [
     {
