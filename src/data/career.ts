@@ -64,7 +64,7 @@ export const careerContent: CareerContent = {
         },
         {
           label: "MME",
-          text: "Added services such as Securite Expat, with API data, invoices, reports and permission migrations.",
+          text: "Added services such as Securite Expat and MMEPAY Local Transactions, with API data, invoices, reports and permission migrations.",
         },
         {
           label: "TreeTreat",
