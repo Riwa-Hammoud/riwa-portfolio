@@ -54,13 +54,26 @@ export const careerContent: CareerContent = {
       period: "Dec 2024 - Sep 2026",
       employmentType: "Full-time",
       workMode: "On-site",
-      summary: "Multi-tenant SaaS and client platforms.",
+      summary: "Built full websites for clients and added features to large existing systems.",
       highlights: [
-        { text: "Sped up dashboards and reports by removing N+1 queries." },
-        { text: "Added MMEPay features for the representatives who offer its services, with permissions and reporting." },
-        { text: "Added database-driven multilingual support to TreeTreat." },
+        {
+          label: "Client websites",
+          text: "Built from A to Z for clients in Lebanon and Saudi Arabia, including Al Faris Trading, SWS and Mawared Baladi.",
+        },
+        {
+          label: "MME",
+          text: "Added services such as Securite Expat, with API data, invoices, reports and permission migrations.",
+        },
+        {
+          label: "TreeTreat",
+          text: "Built multilingual support across the database, Yii2 back office and Framework7 app, ready for new languages.",
+        },
+        {
+          label: "Dentify",
+          text: "As a junior, quickly traced and fixed a bug in one of the company's most complex codebases.",
+        },
       ],
-      tech: ["PHP", "Yii2", "Vue 3", "MySQL"],
+      tech: ["PHP", "Yii2", "Vue 3", "Framework7", "MySQL"],
     },
   ],
 };
