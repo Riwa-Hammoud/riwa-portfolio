@@ -61,7 +61,7 @@ export function MediaCard({
               title
             )}
           </h3>
-          <p className={cn("text-detail text-muted", featured ? "lg:line-clamp-none lg:text-lg" : "line-clamp-3")}>
+          <p className={cn("text-detail text-muted", featured && "lg:text-lg")}>
             {description}
           </p>
           {highlights?.length ? (

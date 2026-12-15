@@ -19,7 +19,6 @@ export const projectsContent: ProjectsContent = {
         "Specialist-discovery platform I am co-founding. I build its Spring Boot backend, while my co-founder owns the frontend.",
       highlights: [
         "Single-use refresh tokens: a reused token revokes the session, and suspensions apply on the next request.",
-        "Spring Modulith tests fail the build when a module reaches into another, keeping the code ready to split.",
         "Caught a password normalization flaw in my own auth audit, so different passwords never collapse into one hash.",
       ],
       image: {
