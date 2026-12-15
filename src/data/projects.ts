@@ -18,9 +18,9 @@ export const projectsContent: ProjectsContent = {
       description:
         "Specialist-discovery platform I am co-founding. I build its Spring Boot backend, while my co-founder owns the frontend.",
       highlights: [
-        "Specialists are discoverable only after their syndicate or an admin verifies them.",
-        "Verification and account status are tracked separately, so suspending never erases approval.",
-        "A deliberately small MVP: no patient accounts or patient data yet.",
+        "Only verified specialists are discoverable, so patients can trust every profile.",
+        "Suspending an account never erases approval, so specialists return the moment they are reinstated.",
+        "No patient data in the MVP, so launch avoids data-handling risk until policies are researched.",
       ],
       image: {
         src: "/images/projects/nemouw.png",

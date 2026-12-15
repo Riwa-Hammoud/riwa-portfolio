@@ -65,7 +65,7 @@ export function MediaCard({
             {description}
           </p>
           {highlights?.length ? (
-            <ul className="mt-2 flex flex-col gap-2 text-sm text-foreground/75 lg:text-base">
+            <ul className="mt-2 hidden flex-col gap-2 text-foreground/75 lg:flex">
               {highlights.map((point) => (
                 <li key={point} className="flex gap-2">
                   <Icon name="check" className="mt-1 size-4 text-blue" />
