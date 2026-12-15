@@ -46,7 +46,7 @@ export const projectsContent: ProjectsContent = {
       title: "FoodBridge",
       eyebrow: "Backend developer · LASeR",
       description:
-        "Matches surplus restaurant food with charities. I built the data model and matching logic in Django, lifting model accuracy from 30% to 88%.",
+        "Matches surplus restaurant food with charities. I built the Django backend APIs and trained the deep learning matching model separately in Python, lifting its accuracy from 30% to 88%.",
       image: {
         src: "/images/projects/foodbridge.png",
         alt: "FoodBridge project cover with a bridge over a river",
@@ -57,9 +57,9 @@ export const projectsContent: ProjectsContent = {
     {
       id: "wasta",
       title: "Wasta",
-      eyebrow: "Backend team lead · University project",
+      eyebrow: "Backend team lead · Senior project",
       description:
-        "Connects job seekers with employers. I led the backend: API schema, REST endpoints and authentication on Node.js and MongoDB.",
+        "Connects job seekers with employers. I led the backend: API schema, REST endpoints and authentication.",
       image: {
         src: "/images/projects/wasta.jpeg",
         alt: "Wasta project cover with connected profile cards",
