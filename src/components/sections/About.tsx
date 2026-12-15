@@ -39,7 +39,7 @@ export function About({ content, stats, site }: AboutProps) {
           <p className="mt-3 text-2xl leading-tight font-semibold text-balance text-foreground lg:text-4xl">
             {lead}
           </p>
-          <div className="mt-5 flex max-w-[38rem] flex-col gap-4.5 leading-relaxed text-muted md:mt-6 md:gap-5 lg:mt-8">
+          <div className="mt-5 flex max-w-[38rem] flex-col gap-4.5 leading-relaxed text-muted md:mt-6 md:gap-5">
             {story.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}

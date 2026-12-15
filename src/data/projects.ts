@@ -51,7 +51,7 @@ export const projectsContent: ProjectsContent = {
       id: "wasta",
       title: "Wasta",
       description:
-        "Networking app that connects job seekers with employers. As backend team lead I designed the API schema, built the REST endpoints and implemented authentication end to end on Node.js and MongoDB.",
+        "Networking app that connects job seekers with employers. As backend team lead, I designed the API schema, built the REST endpoints and implemented authentication end to end on Node.js and MongoDB.",
       image: {
         src: "/images/projects/wasta.jpeg",
         alt: "Wasta project cover with connected profile cards",
