@@ -16,7 +16,7 @@ export function ExperienceRole({ experience, showPeriod }: ExperienceRoleProps) 
 
       <p className="mt-3 text-lg leading-relaxed text-foreground">{summary}</p>
 
-      <ul className="mt-4 flex list-disc flex-col gap-3 pl-5 leading-relaxed text-foreground/75 marker:text-muted/60">
+      <ul className="mt-3 flex md:mt-4 list-disc flex-col gap-3 pl-5 leading-relaxed text-foreground/75 marker:text-muted/60">
         {highlights.map(({ label, text }) => (
           <li key={text}>
             {label ? <span className="font-semibold text-foreground">{label}: </span> : null}
@@ -25,7 +25,7 @@ export function ExperienceRole({ experience, showPeriod }: ExperienceRoleProps) 
         ))}
       </ul>
 
-      <ul aria-label="Technologies" className="mt-6 flex flex-wrap gap-2">
+      <ul aria-label="Technologies" className="mt-3 flex md:mt-4 flex-wrap gap-2">
         {tech.map((item) => (
           <li
             key={item}

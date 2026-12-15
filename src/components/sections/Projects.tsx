@@ -13,7 +13,7 @@ export function Projects({ content }: ProjectsProps) {
 
   return (
     <Section id="projects" aria-labelledby="projects-heading">
-      <Container size="content" className="flex flex-col gap-8">
+      <Container size="content">
         <SectionHeading
           id="projects-heading"
           title={title}

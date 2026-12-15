@@ -100,7 +100,7 @@
 
   /* Spacing */
   --spacing-gutter: clamp(1rem, 3.82vw, 3.4375rem); /* 55px at 1440 */
-  --spacing-section: clamp(3rem, 1.89rem + 4.57vw, 6rem); /* 48px on phones, 96px at 1440 */
+  --spacing-section: clamp(4rem, 2.89rem + 4.57vw, 7rem); /* 64px on phones, 112px at 1440 */
 
   /* Containers */
   --container-wide: 83.125rem; /* 1330px: navbar, hero, tags, footer */

@@ -15,3 +15,17 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Site-wide spacing rule
+
+Keep these values when adding or changing sections (desktop at 1440 / mobile at 390):
+
+| Where | Desktop | Mobile |
+| --- | --- | --- |
+| Section to section (`--spacing-section`, fluid) | 112px | 64px |
+| Section header block to content (`SectionHeading` bottom padding) | 48px | 32px |
+| Section title to subtitle | 8px | 8px |
+| Between stacked major groups (Experience companies, roles) | 48px to 64px | 32px to 40px |
+| Inside a card or role block (heading, text, tags) | 12px to 16px | 12px |
+
+Grids of sibling cards (Projects, Notes) stay at 24px so the cards read as one group.

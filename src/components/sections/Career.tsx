@@ -20,7 +20,7 @@ export function Career({ content }: CareerProps) {
           id="career-heading"
           title={title}
           subtitle={subtitle}
-          className="reveal-item pb-12"
+          className="reveal-item"
         />
 
         <Timeline className="mx-auto max-w-[58rem]">
@@ -31,7 +31,7 @@ export function Career({ content }: CareerProps) {
                 key={name}
                 className={cn(
                   "reveal-item relative grid gap-6 pl-6 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 md:pl-12",
-                  !isLast && "pb-20",
+                  !isLast && "pb-10 md:pb-16",
                 )}
               >
                 <span
@@ -49,7 +49,7 @@ export function Career({ content }: CareerProps) {
                   <p className="text-sm text-muted">{organizations[name]?.location}</p>
                 </div>
 
-                <ul className="flex flex-col gap-12">
+                <ul className="flex flex-col gap-10 md:gap-12">
                   {roles.map((experience, roleIndex) => (
                     <li key={experience.id} className="relative">
                       {roleIndex > 0 ? (

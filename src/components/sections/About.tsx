@@ -55,7 +55,7 @@ export function About({ content, stats, site }: AboutProps) {
         </div>
       </Container>
 
-      <Container size="content" className="mt-12">
+      <Container size="content" className="mt-8 md:mt-12">
         <Stats content={stats} />
       </Container>
     </Section>
