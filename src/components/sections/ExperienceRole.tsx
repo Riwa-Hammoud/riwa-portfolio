@@ -39,7 +39,7 @@ export function ExperienceRole({ experience, showPeriod }: ExperienceRoleProps) 
       {link ? (
         <AppLink
           href={link.href}
-          className={cn(textLinkClasses, "mt-1 min-h-11 text-sm font-medium text-blue hover:text-[color-mix(in_oklab,var(--blue)_70%,white)]")}
+          className={cn(textLinkClasses, "mt-1 min-h-11 text-sm font-medium text-blue hover:text-blue-hover")}
         >
           {link.label}
           <Icon name="arrowRight" className={arrowNudge.right} />

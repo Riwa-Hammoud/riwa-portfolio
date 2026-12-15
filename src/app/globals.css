@@ -67,6 +67,7 @@
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
   --color-blue: var(--blue);
+  --color-blue-hover: color-mix(in oklab, var(--blue) 70%, white); /* Blue link hover */
   --color-button: var(--button);
   --color-button-hover: var(--button-hover);
   --color-button-border: var(--button-border);

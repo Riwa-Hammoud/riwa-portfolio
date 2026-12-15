@@ -62,6 +62,11 @@ export interface LogoProps {
   className?: string;
 }
 
+export interface TechChipListProps {
+  items: TechKey[];
+  className?: string;
+}
+
 export interface TechIconListProps {
   items: TechKey[];
   className?: string;

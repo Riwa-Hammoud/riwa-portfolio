@@ -22,7 +22,7 @@ export const TECH_LABELS: Record<TechKey, string> = {
   tailwind: "Tailwind CSS",
   sqlite: "SQLite",
   mistral: "Mistral",
-  rag: "RAG (retrieval-augmented generation)",
+  rag: "RAG",
 };
 
 /** Technologies whose icon is a single color and should follow the text color. */

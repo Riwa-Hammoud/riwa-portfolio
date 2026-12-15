@@ -2,7 +2,7 @@ import { Container } from "@/components/ui/Container";
 import { MediaCard } from "@/components/ui/MediaCard";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { TechIconList } from "@/components/ui/TechIconList";
+import { TechChipList } from "@/components/ui/TechChipList";
 import { getProjectPath } from "@/lib/content";
 import { getCardLayout, isFeaturedCard } from "@/lib/layout";
 import type { ProjectsProps } from "@/types";
@@ -37,7 +37,7 @@ export function Projects({ content }: ProjectsProps) {
                   href={project.study ? getProjectPath(project) : undefined}
                   actionLabel={actionLabel}
                   featured={featured}
-                  footer={project.tech.length > 0 ? <TechIconList items={project.tech} /> : null}
+                  footer={project.tech.length > 0 ? <TechChipList items={project.tech} /> : null}
                 />
               </li>
             );
