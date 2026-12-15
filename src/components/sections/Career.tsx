@@ -30,7 +30,7 @@ export function Career({ content }: CareerProps) {
               <li
                 key={name}
                 className={cn(
-                  "reveal-item relative grid gap-6 pl-8 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 md:pl-12",
+                  "reveal-item relative grid gap-6 pl-6 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 md:pl-12",
                   !isLast && "pb-20",
                 )}
               >
@@ -56,7 +56,7 @@ export function Career({ content }: CareerProps) {
                         <span
                           aria-hidden
                           data-timeline-marker
-                          className="absolute top-2.5 left-[calc(1px-2rem)] size-[9px] rounded-full border-2 border-accent-soft/30 bg-background transition-colors duration-300 ease-smooth data-reached:border-accent-soft data-active:bg-accent-soft md:left-[calc(1px-18rem)]"
+                          className="absolute top-2.5 left-[calc(1px-1.5rem)] size-[9px] rounded-full border-2 border-accent-soft/30 bg-background transition-colors duration-300 ease-smooth data-reached:border-accent-soft data-active:bg-accent-soft md:left-[calc(1px-18rem)]"
                         />
                       ) : null}
                       <ExperienceRole experience={experience} showPeriod={roles.length > 1} />
