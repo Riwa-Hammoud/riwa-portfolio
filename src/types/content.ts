@@ -152,6 +152,8 @@ export interface Project {
   /** Small line above the title: what the person did and where. */
   eyebrow: string;
   description: string;
+  /** Short points from the case study, shown on the card. Keep to three. */
+  highlights?: string[];
   image: CoverImage;
   tech: TechKey[];
   /** Without a study the card stays a summary and does not link anywhere. */

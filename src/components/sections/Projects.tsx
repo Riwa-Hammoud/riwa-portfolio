@@ -32,6 +32,7 @@ export function Projects({ content }: ProjectsProps) {
                 <MediaCard
                   title={project.title}
                   eyebrow={project.eyebrow}
+                  highlights={project.highlights}
                   description={project.description}
                   image={project.image}
                   href={project.study ? getProjectPath(project) : undefined}

@@ -77,6 +77,7 @@ export interface MediaCardProps {
   /** Small line above the title, such as the role. */
   eyebrow?: string;
   description: string;
+  highlights?: string[];
   image: CoverImage;
   href?: string;
   actionLabel: string;

@@ -17,6 +17,11 @@ export const projectsContent: ProjectsContent = {
       eyebrow: "Co-founder, pre-launch",
       description:
         "Specialist-discovery platform I am co-founding. I build its Spring Boot backend, while my co-founder owns the frontend.",
+      highlights: [
+        "Specialists are discoverable only after their syndicate or an admin verifies them.",
+        "Verification and account status are tracked separately, so suspending never erases approval.",
+        "A deliberately small MVP: no patient accounts or patient data yet.",
+      ],
       image: {
         src: "/images/projects/nemouw.png",
         alt: "Nemouw project cover",

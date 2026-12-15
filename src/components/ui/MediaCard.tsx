@@ -14,6 +14,7 @@ export function MediaCard({
   title,
   eyebrow,
   description,
+  highlights,
   image,
   href,
   actionLabel,
@@ -63,6 +64,16 @@ export function MediaCard({
           <p className={cn("text-detail text-muted", featured ? "lg:line-clamp-none lg:text-lg" : "line-clamp-3")}>
             {description}
           </p>
+          {highlights?.length ? (
+            <ul className="mt-2 flex flex-col gap-2 text-sm text-foreground/75 lg:text-base">
+              {highlights.map((point) => (
+                <li key={point} className="flex gap-2">
+                  <Icon name="check" className="mt-1 size-4 text-blue" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
 
         {footer || href ? (
