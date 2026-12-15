@@ -49,7 +49,7 @@ export function MediaCard({
       <div className={cn("flex flex-1 flex-col gap-4", featured && "lg:justify-center lg:gap-5")}>
         <div className="flex flex-col gap-1.5">
           {eyebrow ? <p className="text-detail text-muted">{eyebrow}</p> : null}
-          <h3 className={cn("text-title font-semibold text-foreground", featured && "lg:text-3xl")}>
+          <h3 className={cn("text-xl leading-snug font-semibold text-foreground", featured && "lg:text-3xl")}>
             {href ? (
               <AppLink
                 href={href}
@@ -61,7 +61,7 @@ export function MediaCard({
               title
             )}
           </h3>
-          <p className={cn("text-detail text-muted", featured && "lg:text-lg")}>
+          <p className={cn("text-sm leading-6 text-muted", featured && "lg:text-lg lg:leading-7")}>
             {description}
           </p>
           {highlights?.length ? (

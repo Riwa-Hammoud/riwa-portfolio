@@ -14,9 +14,9 @@ export const projectsContent: ProjectsContent = {
     {
       id: "nemouw",
       title: "Nemouw",
-      eyebrow: "Co-founder, pre-launch",
+      eyebrow: "Co-founder · Pre-launch",
       description:
-        "Specialist-discovery platform I am co-founding. I build its Spring Boot backend, while my co-founder owns the frontend.",
+        "Specialist-discovery platform I am co-founding. I build the Spring Boot backend, and my co-founder owns the frontend.",
       highlights: [
         "Single-use refresh tokens: a reused token revokes the session, and suspensions apply on the next request.",
         "Caught a password normalization flaw in my own auth audit, so different passwords never collapse into one hash.",
@@ -31,9 +31,9 @@ export const projectsContent: ProjectsContent = {
     {
       id: "linfolio",
       title: "Linfolio",
-      eyebrow: "Backend engineer at Codendot",
+      eyebrow: "Backend engineer · Codendot",
       description:
-        "SaaS platform that turns user profiles into business-ready landing pages. I built and maintained its backend APIs at Codendot, serving nearly 500 customers.",
+        "Turns user profiles into business-ready landing pages. I built and maintained its backend APIs, serving nearly 500 customers.",
       image: {
         src: "/images/projects/linfolio.png",
         alt: "Linfolio project cover",
@@ -44,9 +44,9 @@ export const projectsContent: ProjectsContent = {
     {
       id: "foodbridge",
       title: "FoodBridge",
-      eyebrow: "Backend and data model",
+      eyebrow: "Backend developer · LASeR",
       description:
-        "AI platform that matches surplus restaurant food with charities to cut food waste. I built the donor and recipient data model and the matching logic in Django, lifting model accuracy from 30% to 88%.",
+        "Matches surplus restaurant food with charities. I built the data model and matching logic in Django, lifting model accuracy from 30% to 88%.",
       image: {
         src: "/images/projects/foodbridge.png",
         alt: "FoodBridge project cover with a bridge over a river",
@@ -57,9 +57,9 @@ export const projectsContent: ProjectsContent = {
     {
       id: "wasta",
       title: "Wasta",
-      eyebrow: "Backend team lead",
+      eyebrow: "Backend team lead · University project",
       description:
-        "Networking app that connects job seekers with employers. As backend team lead, I designed the API schema, built the REST endpoints and implemented authentication end to end on Node.js and MongoDB.",
+        "Connects job seekers with employers. I led the backend: API schema, REST endpoints and authentication on Node.js and MongoDB.",
       image: {
         src: "/images/projects/wasta.jpeg",
         alt: "Wasta project cover with connected profile cards",
@@ -70,9 +70,9 @@ export const projectsContent: ProjectsContent = {
     {
       id: "wajbati",
       title: "Wajbati",
-      eyebrow: "Final project, Zaka AI training",
+      eyebrow: "ML engineer · Zaka AI training",
       description:
-        "RAG dietary chatbot with personalized recommendations, built as the final project of the Zaka AI training. I prepared 100K+ recipe records and fine-tuned the models under GPU limits.",
+        "RAG dietary chatbot with personalized recommendations. I prepared 100K+ recipe records and fine-tuned the models under GPU limits.",
       image: {
         src: "/images/projects/wajbati.jpg",
         alt: "Wajbati project cover with chat bubbles",
