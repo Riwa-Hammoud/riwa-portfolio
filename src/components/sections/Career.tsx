@@ -22,14 +22,14 @@ export function Career({ content }: CareerProps) {
           className="reveal-item pb-8"
         />
 
-        <ol className="mx-auto max-w-[66rem]">
+        <ol className="mx-auto max-w-[58rem]">
           {Object.entries(groups).map(([name, roles], index, all) => {
             const isLast = index === all.length - 1;
             return (
               <li
                 key={name}
                 className={cn(
-                  "reveal-item relative grid gap-6 pl-8 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8 md:pl-12",
+                  "reveal-item relative grid gap-6 pl-8 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 md:pl-12",
                   !isLast && "pb-16",
                 )}
               >
@@ -62,7 +62,7 @@ export function Career({ content }: CareerProps) {
                       {roleIndex > 0 ? (
                         <span
                           aria-hidden
-                          className="absolute top-2.5 left-[calc(1px-2rem)] size-[9px] rounded-full border-2 border-blue bg-background md:left-[calc(1px-17rem)]"
+                          className="absolute top-2.5 left-[calc(1px-2rem)] size-[9px] rounded-full border-2 border-accent-soft bg-background md:left-[calc(1px-18rem)]"
                         />
                       ) : null}
                       <ExperienceRole experience={experience} showPeriod={roles.length > 1} />

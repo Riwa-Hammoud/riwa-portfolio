@@ -10,7 +10,7 @@ export function ExperienceRole({ experience, showPeriod }: ExperienceRoleProps) 
   const meta = [context, showPeriod ? period : null].filter(Boolean).join(" · ");
 
   return (
-    <article className="max-w-[76ch]">
+    <article className="max-w-[68ch]">
       <h4 className="font-display text-xl font-semibold text-foreground">{role}</h4>
       {meta ? <p className="mt-1 text-sm text-muted">{meta}</p> : null}
 
@@ -29,7 +29,7 @@ export function ExperienceRole({ experience, showPeriod }: ExperienceRoleProps) 
         {tech.map((item) => (
           <li
             key={item}
-            className="rounded-md border border-white/10 bg-white/4 px-2.5 py-1 text-xs text-foreground/80"
+            className="rounded-full border border-white/10 bg-white/4 px-3 py-1 text-xs text-foreground/80"
           >
             {item}
           </li>
