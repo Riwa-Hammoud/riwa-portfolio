@@ -3,14 +3,11 @@ import type { CareerContent } from "@/types";
 export const careerContent: CareerContent = {
   title: "Experience",
   subtitle: "Where code met real users",
-  organizations: {
-    Nemouw: { period: "Sep 2026 - Present", location: "Lebanon" },
-    Codendot: { period: "Dec 2024 - Sep 2026", location: "Tripoli, Lebanon" },
-  },
+  showLabel: "Show details",
+  hideLabel: "Hide details",
   experiences: [
     {
       id: "nemouw-cofounder",
-      organization: "Nemouw",
       role: "Co-Founder & Backend Engineer",
       company: "Nemouw (Early-Stage, Pre-Launch)",
       location: "Lebanon",
@@ -30,7 +27,6 @@ export const careerContent: CareerContent = {
     },
     {
       id: "linfolio-backend-engineer",
-      organization: "Codendot",
       role: "Backend Engineer",
       company: "Linfolio (by Codendot)",
       location: "Tripoli, Lebanon",
@@ -49,7 +45,6 @@ export const careerContent: CareerContent = {
     },
     {
       id: "codendot-full-stack-engineer",
-      organization: "Codendot",
       role: "Full-Stack Developer",
       company: "Codendot",
       location: "Tripoli, Lebanon",

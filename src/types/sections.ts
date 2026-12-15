@@ -48,10 +48,10 @@ export interface CareerProps {
   content: CareerContent;
 }
 
-export interface ExperienceRoleProps {
+export interface ExperienceCardProps {
   experience: Experience;
-  /** Show the role's own dates, needed when its organization lists several roles. */
-  showPeriod: boolean;
+  showLabel: string;
+  hideLabel: string;
 }
 
 export interface ProjectsProps {

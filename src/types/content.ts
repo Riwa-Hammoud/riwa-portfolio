@@ -88,8 +88,6 @@ export interface ExperienceHighlight {
 
 export interface Experience {
   id: string;
-  /** Key into `CareerContent.organizations`; roles sharing one are listed together. */
-  organization: string;
   role: string;
   company: string;
   location: string;
@@ -106,15 +104,11 @@ export interface Experience {
   link?: LinkItem;
 }
 
-export interface Organization {
-  period: string;
-  location: string;
-}
-
 export interface CareerContent {
   title: string;
   subtitle: string;
-  organizations: Record<string, Organization>;
+  showLabel: string;
+  hideLabel: string;
   experiences: Experience[];
 }
 
