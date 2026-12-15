@@ -12,6 +12,7 @@ import { arrowNudge } from "./button-variants";
  */
 export function MediaCard({
   title,
+  eyebrow,
   description,
   image,
   href,
@@ -24,14 +25,14 @@ export function MediaCard({
       as="article"
       className={cn(
         "group flex h-full flex-col gap-4 p-6 transition-colors duration-200 ease-smooth",
-        href && "hover:border-accent-soft/60",
+        href && "hover:border-blue/50",
         featured && "lg:flex-row lg:gap-8",
       )}
     >
       <div
         className={cn(
           "relative aspect-[3/2] overflow-hidden rounded-xl",
-          featured && "lg:w-[56%] lg:shrink-0",
+          featured && "lg:aspect-[16/9] lg:w-[56%] lg:shrink-0 lg:self-center",
         )}
       >
         <Image
@@ -46,7 +47,8 @@ export function MediaCard({
 
       <div className={cn("flex flex-1 flex-col gap-4", featured && "lg:justify-center")}>
         <div className="flex flex-col gap-1.5">
-          <h3 className="text-title font-semibold text-foreground">
+          {eyebrow ? <p className="text-detail text-muted">{eyebrow}</p> : null}
+          <h3 className={cn("text-title font-semibold text-foreground", featured && "lg:text-2xl")}>
             {href ? (
               <AppLink
                 href={href}
@@ -58,24 +60,21 @@ export function MediaCard({
               title
             )}
           </h3>
-          <p className={cn("text-detail text-muted", featured ? "lg:line-clamp-none" : "line-clamp-3")}>
+          <p className={cn("text-detail text-muted", featured ? "lg:line-clamp-none lg:text-base" : "line-clamp-3")}>
             {description}
           </p>
         </div>
 
         {footer || href ? (
-          <div className="mt-auto flex items-center justify-between gap-4">
-            {footer ?? <span />}
+          <div className={cn("flex flex-col items-start gap-4", !featured && "mt-auto")}>
+            {footer}
             {href ? (
               <span
                 aria-hidden="true"
-                className="inline-flex items-center gap-1 text-sm font-medium text-accent-soft transition-colors duration-200 ease-smooth group-hover:text-foreground"
+                className="inline-flex items-center gap-1 text-sm font-medium text-blue transition-colors duration-200 ease-smooth group-hover:text-[color-mix(in_oklab,var(--blue)_70%,white)]"
               >
                 {actionLabel}
-                <Icon
-                  name="arrowRight"
-                  className={arrowNudge.right}
-                />
+                <Icon name="arrowRight" className={arrowNudge.right} />
               </span>
             ) : null}
           </div>

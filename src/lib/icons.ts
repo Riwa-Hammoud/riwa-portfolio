@@ -37,4 +37,11 @@ export const ICON_CLASSES: Record<IconName, string> = {
   nodejs: "icon-[logos--nodejs-icon]",
   mongodb: "icon-[logos--mongodb-icon]",
   django: "icon-[devicon-plain--django]",
+  yii: "icon-[logos--yii]",
+  vue: "icon-[logos--vue]",
+  typescript: "icon-[logos--typescript-icon]",
+  tailwind: "icon-[logos--tailwindcss-icon]",
+  sqlite: "icon-[devicon-plain--sqlite]",
+  mistral: "icon-[logos--mistral-ai-icon]",
+  rag: "icon-[lucide--database-search]",
 };

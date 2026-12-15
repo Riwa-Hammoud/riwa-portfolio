@@ -16,6 +16,13 @@ export const TECH_LABELS: Record<TechKey, string> = {
   nodejs: "Node.js",
   mongodb: "MongoDB",
   django: "Django",
+  yii: "Yii2 (PHP)",
+  vue: "Vue.js",
+  typescript: "TypeScript",
+  tailwind: "Tailwind CSS",
+  sqlite: "SQLite",
+  mistral: "Mistral",
+  rag: "RAG (retrieval-augmented generation)",
 };
 
 /** Technologies whose icon is a single color and should follow the text color. */
@@ -25,4 +32,6 @@ export const MONOCHROME_TECH: ReadonlySet<TechKey> = new Set<TechKey>([
   "server",
   "github",
   "django",
+  "rag",
+  "sqlite",
 ]);

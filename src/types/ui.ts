@@ -69,6 +69,8 @@ export interface TechIconListProps {
 
 export interface MediaCardProps {
   title: string;
+  /** Small line above the title, such as the role. */
+  eyebrow?: string;
   description: string;
   image: CoverImage;
   href?: string;

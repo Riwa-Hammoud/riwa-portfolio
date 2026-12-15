@@ -28,7 +28,14 @@ export type IconName =
   | "server"
   | "nodejs"
   | "mongodb"
-  | "django";
+  | "django"
+  | "yii"
+  | "vue"
+  | "typescript"
+  | "tailwind"
+  | "sqlite"
+  | "mistral"
+  | "rag";
 
 export type SocialPlatform = Extract<IconName, "email" | "linkedin" | "github">;
 
@@ -48,4 +55,11 @@ export type TechKey = Extract<
   | "nodejs"
   | "mongodb"
   | "django"
+  | "yii"
+  | "vue"
+  | "typescript"
+  | "tailwind"
+  | "sqlite"
+  | "mistral"
+  | "rag"
 >;

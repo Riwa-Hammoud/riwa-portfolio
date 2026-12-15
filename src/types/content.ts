@@ -149,6 +149,8 @@ export interface CaseStudy {
 export interface Project {
   id: string;
   title: string;
+  /** Small line above the title: what the person did and where. */
+  eyebrow: string;
   description: string;
   image: CoverImage;
   tech: TechKey[];
