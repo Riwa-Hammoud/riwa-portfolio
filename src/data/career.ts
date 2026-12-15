@@ -20,10 +20,10 @@ export const careerContent: CareerContent = {
       summary:
         "Nemouw helps patients find verified speech, occupational and psychomotor therapists, special educators and other allied health specialists.",
       highlights: [
-        { label: "Architecture", text: "Moved Spark Java to Spring Boot, packaged by feature." },
-        { label: "Security", text: "OTP signup, rotating refresh tokens, Argon2 hashing." },
-        { label: "API", text: "Core MVP endpoints, documented with OpenAPI." },
-        { label: "Infrastructure", text: "PostgreSQL with Flyway, Docker Compose, S3 media pipeline." },
+        { label: "Architecture", text: "Migrated the backend from Spark Java to Spring Boot and organised it by feature." },
+        { label: "Security", text: "Built OTP signup, rotating refresh tokens and Argon2 password hashing." },
+        { label: "API", text: "Built the core MVP endpoints and documented them with OpenAPI." },
+        { label: "Infrastructure", text: "Set up PostgreSQL with Flyway migrations, Docker Compose and an S3 media pipeline." },
       ],
       tech: ["Java 25", "Spring Boot", "PostgreSQL", "Docker"],
       link: { label: "Read the case study", href: "/projects/nemouw" },

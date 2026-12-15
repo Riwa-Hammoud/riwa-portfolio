@@ -3,6 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { CareerProps, Experience } from "@/types";
+import { Timeline } from "./Timeline";
 import { ExperienceRole } from "./ExperienceRole";
 
 export function Career({ content }: CareerProps) {
@@ -19,10 +20,10 @@ export function Career({ content }: CareerProps) {
           id="career-heading"
           title={title}
           subtitle={subtitle}
-          className="reveal-item pb-8"
+          className="reveal-item pb-12"
         />
 
-        <ol className="mx-auto max-w-[58rem]">
+        <Timeline className="mx-auto max-w-[58rem]">
           {Object.entries(groups).map(([name, roles], index, all) => {
             const isLast = index === all.length - 1;
             return (
@@ -30,24 +31,16 @@ export function Career({ content }: CareerProps) {
                 key={name}
                 className={cn(
                   "reveal-item relative grid gap-6 pl-8 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 md:pl-12",
-                  !isLast && "pb-16",
+                  !isLast && "pb-20",
                 )}
               >
                 <span
                   aria-hidden
                   className={cn(
-                    "absolute top-4 left-[5px] w-px",
-                    isLast
-                      ? "bottom-0 bg-[linear-gradient(to_bottom,rgb(101_142_220/0.3)_calc(100%-64px),transparent)]"
-                      : "-bottom-4 bg-blue/30",
+                    "absolute top-2.5 left-0 size-[11px] rounded-full border-2 border-blue/30 bg-background transition-colors duration-300 ease-smooth data-reached:border-blue",
+                    index === 0 && "data-reached:bg-blue",
                   )}
-                />
-                <span
-                  aria-hidden
-                  className={cn(
-                    "absolute top-2.5 left-0 size-[11px] rounded-full border-2 border-blue",
-                    index === 0 ? "bg-blue" : "bg-background",
-                  )}
+                  data-timeline-marker
                 />
 
                 <div>
@@ -62,7 +55,8 @@ export function Career({ content }: CareerProps) {
                       {roleIndex > 0 ? (
                         <span
                           aria-hidden
-                          className="absolute top-2.5 left-[calc(1px-2rem)] size-[9px] rounded-full border-2 border-accent-soft bg-background md:left-[calc(1px-18rem)]"
+                          data-timeline-marker
+                          className="absolute top-2.5 left-[calc(1px-2rem)] size-[9px] rounded-full border-2 border-accent-soft/30 bg-background transition-colors duration-300 ease-smooth data-reached:border-accent-soft md:left-[calc(1px-18rem)]"
                         />
                       ) : null}
                       <ExperienceRole experience={experience} showPeriod={roles.length > 1} />
@@ -72,7 +66,7 @@ export function Career({ content }: CareerProps) {
               </li>
             );
           })}
-        </ol>
+        </Timeline>
       </Container>
     </Section>
   );

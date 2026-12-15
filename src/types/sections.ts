@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type {
   AboutContent,
   BlogsContent,
@@ -74,4 +75,9 @@ export interface ProjectDetailProps {
 
 export interface BlogPostViewProps {
   post: BlogPost;
+}
+
+export interface TimelineProps {
+  className?: string;
+  children: ReactNode;
 }
