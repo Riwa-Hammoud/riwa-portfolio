@@ -22,40 +22,56 @@ export function Career({ content }: CareerProps) {
           className="reveal-item pb-8"
         />
 
-        <ol className="mx-auto max-w-[58rem]">
-          {Object.entries(groups).map(([name, roles], index, all) => (
-            <li
-              key={name}
-              className="reveal-item relative grid gap-6 py-10 pl-8 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 md:py-14 md:pl-12"
-            >
-              {index > 0 ? (
-                <span aria-hidden className="absolute top-0 left-[5px] h-[55px] w-px bg-blue/30 md:h-[79px]" />
-              ) : null}
-              {index < all.length - 1 ? (
-                <span aria-hidden className="absolute top-[55px] bottom-0 left-[5px] w-px bg-blue/30 md:top-[79px]" />
-              ) : null}
-              <span
-                aria-hidden
+        <ol className="mx-auto max-w-[66rem]">
+          {Object.entries(groups).map(([name, roles], index, all) => {
+            const isLast = index === all.length - 1;
+            return (
+              <li
+                key={name}
                 className={cn(
-                  "absolute top-[50px] left-0 size-[11px] rounded-full border-2 border-blue md:top-[74px]",
-                  index === 0 ? "bg-blue" : "bg-background",
+                  "reveal-item relative grid gap-6 pl-8 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8 md:pl-12",
+                  !isLast && "pb-16",
                 )}
-              />
-              <div>
-                <h3 className="font-display text-2xl font-semibold text-foreground">{name}</h3>
-                <p className="mt-1 text-sm text-muted">{organizations[name]?.period}</p>
-                <p className="text-sm text-muted">{organizations[name]?.location}</p>
-              </div>
+              >
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute top-4 left-[5px] w-px",
+                    isLast
+                      ? "bottom-0 bg-[linear-gradient(to_bottom,rgb(101_142_220/0.3)_calc(100%-64px),transparent)]"
+                      : "-bottom-4 bg-blue/30",
+                  )}
+                />
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute top-2.5 left-0 size-[11px] rounded-full border-2 border-blue",
+                    index === 0 ? "bg-blue" : "bg-background",
+                  )}
+                />
 
-              <ul className="flex flex-col gap-12">
-                {roles.map((experience) => (
-                  <li key={experience.id}>
-                    <ExperienceRole experience={experience} showPeriod={roles.length > 1} />
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
+                <div>
+                  <h3 className="font-display text-2xl font-semibold text-foreground">{name}</h3>
+                  <p className="mt-1 text-sm text-muted">{organizations[name]?.period}</p>
+                  <p className="text-sm text-muted">{organizations[name]?.location}</p>
+                </div>
+
+                <ul className="flex flex-col gap-12">
+                  {roles.map((experience, roleIndex) => (
+                    <li key={experience.id} className="relative">
+                      {roleIndex > 0 ? (
+                        <span
+                          aria-hidden
+                          className="absolute top-2.5 left-[calc(1px-2rem)] size-[9px] rounded-full border-2 border-blue bg-background md:left-[calc(1px-17rem)]"
+                        />
+                      ) : null}
+                      <ExperienceRole experience={experience} showPeriod={roles.length > 1} />
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
         </ol>
       </Container>
     </Section>

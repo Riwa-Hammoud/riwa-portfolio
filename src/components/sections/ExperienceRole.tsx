@@ -10,13 +10,13 @@ export function ExperienceRole({ experience, showPeriod }: ExperienceRoleProps) 
   const meta = [context, showPeriod ? period : null].filter(Boolean).join(" · ");
 
   return (
-    <article className="max-w-[68ch]">
+    <article className="max-w-[76ch]">
       <h4 className="font-display text-xl font-semibold text-foreground">{role}</h4>
       {meta ? <p className="mt-1 text-sm text-muted">{meta}</p> : null}
 
-      <p className="mt-4 text-lg leading-relaxed text-foreground">{summary}</p>
+      <p className="mt-3 text-lg leading-relaxed text-foreground">{summary}</p>
 
-      <ul className="mt-4 flex list-disc flex-col gap-2.5 pl-5 leading-relaxed text-foreground/75 marker:text-muted/60">
+      <ul className="mt-4 flex list-disc flex-col gap-3 pl-5 leading-relaxed text-foreground/75 marker:text-muted/60">
         {highlights.map(({ label, text }) => (
           <li key={text}>
             {label ? <span className="font-semibold text-foreground">{label}: </span> : null}
@@ -25,7 +25,7 @@ export function ExperienceRole({ experience, showPeriod }: ExperienceRoleProps) 
         ))}
       </ul>
 
-      <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-2">
+      <ul aria-label="Technologies" className="mt-6 flex flex-wrap gap-2">
         {tech.map((item) => (
           <li
             key={item}
@@ -39,7 +39,7 @@ export function ExperienceRole({ experience, showPeriod }: ExperienceRoleProps) 
       {link ? (
         <AppLink
           href={link.href}
-          className={cn(textLinkClasses, "mt-3 min-h-11 text-sm font-medium text-blue")}
+          className={cn(textLinkClasses, "mt-1 min-h-11 text-sm font-medium text-blue")}
         >
           {link.label}
           <Icon name="arrowRight" className={arrowNudge.right} />
