@@ -10,14 +10,12 @@ export function ExperienceRole({ experience, showPeriod }: ExperienceRoleProps) 
   const meta = [context, showPeriod ? period : null].filter(Boolean).join(" · ");
 
   return (
-    <article className="grid gap-y-4 xl:grid-cols-[22rem_minmax(0,1fr)] xl:grid-rows-[auto_1fr] xl:gap-x-16">
-      <div>
-        <h4 className="font-display text-xl font-semibold text-foreground">{role}</h4>
-        {meta ? <p className="mt-1 text-sm text-muted">{meta}</p> : null}
-        <p className="mt-3 max-w-[62ch] leading-relaxed text-foreground">{summary}</p>
-      </div>
+    <article>
+      <h4 className="font-display text-xl font-semibold text-foreground">{role}</h4>
+      {meta ? <p className="mt-1 text-sm text-muted">{meta}</p> : null}
+      <p className="mt-3 max-w-[62ch] leading-relaxed text-foreground">{summary}</p>
 
-      <ul className="flex max-w-[68ch] list-disc flex-col gap-3 pl-5 leading-relaxed text-foreground/75 marker:text-muted/60 xl:col-start-2 xl:row-span-2 xl:row-start-1">
+      <ul className="mt-5 flex max-w-[68ch] list-disc flex-col gap-3 pl-5 leading-relaxed text-foreground/75 marker:text-muted/60">
         {highlights.map(({ label, text }) => (
           <li key={text}>
             {label ? <span className="font-semibold text-foreground">{label}: </span> : null}
@@ -26,8 +24,8 @@ export function ExperienceRole({ experience, showPeriod }: ExperienceRoleProps) 
         ))}
       </ul>
 
-      <div className="xl:col-start-1">
-        <ul aria-label="Technologies" className="mt-1 flex flex-wrap gap-2 xl:mt-0">
+      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+        <ul aria-label="Technologies" className="flex flex-wrap gap-2">
           {tech.map((item) => (
             <li
               key={item}
@@ -41,7 +39,7 @@ export function ExperienceRole({ experience, showPeriod }: ExperienceRoleProps) 
         {link ? (
           <AppLink
             href={link.href}
-            className={cn(textLinkClasses, "mt-3 min-h-11 text-sm font-medium text-accent")}
+            className={cn(textLinkClasses, "min-h-11 text-sm font-medium text-accent")}
           >
             {link.label}
             <Icon name="arrowRight" className={arrowNudge.right} />

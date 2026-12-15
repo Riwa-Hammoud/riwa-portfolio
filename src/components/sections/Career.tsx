@@ -1,3 +1,4 @@
+import { cn } from "@/lib/cn";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -21,28 +22,47 @@ export function Career({ content }: CareerProps) {
           className="reveal-item pb-8"
         />
 
-        <ul className="border-b border-white/10">
-          {Object.entries(groups).map(([name, roles]) => (
-            <li
-              key={name}
-              className="reveal-item grid gap-6 border-t border-white/10 py-10 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8 md:py-16 lg:grid-cols-[16rem_minmax(0,1fr)]"
-            >
-              <div>
-                <h3 className="font-display text-2xl font-semibold text-foreground">{name}</h3>
-                <p className="mt-1 text-sm text-muted">{organizations[name]?.period}</p>
-                <p className="text-sm text-muted">{organizations[name]?.location}</p>
-              </div>
+        <ol className="mx-auto max-w-[64rem]">
+          {Object.entries(groups).map(([name, roles], index, all) => {
+            const isCurrent = index === 0;
+            const isLast = index === all.length - 1;
+            return (
+              <li
+                key={name}
+                className={cn(
+                  "reveal-item relative pl-8 md:pl-12",
+                  !isLast && "pb-16 md:pb-20",
+                )}
+              >
+                {!isLast ? (
+                  <span aria-hidden className="absolute top-4 bottom-0 left-[5px] w-px bg-white/15" />
+                ) : null}
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute top-[11px] left-0 size-[11px] rounded-full border-2 border-blue",
+                    isCurrent ? "bg-blue" : "bg-background",
+                  )}
+                />
 
-              <ul className="flex flex-col gap-14 md:gap-16">
-                {roles.map((experience) => (
-                  <li key={experience.id}>
-                    <ExperienceRole experience={experience} showPeriod={roles.length > 1} />
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                  <h3 className="font-display text-2xl font-semibold text-foreground">{name}</h3>
+                  <p className="text-sm text-muted">
+                    {organizations[name]?.period} · {organizations[name]?.location}
+                  </p>
+                </div>
+
+                <ul className="mt-8 flex flex-col gap-12 md:gap-14">
+                  {roles.map((experience) => (
+                    <li key={experience.id}>
+                      <ExperienceRole experience={experience} showPeriod={roles.length > 1} />
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
+        </ol>
       </Container>
     </Section>
   );
