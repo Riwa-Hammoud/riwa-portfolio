@@ -38,7 +38,7 @@ export function Career({ content }: CareerProps) {
                   aria-hidden
                   className={cn(
                     "absolute top-2.5 left-0 size-[11px] rounded-full border-2 border-blue/30 bg-background transition-colors duration-300 ease-smooth data-reached:border-blue",
-                    index === 0 && "data-reached:bg-blue",
+                    "data-active:bg-blue",
                   )}
                   data-timeline-marker
                 />
@@ -56,7 +56,7 @@ export function Career({ content }: CareerProps) {
                         <span
                           aria-hidden
                           data-timeline-marker
-                          className="absolute top-2.5 left-[calc(1px-2rem)] size-[9px] rounded-full border-2 border-accent-soft/30 bg-background transition-colors duration-300 ease-smooth data-reached:border-accent-soft md:left-[calc(1px-18rem)]"
+                          className="absolute top-2.5 left-[calc(1px-2rem)] size-[9px] rounded-full border-2 border-accent-soft/30 bg-background transition-colors duration-300 ease-smooth data-reached:border-accent-soft data-active:bg-accent-soft md:left-[calc(1px-18rem)]"
                         />
                       ) : null}
                       <ExperienceRole experience={experience} showPeriod={roles.length > 1} />

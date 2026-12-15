@@ -11,7 +11,8 @@ const START_OFFSET = 16;
 
 /**
  * A vertical timeline that draws itself while the page scrolls. The line fills down to the
- * reading line and every `[data-timeline-marker]` inside lights up once the line reaches it.
+ * reading line. Every `[data-timeline-marker]` the line has passed is outlined, and only the
+ * latest one is filled, so the fill moves down the timeline as you scroll.
  * With reduced motion, or before scripts run, the markers and line are simply shown.
  */
 export function Timeline({ className, children }: TimelineProps) {
@@ -37,11 +38,17 @@ export function Timeline({ className, children }: TimelineProps) {
         : Math.min(Math.max((line - top - START_OFFSET) / trackLength, 0), 1);
 
       fill.style.transform = `scaleY(${progress})`;
-      for (const marker of markers) {
+      let active = -1;
+      markers.forEach((marker, index) => {
         const { top: markerTop, height: markerHeight } = marker.getBoundingClientRect();
-        const reached = reduced.matches || markerTop + markerHeight / 2 <= line;
-        marker.toggleAttribute("data-reached", reached);
-      }
+        if (reduced.matches || markerTop + markerHeight / 2 <= line) active = index;
+      });
+      // Static view: all markers are reached and the current role is the filled one.
+      if (reduced.matches) active = 0;
+      markers.forEach((marker, index) => {
+        marker.toggleAttribute("data-reached", reduced.matches || index <= active);
+        marker.toggleAttribute("data-active", index === active);
+      });
     };
 
     const schedule = () => {
