@@ -125,7 +125,7 @@ export interface FigureProps {
   height: number;
 }
 
-export interface JumpNavProps {
+export interface TableOfContentsProps {
   items: { id: string; title: string }[];
 }
 

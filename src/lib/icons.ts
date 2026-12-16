@@ -8,6 +8,7 @@ import type { IconName } from "@/types";
 export const ICON_CLASSES: Record<IconName, string> = {
   // Interface (lucide)
   check: "icon-[lucide--check]",
+  expand: "icon-[lucide--maximize-2]",
   chevronUp: "icon-[lucide--chevron-up]",
   chevronDown: "icon-[lucide--chevron-down]",
   chevronLeft: "icon-[lucide--chevron-left]",

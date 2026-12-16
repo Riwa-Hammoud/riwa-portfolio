@@ -23,12 +23,12 @@ export function FlowDiagram({ label, caption, stages }: FlowDiagramProps) {
                   className={cn(
                     "rounded-xl border px-3 py-2.5 text-center",
                     node.highlight
-                      ? "border-blue/50 bg-blue/10"
+                      ? "border-accent-soft/50 bg-accent-soft/10"
                       : "border-white/10 bg-white/4",
                   )}
                 >
-                  <p className="text-sm font-medium text-foreground">{node.label}</p>
-                  {node.detail ? <p className="mt-0.5 text-xs text-muted">{node.detail}</p> : null}
+                  <p className="text-sm leading-5 font-medium text-foreground">{node.label}</p>
+                  {node.detail ? <p className="mt-0.5 text-detail text-muted">{node.detail}</p> : null}
                 </div>
               ))}
             </li>

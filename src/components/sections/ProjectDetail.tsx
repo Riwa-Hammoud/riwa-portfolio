@@ -7,19 +7,18 @@ import { ContentBlocks } from "@/components/ui/ContentBlocks";
 import { DraftNotice } from "@/components/ui/DraftNotice";
 import { Icon } from "@/components/ui/Icon";
 import { AppLink } from "@/components/ui/AppLink";
-import { JumpNav } from "@/components/ui/JumpNav";
+import { TableOfContents } from "@/components/ui/TableOfContents";
 import { TechChipList } from "@/components/ui/TechChipList";
 import { findNextProject, getProjectPath } from "@/lib/content";
 import type { CaseStudySection, ProjectDetailProps } from "@/types";
 
-const JUMP_NAV_MIN_SECTIONS = 5;
+const TOC_MIN_SECTIONS = 5;
+
+const SECTION_TITLE_CLASSES = "text-2xl font-semibold text-foreground md:text-heading";
 
 function SectionTitle({ section }: { section: CaseStudySection }) {
   return (
-    <h2
-      id={`${section.id}-heading`}
-      className="text-2xl font-semibold text-foreground md:text-heading"
-    >
+    <h2 id={`${section.id}-heading`} className={SECTION_TITLE_CLASSES}>
       {section.title}
     </h2>
   );
@@ -38,7 +37,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
 
   return (
     <article className="pt-10 pb-8">
-      <Container size="narrow" className="flex flex-col gap-10 md:gap-12">
+      <Container size="narrow" className="flex flex-col gap-10 md:gap-14">
         <BackLink href="/#projects">Back to projects</BackLink>
 
         <header className="flex flex-col gap-6">
@@ -48,7 +47,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           </div>
           {study.draft ? <DraftNotice /> : null}
 
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 rounded-card border border-border bg-card p-5">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-5 rounded-card border border-border bg-card p-5">
             {facts.map((item) => (
               <div key={item.label} className="flex flex-col gap-1">
                 <dt className="text-sm text-muted">{item.label}</dt>
@@ -59,9 +58,13 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
               <dt className="text-sm text-muted">Status</dt>
               <dd className="font-medium text-foreground">{study.status}</dd>
             </div>
+            <div className="col-span-full flex flex-col gap-2">
+              <dt className="text-sm text-muted">Built with</dt>
+              <dd>
+                <TechChipList items={project.tech} />
+              </dd>
+            </div>
           </dl>
-
-          <TechChipList items={project.tech} />
 
           {study.links.length > 0 ? (
             <div className="flex flex-wrap items-center gap-3">
@@ -91,14 +94,14 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
         </div>
 
         {study.highlights?.length ? (
-          <section aria-labelledby="in-short-heading" className="flex flex-col gap-3">
-            <h2 id="in-short-heading" className="text-title font-semibold text-foreground">
+          <section aria-labelledby="in-short-heading" className="flex flex-col gap-4">
+            <h2 id="in-short-heading" className={SECTION_TITLE_CLASSES}>
               In short
             </h2>
             <ul className="flex flex-col gap-3">
               {study.highlights.map((point) => (
                 <li key={point} className="flex gap-3 text-base leading-7 text-foreground">
-                  <Icon name="check" className="mt-1.5 size-4 shrink-0 text-blue" />
+                  <Icon name="check" className="mt-1.5 size-4 shrink-0 text-accent-soft" />
                   {point}
                 </li>
               ))}
@@ -106,8 +109,8 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           </section>
         ) : null}
 
-        {study.sections.length >= JUMP_NAV_MIN_SECTIONS ? (
-          <JumpNav items={study.sections.map(({ id, title }) => ({ id, title }))} />
+        {study.sections.length >= TOC_MIN_SECTIONS ? (
+          <TableOfContents items={study.sections.map(({ id, title }) => ({ id, title }))} />
         ) : null}
 
         <div className="flex flex-col gap-10 md:gap-14">

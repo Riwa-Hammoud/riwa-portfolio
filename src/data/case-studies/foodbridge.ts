@@ -28,6 +28,14 @@ export const foodBridgeStudy: CaseStudy = {
           text: "FoodBridge addresses food waste by connecting restaurants with NGOs and charities that support people in need. Restaurants donate surplus food, and NGOs discover, request and receive donations. The result is less waste and more access to food for people who need it.",
         },
         {
+          type: "figure",
+          src: "/images/projects/foodbridge/pie-chart.webp",
+          alt: "Pie chart slide asking who is wasting the most food, with residential, restaurants, grocery stores, institutional and industrial shares, and a 20% reduction marked on the restaurants slice",
+          caption: "A slide from the jury presentation: where food waste comes from, and the 20% reduction we targeted among restaurants.",
+          width: 800,
+          height: 450,
+        },
+        {
           type: "paragraph",
           text: "I built it in the Tashgheel 2 program with the Lebanese Association for Scientific Research (LASeR) and presented it to a jury. It was my very first real project, which is why I am so proud of it.",
         },
@@ -45,6 +53,24 @@ export const foodBridgeStudy: CaseStudy = {
             "Built the backend APIs in Django and designed the donor and recipient data model.",
             "Trained and improved the AI model that finds the best charity for each donation, so food is not wasted on excess or spoiled.",
           ],
+        },
+      ],
+    },
+    {
+      id: "features",
+      title: "What it does",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Restaurants set up a profile and add their surplus donations. The matching model suggests the right charity, and the restaurant sends, undoes or confirms the request. The charity then receives the delivery details by SMS or email.",
+        },
+        {
+          type: "figure",
+          src: "/images/projects/foodbridge/features.webp",
+          alt: "Road-map slide with six numbered features: set up a profile, add restaurant donations, matching with a charity using machine learning, send, undo and confirm requests, send SMS or email on the delivery details, and save Tripoli",
+          caption: "The core features, from the jury presentation.",
+          width: 800,
+          height: 450,
         },
       ],
     },
@@ -85,6 +111,22 @@ export const foodBridgeStudy: CaseStudy = {
           type: "paragraph",
           text: "The model is a feedforward neural network built with Keras and trained separately in Python, then exported as an .h5 file. It takes nine input features and predicts a binary outcome: whether a restaurant and an NGO are a suitable match.",
         },
+        {
+          type: "figure",
+          src: "/images/projects/foodbridge/accuracy.webp",
+          alt: "Notebook output showing a test loss of 0.867 and a test accuracy of 0.8837",
+          caption: "The trained model's test accuracy: 0.88 on held-out data.",
+          width: 747,
+          height: 121,
+        },
+        {
+          type: "figure",
+          src: "/images/projects/foodbridge/prediction.webp",
+          alt: "Notebook code showing the Good Match and Not Matching labels and the charity locations encoded as numbers",
+          caption: "Categorical columns are encoded as numbers before training, including the match label and the charity locations.",
+          width: 747,
+          height: 284,
+        },
       ],
     },
     {
@@ -102,7 +144,7 @@ export const foodBridgeStudy: CaseStudy = {
             {
               title: "Improve the model step by step",
               decision: "Clean the data, retrain and fine-tune through experiments instead of accepting the first result.",
-              why: "The first model was not good enough, and improving the model and its data took the most effort.",
+              why: "The first model started at 30% accuracy, and improving the model and its data took the most effort.",
             },
             {
               title: "Core problem over extra features",
