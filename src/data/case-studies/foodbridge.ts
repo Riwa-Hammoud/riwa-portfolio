@@ -33,7 +33,7 @@ export const foodBridgeStudy: CaseStudy = {
           items: [
             "A team of two: a friend and me. We were both full stack and worked in an agile way, with prioritized tasks in ClickUp and daily and weekly meetings.",
             "Most of the work was backend, because the frontend relied on a template and ready-made components.",
-            "Built the backend APIs in Django and designed the donor and recipient data model.",
+            "Built the backend APIs in Django and designed the data model for donors (restaurants) and recipients (NGOs and charities).",
             "Trained and improved the AI matching model.",
           ],
         },
