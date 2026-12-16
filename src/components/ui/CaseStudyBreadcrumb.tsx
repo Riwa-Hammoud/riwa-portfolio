@@ -55,7 +55,7 @@ export function CaseStudyBreadcrumb({ project, projects, sections, tocId }: Case
   const activeTitle = sections.find((section) => section.id === activeId)?.title ?? "";
 
   return (
-    <div ref={barRef} className="sticky top-20 z-40 bg-background">
+    <div ref={barRef} className="sticky top-[4.5rem] z-40 bg-background pt-2">
       <Container size="narrow" className="relative">
         <nav aria-label="Breadcrumb">
           <ol className="flex min-w-0 items-center gap-2 text-sm">
