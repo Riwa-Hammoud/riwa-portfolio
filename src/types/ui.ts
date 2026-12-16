@@ -123,6 +123,7 @@ export interface FigureProps {
   caption: string;
   width: number;
   height: number;
+  bare?: boolean;
 }
 
 export interface TableOfContentsProps {
@@ -146,4 +147,30 @@ export interface BackLinkProps {
 
 export interface DraftNoticeProps {
   className?: string;
+}
+
+export interface DropdownItem {
+  key: string;
+  label: string;
+  href: string;
+  /** The item for the page or section the reader is on. */
+  current?: boolean;
+}
+
+export interface DropdownProps {
+  /** Text on the trigger button. */
+  label: string;
+  /** Names the menu for screen readers, for example "Switch project". */
+  menuLabel: string;
+  items: DropdownItem[];
+  className?: string;
+}
+
+export interface CaseStudyBreadcrumbProps {
+  project: { title: string };
+  /** Every case study, with the current one marked. */
+  projects: { key: string; label: string; href: string; current: boolean }[];
+  sections: { id: string; title: string }[];
+  /** Id of the inline table of contents, or null when the page has none. */
+  tocId: string | null;
 }

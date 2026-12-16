@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { BackLink } from "@/components/ui/BackLink";
+import { CaseStudyBreadcrumb } from "@/components/ui/CaseStudyBreadcrumb";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
@@ -7,9 +7,9 @@ import { ContentBlocks } from "@/components/ui/ContentBlocks";
 import { DraftNotice } from "@/components/ui/DraftNotice";
 import { Icon } from "@/components/ui/Icon";
 import { AppLink } from "@/components/ui/AppLink";
-import { TableOfContents } from "@/components/ui/TableOfContents";
+import { TOC_ID, TableOfContents } from "@/components/ui/TableOfContents";
 import { TechChipList } from "@/components/ui/TechChipList";
-import { findNextProject, getProjectPath } from "@/lib/content";
+import { findNextProject, getProjectPath, getProjectsWithStudy } from "@/lib/content";
 import type { CaseStudySection, ProjectDetailProps } from "@/types";
 
 const TOC_MIN_SECTIONS = 5;
@@ -34,12 +34,22 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
     ...(study.facts ?? []),
   ];
   const next = findNextProject(project.id);
+  const hasToc = study.sections.length >= TOC_MIN_SECTIONS;
 
   return (
-    <article className="pt-10 pb-8">
-      <Container size="narrow" className="flex flex-col gap-10 md:gap-14">
-        <BackLink href="/#projects">Back to projects</BackLink>
-
+    <article className="pb-8">
+      <CaseStudyBreadcrumb
+        project={{ title: project.title }}
+        projects={getProjectsWithStudy().map((item) => ({
+          key: item.id,
+          label: item.title,
+          href: getProjectPath(item),
+          current: item.id === project.id,
+        }))}
+        sections={study.sections.map(({ id, title }) => ({ id, title }))}
+        tocId={hasToc ? TOC_ID : null}
+      />
+      <Container size="narrow" className="flex flex-col gap-10 pt-6 md:gap-14">
         <header className="flex flex-col gap-6">
           <div className="flex flex-col gap-4">
             <h1 className="text-display font-semibold text-foreground">{project.title}</h1>
@@ -109,7 +119,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           </section>
         ) : null}
 
-        {study.sections.length >= TOC_MIN_SECTIONS ? (
+        {hasToc ? (
           <TableOfContents items={study.sections.map(({ id, title }) => ({ id, title }))} />
         ) : null}
 
@@ -119,7 +129,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
               <details
                 key={section.id}
                 id={section.id}
-                className="group scroll-mt-28 rounded-card border border-border bg-card"
+                className="group scroll-mt-14 rounded-card border border-border bg-card"
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 marker:hidden md:p-6 [&::-webkit-details-marker]:hidden">
                   <SectionTitle section={section} />
@@ -137,7 +147,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
                 key={section.id}
                 id={section.id}
                 aria-labelledby={`${section.id}-heading`}
-                className="flex scroll-mt-28 flex-col gap-4"
+                className="flex scroll-mt-14 flex-col gap-4"
               >
                 <SectionTitle section={section} />
                 <ContentBlocks blocks={section.blocks} />
@@ -163,7 +173,6 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
               />
             </AppLink>
           </Card>
-          <BackLink href="/#projects">All projects</BackLink>
         </nav>
       </Container>
     </article>

@@ -72,6 +72,7 @@ function renderBlock(block: ContentBlock, index: number) {
           caption={block.caption}
           width={block.width}
           height={block.height}
+          bare={block.bare}
         />
       );
   }

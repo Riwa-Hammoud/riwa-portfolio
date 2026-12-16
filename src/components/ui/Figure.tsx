@@ -1,24 +1,34 @@
+"use client";
+
 import Image from "next/image";
+import { useRef } from "react";
+import { cn } from "@/lib/cn";
 import type { FigureProps } from "@/types";
 import { Icon } from "./Icon";
 
 /**
- * A screenshot or slide with a caption. Tapping it opens the full image in a new tab, where the
- * browser's own pinch-zoom works, because slides shrink too small to read on a phone.
+ * A screenshot or chart with a caption. Tapping it opens the image large on the same page, in a
+ * native dialog: Escape closes it, and so do the close button and a click outside the image. On a
+ * phone the image opens wider than the screen and can be panned, so small text becomes readable.
  */
-export function Figure({ src, alt, caption, width, height }: FigureProps) {
+export function Figure({ src, alt, caption, width, height, bare }: FigureProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const close = () => dialogRef.current?.close();
+
   return (
     <figure className="flex flex-col gap-3">
-      <a
-        href={src}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Open full size image: ${alt}`}
-        className="group relative block overflow-hidden rounded-card border border-border transition-colors duration-200 ease-smooth hover:border-blue/50"
+      <button
+        type="button"
+        onClick={() => dialogRef.current?.showModal()}
+        aria-label={`Enlarge image: ${alt}`}
+        className={cn(
+          "group relative block w-full cursor-zoom-in overflow-hidden transition-colors duration-200 ease-smooth",
+          bare ? "rounded-full" : "rounded-card border border-border hover:border-blue/50",
+        )}
       >
         <Image
           src={src}
-          alt={alt}
+          alt=""
           width={width}
           height={height}
           sizes="(min-width: 800px) 760px, 92vw"
@@ -30,8 +40,41 @@ export function Figure({ src, alt, caption, width, height }: FigureProps) {
         >
           <Icon name="expand" className="size-4" />
         </span>
-      </a>
+      </button>
       <figcaption className="text-sm leading-6 text-muted">{caption}</figcaption>
+
+      <dialog
+        ref={dialogRef}
+        aria-label={alt}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) close();
+        }}
+        className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 backdrop:bg-black/90 open:flex"
+      >
+        <div
+          onClick={(event) => {
+            if (event.target === event.currentTarget) close();
+          }}
+          className="flex size-full overflow-auto p-4 pt-16 sm:p-10"
+        >
+          <Image
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            sizes="100vw"
+            className="m-auto h-auto w-[56rem] max-w-none rounded-card sm:max-h-full sm:w-auto sm:max-w-full sm:object-contain"
+          />
+        </div>
+        <button
+          type="button"
+          onClick={close}
+          aria-label="Close image"
+          className="absolute top-4 right-4 inline-flex size-11 items-center justify-center rounded-full border border-glass-border bg-glass text-foreground backdrop-blur-xl transition-colors duration-200 hover:text-blue-hover"
+        >
+          <Icon name="close" className="size-5" />
+        </button>
+      </dialog>
     </figure>
   );
 }

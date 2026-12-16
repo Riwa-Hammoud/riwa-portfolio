@@ -154,7 +154,8 @@ export type ContentBlock =
   | { type: "table"; caption?: string; columns: string[]; rows: string[][] }
   | { type: "decisions"; items: DecisionItem[] }
   | { type: "callout"; label: string; text: string }
-  | { type: "figure"; src: string; alt: string; caption: string; width: number; height: number };
+  /** `bare` drops the frame, for images that already have their own rounded shape. */
+  | { type: "figure"; src: string; alt: string; caption: string; width: number; height: number; bare?: boolean };
 
 export interface CaseStudySection {
   id: string;

@@ -30,10 +30,11 @@ export const foodBridgeStudy: CaseStudy = {
         {
           type: "figure",
           src: "/images/projects/foodbridge/pie-chart.webp",
-          alt: "Pie chart slide asking who is wasting the most food, with residential, restaurants, grocery stores, institutional and industrial shares, and a 20% reduction marked on the restaurants slice",
-          caption: "A slide from the jury presentation: where food waste comes from, and the 20% reduction we targeted among restaurants.",
-          width: 800,
-          height: 450,
+          alt: "Pie chart of who wastes the most food, split into residential, restaurants, grocery stores, institutional and industrial, with a 20% reduction marked on the restaurants slice",
+          caption: "Who wastes the most food, and the 20% reduction we targeted among restaurants.",
+          width: 1600,
+          height: 461,
+          bare: true,
         },
         {
           type: "paragraph",
@@ -67,10 +68,10 @@ export const foodBridgeStudy: CaseStudy = {
         {
           type: "figure",
           src: "/images/projects/foodbridge/features.webp",
-          alt: "Road-map slide with six numbered features: set up a profile, add restaurant donations, matching with a charity using machine learning, send, undo and confirm requests, send SMS or email on the delivery details, and save Tripoli",
-          caption: "The core features, from the jury presentation.",
-          width: 800,
-          height: 450,
+          alt: "Road map with six numbered features: set up a profile, add restaurant donations, matching with a charity using machine learning, send, undo and confirm requests, send SMS or email on the delivery details, and save Tripoli",
+          caption: "The core features, from setting up a profile to sending the delivery details.",
+          width: 1600,
+          height: 748,
         },
       ],
     },
@@ -137,14 +138,9 @@ export const foodBridgeStudy: CaseStudy = {
           type: "decisions",
           items: [
             {
-              title: "AI instead of manual matching",
-              decision: "Use a neural network to match restaurants and NGOs, and do not rely on manual matching.",
-              why: "The goal was to raise matching accuracy from 30% to 88%.",
-            },
-            {
-              title: "Improve the model step by step",
-              decision: "Clean the data, retrain and fine-tune through experiments instead of accepting the first result.",
-              why: "The first model started at 30% accuracy, and improving the model and its data took the most effort.",
+              title: "Clean the data before tuning the model",
+              decision: "Clean and normalize the training data, then retrain and fine-tune the model through experiments, instead of accepting the first result.",
+              why: "The first model started at 30% accuracy. After cleaning and normalizing the data, it reached 88%.",
             },
             {
               title: "Core problem over extra features",

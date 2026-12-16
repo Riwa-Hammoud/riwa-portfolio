@@ -244,6 +244,11 @@
     @apply bg-background font-sans text-foreground antialiased;
   }
 
+  /* Keep the page still behind an open image viewer. */
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   h1,
   h2,
   h3,
