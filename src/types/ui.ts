@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
-import type { ContentBlock, CoverImage, SocialLink } from "./content";
+import type { ContentBlock, CoverImage, DecisionItem, FlowNode, SocialLink } from "./content";
 import type { IconName, TechKey } from "./icons";
 
 /* ---------- Layout ---------- */
@@ -67,11 +67,6 @@ export interface TechChipListProps {
   className?: string;
 }
 
-export interface TechIconListProps {
-  items: TechKey[];
-  className?: string;
-}
-
 export interface MediaCardProps {
   title: string;
   /** Small line above the title, such as the role. */
@@ -95,6 +90,43 @@ export interface RevealProps {
 
 export interface JsonLdProps {
   data: Record<string, unknown>;
+}
+
+export interface FlowDiagramProps {
+  label: string;
+  caption: string;
+  stages: FlowNode[][];
+}
+
+export interface DataTableProps {
+  caption?: string;
+  columns: string[];
+  rows: string[][];
+}
+
+export interface DecisionListProps {
+  items: DecisionItem[];
+}
+
+export interface StatGridProps {
+  items: { value: string; label: string }[];
+}
+
+export interface CalloutProps {
+  label: string;
+  text: string;
+}
+
+export interface FigureProps {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}
+
+export interface JumpNavProps {
+  items: { id: string; title: string }[];
 }
 
 export interface ContentBlocksProps {

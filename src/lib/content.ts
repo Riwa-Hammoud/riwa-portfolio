@@ -12,6 +12,13 @@ export const getProjectsWithStudy = (): Project[] =>
 export const findProject = (slug: string): Project | undefined =>
   getProjectsWithStudy().find((project) => project.id === slug);
 
+/** The project after this one in the list, wrapping to the first. */
+export const findNextProject = (slug: string): Project => {
+  const projects = getProjectsWithStudy();
+  const index = projects.findIndex((project) => project.id === slug);
+  return projects[(index + 1) % projects.length];
+};
+
 export const findPost = (slug: string): BlogPost | undefined =>
   blogsContent.items.find((post) => post.id === slug);
 

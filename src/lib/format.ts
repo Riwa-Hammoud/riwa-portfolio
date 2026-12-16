@@ -18,6 +18,20 @@ function blockText(block: ContentBlock): string {
       return block.items.join(" ");
     case "cards":
       return block.items.map((item) => `${item.title} ${item.text}`).join(" ");
+    case "flow":
+      return `${block.caption} ${block.stages.flat().map((node) => node.label).join(" ")}`;
+    case "stats":
+      return block.items.map((item) => `${item.value} ${item.label}`).join(" ");
+    case "table":
+      return block.rows.flat().join(" ");
+    case "decisions":
+      return block.items
+        .map((item) => `${item.title} ${item.decision} ${item.why} ${item.tradeoff ?? ""}`)
+        .join(" ");
+    case "callout":
+      return `${block.label} ${block.text}`;
+    case "figure":
+      return block.caption;
     default:
       return block.text;
   }

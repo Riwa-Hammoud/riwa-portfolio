@@ -1,6 +1,12 @@
 import { cn } from "@/lib/cn";
 import type { ContentBlock, ContentBlocksProps } from "@/types";
+import { Callout } from "./Callout";
 import { Card } from "./Card";
+import { DataTable } from "./DataTable";
+import { DecisionList } from "./DecisionList";
+import { Figure } from "./Figure";
+import { FlowDiagram } from "./FlowDiagram";
+import { StatGrid } from "./StatGrid";
 
 function renderBlock(block: ContentBlock, index: number) {
   switch (block.type) {
@@ -46,6 +52,27 @@ function renderBlock(block: ContentBlock, index: number) {
             </Card>
           ))}
         </ul>
+      );
+    case "flow":
+      return <FlowDiagram key={index} label={block.label} caption={block.caption} stages={block.stages} />;
+    case "stats":
+      return <StatGrid key={index} items={block.items} />;
+    case "table":
+      return <DataTable key={index} caption={block.caption} columns={block.columns} rows={block.rows} />;
+    case "decisions":
+      return <DecisionList key={index} items={block.items} />;
+    case "callout":
+      return <Callout key={index} label={block.label} text={block.text} />;
+    case "figure":
+      return (
+        <Figure
+          key={index}
+          src={block.src}
+          alt={block.alt}
+          caption={block.caption}
+          width={block.width}
+          height={block.height}
+        />
       );
   }
 }

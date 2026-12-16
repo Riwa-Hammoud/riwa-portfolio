@@ -7,6 +7,12 @@ export const wajbatiStudy: CaseStudy = {
   role: "ML engineer",
   period: "Mar 2025 - May 2025",
   status: "Final project of the Zaka training, working prototype",
+  facts: [{ label: "Team", value: "Three people" }],
+  highlights: [
+    "Prepared 100K+ recipe records and built the retrieval pipeline and the Gradio interface.",
+    "Fine-tuned Mistral, Gemma and Llama with LoRA under GPU limits, then compared them with RAG.",
+    "Chose RAG because it generalized better on questions the model had not seen.",
+  ],
   links: [],
   sections: [
     {
@@ -47,6 +53,36 @@ export const wajbatiStudy: CaseStudy = {
       title: "How it works",
       blocks: [
         {
+          type: "stats",
+          items: [
+            { value: "100K+", label: "Recipes prepared" },
+            { value: "Top 3", label: "Recipes retrieved per question" },
+            { value: "3", label: "Models fine-tuned and compared" },
+          ],
+        },
+        {
+          type: "flow",
+          label: "Wajbati RAG pipeline",
+          caption:
+            "Answers come from the retrieved recipes, not from what the model remembers.",
+          stages: [
+            [
+              { label: "Recipe index", detail: "RecipeNLG, embedded and stored in Chroma" },
+              { label: "User question", detail: "plus the last 3 chat turns" },
+            ],
+            [{ label: "Retrieval", detail: "top 3 recipes" }],
+            [{ label: "Generation", detail: "Mistral-7B-Instruct with Unsloth", highlight: true }],
+            [{ label: "Answer", detail: "recipe topics only" }],
+          ],
+        },
+      ],
+    },
+    {
+      id: "details",
+      title: "Pipeline details",
+      collapsed: true,
+      blocks: [
+        {
           type: "cards",
           items: [
             {
@@ -71,17 +107,32 @@ export const wajbatiStudy: CaseStudy = {
     },
     {
       id: "decisions",
-      title: "Key decision: RAG over fine-tuning",
+      title: "RAG over fine-tuning",
       blocks: [
         {
-          type: "paragraph",
-          text: "I fine-tuned Mistral, Gemma and Llama with LoRA to fit the GPU limits, and compared the result with the RAG approach. I chose RAG because it generalized better on questions the model had not seen. It also solved the noisy recipe dataset problem, since answers come from retrieved recipes instead of what the model remembers.",
+          type: "table",
+          caption:
+            "RAG also solved the noisy recipe dataset problem, since answers come from retrieved recipes instead of what the model remembers.",
+          columns: ["Approach", "Models", "Result"],
+          rows: [
+            [
+              "LoRA fine-tuning",
+              "Mistral, Gemma, Llama",
+              "Fit the GPU limits, but generalized worse on questions the model had not seen.",
+            ],
+            [
+              "RAG (chosen)",
+              "Mistral-7B-Instruct with Chroma",
+              "Generalized better on unseen questions, with answers grounded in retrieved recipes.",
+            ],
+          ],
         },
       ],
     },
     {
       id: "learned",
       title: "What I learned",
+      collapsed: true,
       blocks: [
         {
           type: "list",

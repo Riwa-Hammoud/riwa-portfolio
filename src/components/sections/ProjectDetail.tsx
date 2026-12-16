@@ -1,53 +1,81 @@
 import Image from "next/image";
 import { BackLink } from "@/components/ui/BackLink";
 import { ButtonLink } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import { Container } from "@/components/ui/Container";
 import { ContentBlocks } from "@/components/ui/ContentBlocks";
 import { DraftNotice } from "@/components/ui/DraftNotice";
-import { TechIconList } from "@/components/ui/TechIconList";
-import type { ProjectDetailProps } from "@/types";
+import { Icon } from "@/components/ui/Icon";
+import { AppLink } from "@/components/ui/AppLink";
+import { JumpNav } from "@/components/ui/JumpNav";
+import { TechChipList } from "@/components/ui/TechChipList";
+import { findNextProject, getProjectPath } from "@/lib/content";
+import type { CaseStudySection, ProjectDetailProps } from "@/types";
+
+const JUMP_NAV_MIN_SECTIONS = 5;
+
+function SectionTitle({ section }: { section: CaseStudySection }) {
+  return (
+    <h2
+      id={`${section.id}-heading`}
+      className="text-2xl font-semibold text-foreground md:text-heading"
+    >
+      {section.title}
+    </h2>
+  );
+}
 
 export function ProjectDetail({ project }: ProjectDetailProps) {
   const { study } = project;
   if (!study) return null;
 
-  const meta = [
-    { label: "Status", value: study.status },
+  const facts = [
     { label: "Role", value: study.role },
     { label: "Period", value: study.period },
+    ...(study.facts ?? []),
   ];
+  const next = findNextProject(project.id);
 
   return (
-    <article className="pt-10">
-      <Container size="narrow" className="flex flex-col gap-8">
+    <article className="pt-10 pb-8">
+      <Container size="narrow" className="flex flex-col gap-10 md:gap-12">
         <BackLink href="/#projects">Back to projects</BackLink>
 
-        <header className="flex flex-col gap-5">
-          <h1 className="text-display font-semibold text-foreground">{project.title}</h1>
-          <p className="text-xl leading-8 text-lavender">{study.summary}</p>
+        <header className="flex flex-col gap-6">
+          <div className="flex flex-col gap-4">
+            <h1 className="text-display font-semibold text-foreground">{project.title}</h1>
+            <p className="text-lg leading-7 text-lavender md:text-xl md:leading-8">{study.summary}</p>
+          </div>
           {study.draft ? <DraftNotice /> : null}
 
-          <dl className="grid gap-4 sm:grid-cols-3">
-            {meta.map((item) => (
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 rounded-card border border-border bg-card p-5">
+            {facts.map((item) => (
               <div key={item.label} className="flex flex-col gap-1">
                 <dt className="text-sm text-muted">{item.label}</dt>
                 <dd className="font-medium text-foreground">{item.value}</dd>
               </div>
             ))}
+            <div className="col-span-full flex flex-col gap-1">
+              <dt className="text-sm text-muted">Status</dt>
+              <dd className="font-medium text-foreground">{study.status}</dd>
+            </div>
           </dl>
 
-          <div className="flex flex-wrap items-center gap-3">
-            {study.links.map((link, index) => (
-              <ButtonLink
-                key={link.href + link.label}
-                href={link.href}
-                variant={index === 0 ? "primary" : "secondary"}
-              >
-                {link.label}
-              </ButtonLink>
-            ))}
-            <TechIconList items={project.tech} className="ml-2" />
-          </div>
+          <TechChipList items={project.tech} />
+
+          {study.links.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-3">
+              {study.links.map((link, index) => (
+                <ButtonLink
+                  key={link.href + link.label}
+                  href={link.href}
+                  variant={index === 0 ? "primary" : "secondary"}
+                >
+                  {link.label}
+                </ButtonLink>
+              ))}
+            </div>
+          ) : null}
         </header>
 
         <div className="relative aspect-[3/2] overflow-hidden rounded-card border border-border">
@@ -62,14 +90,78 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
           />
         </div>
 
-        {study.sections.map((section) => (
-          <section key={section.id} aria-labelledby={`${section.id}-heading`} className="flex flex-col gap-4">
-            <h2 id={`${section.id}-heading`} className="text-heading font-semibold text-foreground">
-              {section.title}
+        {study.highlights?.length ? (
+          <section aria-labelledby="in-short-heading" className="flex flex-col gap-3">
+            <h2 id="in-short-heading" className="text-title font-semibold text-foreground">
+              In short
             </h2>
-            <ContentBlocks blocks={section.blocks} />
+            <ul className="flex flex-col gap-3">
+              {study.highlights.map((point) => (
+                <li key={point} className="flex gap-3 text-base leading-7 text-foreground">
+                  <Icon name="check" className="mt-1.5 size-4 shrink-0 text-blue" />
+                  {point}
+                </li>
+              ))}
+            </ul>
           </section>
-        ))}
+        ) : null}
+
+        {study.sections.length >= JUMP_NAV_MIN_SECTIONS ? (
+          <JumpNav items={study.sections.map(({ id, title }) => ({ id, title }))} />
+        ) : null}
+
+        <div className="flex flex-col gap-10 md:gap-14">
+          {study.sections.map((section) =>
+            section.collapsed ? (
+              <details
+                key={section.id}
+                id={section.id}
+                className="group scroll-mt-28 rounded-card border border-border bg-card"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 marker:hidden md:p-6 [&::-webkit-details-marker]:hidden">
+                  <SectionTitle section={section} />
+                  <Icon
+                    name="chevronDown"
+                    className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180"
+                  />
+                </summary>
+                <div className="px-5 pb-6 md:px-6">
+                  <ContentBlocks blocks={section.blocks} />
+                </div>
+              </details>
+            ) : (
+              <section
+                key={section.id}
+                id={section.id}
+                aria-labelledby={`${section.id}-heading`}
+                className="flex scroll-mt-28 flex-col gap-4"
+              >
+                <SectionTitle section={section} />
+                <ContentBlocks blocks={section.blocks} />
+              </section>
+            ),
+          )}
+        </div>
+
+        <nav aria-label="More case studies" className="flex flex-col gap-4 border-t border-border pt-10">
+          <p className="text-sm text-muted">Next case study</p>
+          <Card className="transition-colors hover:border-blue/50">
+            <AppLink
+              href={getProjectPath(next)}
+              className="group flex items-center justify-between gap-4 p-5 after:absolute after:inset-0 after:content-['']"
+            >
+              <span className="flex flex-col gap-1">
+                <span className="text-sm text-muted">{next.eyebrow}</span>
+                <span className="font-display text-xl font-semibold text-foreground">{next.title}</span>
+              </span>
+              <Icon
+                name="arrowRight"
+                className="size-5 shrink-0 text-blue transition-transform group-hover:translate-x-0.5 group-hover:text-blue-hover"
+              />
+            </AppLink>
+          </Card>
+          <BackLink href="/#projects">All projects</BackLink>
+        </nav>
       </Container>
     </article>
   );

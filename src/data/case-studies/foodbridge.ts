@@ -8,6 +8,15 @@ export const foodBridgeStudy: CaseStudy = {
   role: "Full stack developer (backend focused)",
   period: "May 2023 - Jul 2023",
   status: "Presented to a jury, being refactored",
+  facts: [
+    { label: "Team", value: "Two developers" },
+    { label: "Built in", value: "Three weeks" },
+  ],
+  highlights: [
+    "Built the Django backend APIs and the donor and recipient data model.",
+    "Trained a neural network that recommends the best charity for each donation, lifting accuracy from 30% to 88%.",
+    "Presented it to a jury. The COO on the jury later hired me at Codendot, my first full-time job.",
+  ],
   links: [{ label: "View on GitHub", href: FOODBRIDGE_REPO_URL }],
   sections: [
     {
@@ -26,7 +35,7 @@ export const foodBridgeStudy: CaseStudy = {
     },
     {
       id: "role",
-      title: "My role and the team",
+      title: "My role",
       blocks: [
         {
           type: "list",
@@ -41,15 +50,40 @@ export const foodBridgeStudy: CaseStudy = {
     },
     {
       id: "matching",
-      title: "How the matching works",
+      title: "How matching works",
       blocks: [
         {
-          type: "paragraph",
-          text: "The system recommends the most suitable charity for a donation, and the restaurant decides whether to deliver the food to it. It matches on the criteria that decide whether a donation works: location, quantity (so a small charity is not given too much food), freshness and how long the food will last.",
+          type: "stats",
+          items: [
+            { value: "88%", label: "Model accuracy, up from 30%" },
+            { value: "9", label: "Input features" },
+            { value: "2", label: "Developers" },
+            { value: "3 weeks", label: "To build it" },
+          ],
+        },
+        {
+          type: "flow",
+          label: "FoodBridge matching flow",
+          caption:
+            "The model predicts whether a restaurant and an NGO are a suitable match. The restaurant makes the final call.",
+          stages: [
+            [
+              { label: "Restaurant donation", detail: "quantity, freshness, shelf life" },
+              { label: "NGOs and charities", detail: "candidate recipients" },
+            ],
+            [{ label: "Django API", detail: "backend APIs and data model" }],
+            [{ label: "Matching model", detail: "Keras neural network", highlight: true }],
+            [{ label: "Best-suited charity", detail: "recommended" }],
+            [{ label: "Restaurant decides", detail: "delivers or not" }],
+          ],
         },
         {
           type: "paragraph",
-          text: "The model is a feedforward neural network built with Keras. It takes nine input features and predicts a binary outcome: whether a restaurant and an NGO are a suitable match.",
+          text: "The system matches on the criteria that decide whether a donation works: location, quantity (so a small charity is not given too much food), freshness and how long the food will last.",
+        },
+        {
+          type: "paragraph",
+          text: "The model is a feedforward neural network built with Keras and trained separately in Python, then exported as an .h5 file. It takes nine input features and predicts a binary outcome: whether a restaurant and an NGO are a suitable match.",
         },
       ],
     },
@@ -58,37 +92,47 @@ export const foodBridgeStudy: CaseStudy = {
       title: "Key decisions",
       blocks: [
         {
-          type: "cards",
+          type: "decisions",
           items: [
             {
               title: "AI instead of manual matching",
-              text: "I chose a neural network to match restaurants and NGOs and rejected relying on manual matching. The goal was to raise matching accuracy from 30% to 88%.",
+              decision: "Use a neural network to match restaurants and NGOs, and do not rely on manual matching.",
+              why: "The goal was to raise matching accuracy from 30% to 88%.",
             },
             {
-              title: "Improve the model iteratively",
-              text: "The first model was not good enough. I cleaned the data, retrained and fine-tuned it through experiments instead of accepting the first result.",
+              title: "Improve the model step by step",
+              decision: "Clean the data, retrain and fine-tune through experiments instead of accepting the first result.",
+              why: "The first model was not good enough, and improving the model and its data took the most effort.",
             },
             {
               title: "Core problem over extra features",
-              text: "We focused on connecting restaurants with NGOs and left out features unrelated to that purpose. We prioritized functionality over design, while keeping the interface appealing.",
+              decision: "Focus on connecting restaurants with NGOs and leave out features unrelated to that purpose.",
+              why: "The deadline was three weeks.",
+              tradeoff: "Functionality came before design, while keeping the interface appealing.",
             },
           ],
         },
       ],
     },
     {
-      id: "challenges",
-      title: "Challenges",
+      id: "outcome",
+      title: "Outcome",
       blocks: [
         {
           type: "paragraph",
-          text: "The hardest parts were the tight three-week deadline and building an AI matching model for the first time. This was before the AI hype, so we did it on our own. Improving the model and its data to raise accuracy took the most effort.",
+          text: "The jury was impressed by what two beginners achieved in just three weeks. One of the jury members, who was also the COO of a company, contacted me again about a year and a half later, after I graduated. I joined that company, Codendot, as my first full-time job, and this project is what led to it.",
+        },
+        {
+          type: "callout",
+          label: "The hardest part",
+          text: "The tight three-week deadline and building an AI matching model for the first time. This was before the AI hype, so we did it on our own.",
         },
       ],
     },
     {
       id: "learned",
       title: "What I learned",
+      collapsed: true,
       blocks: [
         {
           type: "list",
@@ -103,18 +147,8 @@ export const foodBridgeStudy: CaseStudy = {
       ],
     },
     {
-      id: "outcome",
-      title: "Outcome",
-      blocks: [
-        {
-          type: "paragraph",
-          text: "The jury was impressed by what two beginners achieved in just three weeks. One of the jury members, who was also the COO of a company, contacted me again about a year and a half later, after I graduated. I joined that company, Codendot, as my first full-time job, and this project is what led to it.",
-        },
-      ],
-    },
-    {
-      id: "different",
-      title: "What is different from my work now",
+      id: "today",
+      title: "Looking back",
       blocks: [
         {
           type: "paragraph",

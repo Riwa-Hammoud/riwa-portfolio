@@ -120,17 +120,48 @@ export interface CareerContent {
 
 /* ---------- Projects and blogs ---------- */
 
+/** One box of a flow diagram. */
+export interface FlowNode {
+  label: string;
+  /** Short second line, such as the technology. */
+  detail?: string;
+  /** Marks the node the diagram is about. */
+  highlight?: boolean;
+}
+
+/** One decision, written as what I chose, why, and what it cost. */
+export interface DecisionItem {
+  title: string;
+  decision: string;
+  why: string;
+  /** What I gave up or accepted by choosing this. */
+  tradeoff?: string;
+  /** The alternatives I rejected. */
+  considered?: string;
+}
+
 /** Rich text shared by case studies and blog posts. */
 export type ContentBlock =
   | { type: "paragraph"; text: string }
   | { type: "heading"; text: string }
   | { type: "list"; items: string[] }
   | { type: "quote"; text: string }
-  | { type: "cards"; items: { title: string; text: string }[] };
+  | { type: "cards"; items: { title: string; text: string }[] }
+  /** Stages run left to right on desktop and top to bottom on mobile. Nodes in one stage are parallel. */
+  | { type: "flow"; label: string; caption: string; stages: FlowNode[][] }
+  | { type: "stats"; items: { value: string; label: string }[] }
+  /** Turns into one small card per row on mobile. The first column is the row title. */
+  | { type: "table"; caption?: string; columns: string[]; rows: string[][] }
+  | { type: "decisions"; items: DecisionItem[] }
+  | { type: "callout"; label: string; text: string }
+  | { type: "figure"; src: string; alt: string; caption: string; width: number; height: number };
 
 export interface CaseStudySection {
   id: string;
+  /** Keep it short: it is also the label in the jump menu. */
   title: string;
+  /** Deep dives start closed so the page stays short on a phone. */
+  collapsed?: boolean;
   blocks: ContentBlock[];
 }
 
@@ -140,6 +171,10 @@ export interface CaseStudy {
   role: string;
   period: string;
   status: string;
+  /** Extra facts next to role and period, for example Team or Scale. */
+  facts?: { label: string; value: string }[];
+  /** Three short lines: what I built, the hard part, the result. */
+  highlights?: string[];
   links: LinkItem[];
   /** True while the content is mock text waiting for the author's real answers. */
   draft?: boolean;
