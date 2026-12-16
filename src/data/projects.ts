@@ -46,7 +46,7 @@ export const projectsContent: ProjectsContent = {
       title: "FoodBridge",
       eyebrow: "Backend developer · LASeR",
       description:
-        "Matches surplus restaurant food with the right charities, avoiding excess and spoiled food. I built the Django backend APIs and trained the deep learning matching model, lifting its accuracy from 30% to 88%.",
+        "Matches surplus restaurant food with charities. I built the Django backend APIs and trained the deep learning matching model, lifting its accuracy from 30% to 88%.",
       image: {
         src: "/images/projects/foodbridge.png",
         alt: "FoodBridge project cover with a bridge over a river",
