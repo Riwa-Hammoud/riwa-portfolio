@@ -2,7 +2,7 @@ import type { CaseStudy } from "@/types";
 
 export const linfolioStudy: CaseStudy = {
   summary:
-    "A digital profile and mini-website builder that gives professionals and small businesses one customizable, shareable link to show their services, products, portfolio and contact details. I worked on its backend, and owned authentication and the production data migration.",
+    "A digital profile and mini-website builder that gives professionals and small businesses one customizable, shareable link to show their services, products, portfolio and contact details. Our team started it at Codendot, and I worked on its backend, owning authentication and the production data migration.",
   role: "Backend engineer",
   period: "Aug 2025 - Sep 2026",
   status: "Live product, nearly 500 customers",
@@ -24,7 +24,7 @@ export const linfolioStudy: CaseStudy = {
         },
         {
           type: "paragraph",
-          text: "It is a multi-tenant platform serving nearly 500 customers, built with PHP (Yii2), Vue 3 and MySQL. Linfolio is a product of Codendot.",
+          text: "It is a multi-tenant platform serving nearly 500 customers, built with PHP (Yii2), Vue 3 and MySQL. Linfolio is a Codendot product, and our team started it. It was not an older product that I joined.",
         },
       ],
     },
@@ -93,6 +93,14 @@ export const linfolioStudy: CaseStudy = {
             [{ label: "Firebase abstraction layer", detail: "one interface for every provider", highlight: true }],
             [{ label: "Session", detail: "JWT, validated on the server" }],
           ],
+        },
+        {
+          type: "figure",
+          src: "/images/projects/linfolio/login.webp",
+          alt: "The Linfolio sign-in screen on a phone and on desktop, with email and password fields and Continue with Google and Continue with Apple buttons.",
+          caption: "The sign-in screen on a phone and on desktop. Email, Google and Apple all go through the same backend.",
+          width: 1800,
+          height: 675,
         },
         {
           type: "paragraph",
