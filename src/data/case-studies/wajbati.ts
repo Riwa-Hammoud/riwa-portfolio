@@ -34,12 +34,9 @@ export const wajbatiStudy: CaseStudy = {
       title: "My role",
       blocks: [
         {
-          type: "paragraph",
-          text: "I was the ML engineer in a team of three, with a data science engineer and another ML engineer. It was the final project we built and presented at the end of the Zaka machine learning training.",
-        },
-        {
           type: "list",
           items: [
+            "ML engineer in a team of three, with a data science engineer and another ML engineer. It was the final project we built and presented at the end of the Zaka machine learning training.",
             "Prepared 100K+ entries from the RecipeNLG dataset, adding fields such as ingredients, tags and meal type.",
             "Built the retrieval-augmented generation pipeline and the Gradio interface.",
             "Fine-tuned and compared several language models under GPU limits.",
@@ -107,24 +104,17 @@ export const wajbatiStudy: CaseStudy = {
     },
     {
       id: "decisions",
-      title: "RAG over fine-tuning",
+      title: "Key decisions",
       blocks: [
         {
-          type: "table",
-          caption:
-            "RAG also solved the noisy recipe dataset problem, since answers come from retrieved recipes instead of what the model remembers.",
-          columns: ["Approach", "Models", "Result"],
-          rows: [
-            [
-              "LoRA fine-tuning",
-              "Mistral, Gemma, Llama",
-              "Fit the GPU limits, but generalized worse on questions the model had not seen.",
-            ],
-            [
-              "RAG (chosen)",
-              "Mistral-7B-Instruct with Chroma",
-              "Generalized better on unseen questions, with answers grounded in retrieved recipes.",
-            ],
+          type: "decisions",
+          items: [
+            {
+              title: "RAG over fine-tuning",
+              decision: "Answer from retrieved recipes with Mistral-7B-Instruct and Chroma instead of relying on a fine-tuned model.",
+              why: "RAG generalized better on questions the model had not seen. It also handled the noisy recipe dataset, since answers come from retrieved recipes instead of what the model remembers.",
+              considered: "LoRA fine-tuning of Mistral, Gemma and Llama, which fit the GPU limits but generalized worse on unseen questions.",
+            },
           ],
         },
       ],
