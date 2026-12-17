@@ -31,6 +31,8 @@ export type AppLinkProps = Omit<ComponentPropsWithoutRef<"a">, "href"> & {
   href: string;
 };
 
+export type HomeLinkProps = Omit<AppLinkProps, "href">;
+
 export type ButtonLinkProps = AppLinkProps & ButtonStyleProps;
 
 export type IconLinkProps = Omit<AppLinkProps, "aria-label"> & {

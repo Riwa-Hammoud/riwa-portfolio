@@ -1,6 +1,7 @@
 import { AppLink } from "@/components/ui/AppLink";
 import { textLinkClasses } from "@/components/ui/button-variants";
 import { Container } from "@/components/ui/Container";
+import { HomeLink } from "@/components/ui/HomeLink";
 import { Logo } from "@/components/ui/Logo";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { cn } from "@/lib/cn";
@@ -17,9 +18,9 @@ export function Footer({ site, content, navItems }: FooterProps) {
       <Container size="wide" className="flex flex-col gap-8 py-10">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_21rem_13.5rem]">
           <div className="flex max-w-lg flex-col gap-4">
-            <AppLink href="/" className="w-fit">
+            <HomeLink className="w-fit" aria-label="Riwa Hammoud, back to the top">
               <Logo />
-            </AppLink>
+            </HomeLink>
             <p className="text-base text-muted">{bio}</p>
           </div>
 

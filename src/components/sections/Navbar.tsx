@@ -1,5 +1,6 @@
 import { AppLink } from "@/components/ui/AppLink";
 import { ButtonLink } from "@/components/ui/Button";
+import { HomeLink } from "@/components/ui/HomeLink";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
@@ -15,9 +16,9 @@ export function Navbar({ items, cta }: NavbarProps) {
             aria-hidden="true"
             className="absolute inset-0 -z-10 rounded-full bg-glass shadow-glass backdrop-blur-xl backdrop-saturate-150"
           />
-          <AppLink href="/" className="ml-3 shrink-0 justify-self-start lg:ml-5">
+          <HomeLink className="ml-3 shrink-0 justify-self-start lg:ml-5" aria-label="Riwa Hammoud, back to the top">
             <Logo />
-          </AppLink>
+          </HomeLink>
 
           <nav aria-label="Primary" className="hidden lg:block">
             <ul className="flex items-center gap-x-6 xl:gap-x-14">
