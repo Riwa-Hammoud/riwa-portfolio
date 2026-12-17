@@ -2,19 +2,25 @@ import type { CaseStudy } from "@/types";
 
 export const linfolioStudy: CaseStudy = {
   summary:
-    "A digital profile and mini-website builder that gives professionals and small businesses one customizable, shareable link to show their services, products, portfolio and contact details. I worked on its backend.",
+    "A digital profile and mini-website builder that gives professionals and small businesses one customizable, shareable link to show their services, products, portfolio and contact details. I worked on its backend, and owned authentication and the production data migration.",
   role: "Backend engineer",
   period: "Aug 2025 - Sep 2026",
   status: "Live product, nearly 500 customers",
+  facts: [{ label: "Team", value: "Five: two frontend, two backend, one lead" }],
+  highlights: [
+    "Owned authentication: backend-enforced access control, with Google and Apple sign-in behind one provider-agnostic interface.",
+    "Owned the production data migration: 34 tables, 47 foreign keys and about 80,000 rows, with the old database kept as a rollback path.",
+    "Worked on custom domains, queue-based email and server-side media handling, and fixed many production bugs.",
+  ],
   links: [{ label: "Visit linfolio.com", href: "https://linfolio.com" }],
   sections: [
     {
       id: "overview",
-      title: "The product",
+      title: "The problem",
       blocks: [
         {
           type: "paragraph",
-          text: "Linfolio helps professionals and small businesses build credibility and turn visitors into customers through one simple page. The paying customers are professionals and business owners who need an affordable, simple online presence.",
+          text: "Professionals and small business owners need an affordable, simple online presence that builds credibility and turns visitors into customers. A full website is too much for many of them. Linfolio gives them one simple page and one shareable link.",
         },
         {
           type: "paragraph",
@@ -27,16 +33,13 @@ export const linfolioStudy: CaseStudy = {
       title: "My role",
       blocks: [
         {
-          type: "paragraph",
-          text: "I was one of two backend engineers in a team of five: two frontend engineers, two backend engineers and a team lead.",
-        },
-        {
           type: "list",
           items: [
-            "I owned authentication and the production data migration.",
-            "I built some of the onboarding APIs.",
-            "I worked on billing, without owning it fully.",
-            "I fixed many production bugs along the way.",
+            "One of two backend engineers in a team of five: two frontend engineers, two backend engineers and a team lead.",
+            "Owned authentication and the production data migration.",
+            "Built some of the onboarding APIs.",
+            "Contributed to billing, which I did not own.",
+            "Fixed many production bugs along the way.",
           ],
         },
       ],
@@ -69,55 +72,138 @@ export const linfolioStudy: CaseStudy = {
       ],
     },
     {
+      id: "how",
+      title: "How it works",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Sign-in providers come in through one interface, so the rest of the backend never depends on which provider a user chose.",
+        },
+        {
+          type: "flow",
+          label: "Provider-agnostic sign-in",
+          caption:
+            "Google and Apple sit behind a Firebase abstraction layer. Adding Apple took about half an hour, and other providers would take as little.",
+          stages: [
+            [
+              { label: "Google" },
+              { label: "Apple" },
+              { label: "Other providers", detail: "same pattern" },
+            ],
+            [{ label: "Firebase abstraction layer", detail: "one interface for every provider", highlight: true }],
+            [{ label: "Session", detail: "JWT, validated on the server" }],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "Custom domains work the same way for visitors. A request that arrives on a customer's own domain is matched to that customer's profile, and the page it returns uses that domain for its canonical link, its link previews and its structured data.",
+        },
+        {
+          type: "flow",
+          label: "Email queue",
+          caption: "Mail delivery runs in the background, so an API request never waits on an email.",
+          stages: [
+            [{ label: "API request", detail: "returns right away" }],
+            [{ label: "Email queue", highlight: true }],
+            [{ label: "Worker", detail: "sends the email" }],
+          ],
+        },
+        {
+          type: "figure",
+          src: "/images/projects/linfolio/domain-previews.webp",
+          alt: "Two link previews of the same demo profile, one on its Linfolio link and one on a custom domain, both showing the same title, description and image.",
+          caption: "The same demo profile on its Linfolio link and on a custom domain, with the same title, description and image in the link preview.",
+          width: 1305,
+          height: 966,
+        },
+        {
+          type: "paragraph",
+          text: "Resellers and custom domains were the trickiest business rules. I also suggested a stronger ownership check, where the user adds a specific TXT record to the domain to prove they control it, but the shipped version took a different approach.",
+        },
+      ],
+    },
+    {
+      id: "migration",
+      title: "The migration",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "The platform went through a full re-architecture with a redesigned schema, and I moved all production data to it. It was hard for two reasons: the old project had corrupted data, and the schema had changed enormously, because the refactor was meant to improve both the schema and the code.",
+        },
+        {
+          type: "stats",
+          items: [
+            { value: "34", label: "Tables" },
+            { value: "47", label: "Foreign keys" },
+            { value: "80K", label: "Rows, approximately" },
+          ],
+        },
+        {
+          type: "flow",
+          label: "The migration",
+          caption: "The old database was backed up and kept, so we could roll back safely if anything went wrong.",
+          stages: [
+            [{ label: "Old database", detail: "corrupted data, old schema" }],
+            [
+              { label: "Backup", detail: "kept for rollback" },
+              { label: "Migration", detail: "to the redesigned schema", highlight: true },
+            ],
+            [{ label: "New database", detail: "34 tables, 47 foreign keys" }],
+            [{ label: "Profile check", detail: "manual" }],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "I verified the result by checking that profiles came across unchanged, with zero discrepancy in the profiles I checked. That check was manual, not automated, and the kept backup was the safety net. I would automate it next time.",
+        },
+      ],
+    },
+    {
       id: "decisions",
       title: "Key decisions",
       blocks: [
         {
-          type: "cards",
+          type: "decisions",
           items: [
             {
               title: "A provider-agnostic auth system",
-              text: "Adding a login provider should not need a long configuration or a change in logic. The first provider, Google, took some time. Adding Apple login took barely half an hour, and others such as Facebook would take just as little.",
+              decision: "Put every sign-in provider behind one interface.",
+              why: "Adding a provider should not need a long configuration or a change in logic. Google, the first provider, took some time. Apple took barely half an hour, and others such as Facebook would take just as little.",
             },
             {
               title: "Never trust the client",
-              text: "Every flow is validated on the server, including login, signup, guest-to-user migration and payment, following OWASP authentication principles.",
+              decision:
+                "Validate every flow on the server, including login, signup, guest-to-user migration and payment.",
+              why: "It follows OWASP authentication principles, so a modified client cannot skip a rule.",
             },
             {
               title: "A migration with a way back",
-              text: "The platform went through a full re-architecture with a redesigned schema, and I moved all production data to it: 34 tables, 47 foreign keys and about 80,000 rows. The old database was backed up and kept so we could roll back safely.",
+              decision: "Back up the old database and keep it until the new one was verified.",
+              why: "The migration touched every table, so a safe rollback mattered more than speed.",
+              tradeoff: "The verification was manual, not automated.",
             },
           ],
         },
       ],
     },
     {
-      id: "migration",
-      title: "The hardest problem: the migration",
+      id: "outcome",
+      title: "Outcome",
       blocks: [
         {
-          type: "paragraph",
-          text: "The migration was hard for two reasons. The old project had corrupted data, and the schema had changed enormously because the refactor was meant to improve both the schema and the code.",
-        },
-        {
-          type: "paragraph",
-          text: "I verified the result by checking that profiles came across unchanged. That check was manual, not automated, and the kept backup was the safety net. I would automate it next time.",
-        },
-      ],
-    },
-    {
-      id: "business-logic",
-      title: "Business logic that was tricky",
-      blocks: [
-        {
-          type: "paragraph",
-          text: "Resellers and custom domains were the trickiest rules. Custom domains were implemented. I also suggested a stronger ownership check, where the user adds a specific TXT record to the domain to prove they control it, but the shipped version took a different approach.",
+          type: "list",
+          items: [
+            "A production data migration with zero data discrepancy in the profiles I checked.",
+            "A sign-in system where a new provider takes about half an hour to add.",
+            "A live product for nearly 500 customers, with backend-driven landing pages, custom domains and admin tooling.",
+          ],
         },
       ],
     },
     {
       id: "learned",
-      title: "What I learned and carry into Nemouw",
+      title: "What I learned",
+      collapsed: true,
       blocks: [
         {
           type: "list",
@@ -127,22 +213,6 @@ export const linfolioStudy: CaseStudy = {
             "Clean code in a package-by-layer structure and how the separation works. On Nemouw I chose to go further with package by feature.",
             "Agree on business decisions before implementing, to avoid rework and spaghetti code from changing a feature again and again.",
             "Job queues fit marketing and transactional emails. Password reset and invitation emails are instant, so Nemouw does not need a queue for them.",
-          ],
-        },
-      ],
-    },
-    {
-      id: "outcomes",
-      title: "Outcomes",
-      blocks: [
-        {
-          type: "list",
-          items: [
-            "Lower integration costs, because new providers plug into the existing auth system.",
-            "A stronger security posture aligned with OWASP standards.",
-            "Better SEO visibility and customer acquisition from backend-driven landing pages.",
-            "Real-time, backend-driven control for admins, which cut manual work.",
-            "A production data migration with zero data discrepancy in the profiles I checked.",
           ],
         },
       ],
