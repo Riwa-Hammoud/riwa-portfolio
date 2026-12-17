@@ -8,6 +8,12 @@ export const nemouwStudy: CaseStudy = {
   role: "Co-founder, backend and DevOps",
   period: "Sep 2026 - Present",
   status: "Pre-launch MVP, launching by the end of January 2027",
+  facts: [{ label: "Team", value: "Two co-founders: backend and frontend" }],
+  highlights: [
+    "A modular Spring Boot monolith on Java 25, split into four modules whose boundaries are enforced by tests, with around 900 automated tests.",
+    "Cookie-based authentication with rotating single-use refresh tokens, reuse detection and a database check of the session on every request.",
+    "Four container images built by CI and a production Compose stack behind Cloudflare, with database migrations as a one-shot step.",
+  ],
   links: [{ label: "View on GitHub", href: NEMOUW_REPO_URL }],
   sections: [
     {
@@ -39,6 +45,73 @@ export const nemouwStudy: CaseStudy = {
             "Design and build the API: specialist profiles, syndicates, credential review and role-based access.",
             "Set up authentication, the PostgreSQL schema with Flyway migrations, the media pipeline and the Docker Compose environment.",
             "Document the API with OpenAPI so the frontend can be built in parallel.",
+            "Build the CI that publishes the container images and the production Compose setup.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "design",
+      title: "System design",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "The backend is one Spring Boot application, a modular monolith. The code is split by feature into four modules, and each module may only use the public API of the ones it depends on. A test fails the build if a module reaches into another.",
+        },
+        {
+          type: "table",
+          caption: "The four modules and what each may use.",
+          columns: ["Module", "Owns", "May use"],
+          rows: [
+            ["user", "Sign-up, sessions, passwords, tokens, roles", "Nothing"],
+            ["media", "Image resizing to WebP, PDF validation, S3 storage, cleanup jobs", "Nothing"],
+            ["syndicate", "Syndicates, their staff and access rules", "user"],
+            ["specialist", "Profiles, credentials, locations, availability and discovery", "user, media, syndicate"],
+          ],
+        },
+        {
+          type: "flow",
+          label: "Production setup",
+          caption: "The two Next.js apps and the API sit behind one nginx, which sits behind Cloudflare.",
+          stages: [
+            [{ label: "Web and admin", detail: "Next.js" }],
+            [{ label: "nginx", detail: "behind Cloudflare" }],
+            [{ label: "Spring Boot backend", detail: "Java 25", highlight: true }],
+            [
+              { label: "PostgreSQL" },
+              { label: "S3", detail: "media" },
+              { label: "Resend", detail: "email" },
+            ],
+          ],
+        },
+      ],
+    },
+    {
+      id: "auth",
+      title: "Authentication and sessions",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Sign-up has three steps, so an account only exists once its owner has proved the email address and chosen a password.",
+        },
+        {
+          type: "flow",
+          label: "Specialist sign-up",
+          caption: "The setup token works on exactly one endpoint, so it can never become a session.",
+          stages: [
+            [{ label: "Name and email" }],
+            [{ label: "6-digit code", detail: "valid for 10 minutes" }],
+            [{ label: "Setup token", detail: "15 minutes, one purpose", highlight: true }],
+            [{ label: "Password set", detail: "account is active" }],
+          ],
+        },
+        {
+          type: "table",
+          caption: "The two tokens, both kept only in HttpOnly cookies.",
+          columns: ["Token", "Lives for", "How it is protected"],
+          rows: [
+            ["Access token", "15 minutes", "A JWT, and the session is also checked in the database on every request"],
+            ["Refresh token", "90 days", "Random, single-use, stored only as a SHA-256 hash, scoped to the auth path"],
           ],
         },
       ],
@@ -48,31 +121,39 @@ export const nemouwStudy: CaseStudy = {
       title: "Key decisions",
       blocks: [
         {
-          type: "cards",
+          type: "decisions",
           items: [
             {
               title: "Spark Java to Spring Boot",
-              text: "The backend started on Spark Java. As requirements grew I chose Spring Boot for its structured ecosystem, maintainability, and built-in support for authentication, validation and testing. Spark is not a bad framework, but it means a lot of hand wiring and has less ecosystem support. It suits small apps and microservices better than a SaaS I plan to scale. It was a good way to learn what happens behind the scenes, and later the migration also made the work faster.",
+              decision: "Move the backend from Spark Java to Spring Boot as the requirements grew.",
+              why: "Spring Boot gives a structured ecosystem and built-in support for authentication, validation and testing. Spark means a lot of hand wiring and less ecosystem support, so it suits small apps and microservices better than a SaaS I plan to scale. It was a good way to learn what happens behind the scenes, and the migration later made the work faster.",
+              considered: "Staying on Spark Java.",
             },
             {
               title: "Package by feature",
-              text: "The code is organized around business features instead of technical layers, and Spring Modulith tests fail the build when one module reaches into another. This keeps the codebase modular and easier to split later if the product needs it.",
+              decision: "Organize the code around business features instead of technical layers.",
+              why: "Spring Modulith tests fail the build when one module reaches into another. This keeps the codebase modular and easier to split later if the product needs it.",
             },
             {
               title: "Passwords are never normalized before hashing",
-              text: "Passwords are hashed with Argon2 exactly as the user typed them, while search input gets Unicode normalization. I keep NFC only when checking a new password against the banned-password list, so a weak password cannot slip past by using another form of the same character.",
+              decision: "Hash passwords with Argon2id exactly as the user typed them, while search input gets Unicode normalization.",
+              why: "I keep NFC only when checking a new password against the banned-password list, so a weak password cannot slip past by using another form of the same character.",
             },
             {
               title: "An explicit API contract",
-              text: "I design the API before writing code. Every error has the same shape and an OpenAPI specification describes the whole API, so the frontend builds against the contract.",
+              decision: "Design the API before writing code, with one error shape and an OpenAPI specification for the whole API.",
+              why: "The frontend builds against the contract while the backend is still being written.",
             },
             {
               title: "Versioned database, reproducible setup",
-              text: "A Flyway-versioned PostgreSQL schema and a Docker Compose environment mean any machine can run the same system.",
+              decision: "A Flyway-versioned PostgreSQL schema and a Docker Compose environment.",
+              why: "Any machine can run the same system.",
             },
             {
               title: "A smaller MVP on purpose",
-              text: "I decided there is no patient login or patient data in the MVP. Handling that data comes with policies I want to research properly after launch.",
+              decision: "No patient login and no patient data in the MVP.",
+              why: "Handling that data comes with policies I want to research properly after launch.",
+              tradeoff: "Patients cannot have accounts yet, so features such as booking wait.",
             },
           ],
         },
@@ -114,7 +195,7 @@ export const nemouwStudy: CaseStudy = {
     },
     {
       id: "security",
-      title: "Access control and sessions",
+      title: "Access control",
       blocks: [
         {
           type: "paragraph",
@@ -125,10 +206,28 @@ export const nemouwStudy: CaseStudy = {
           items: [
             "Path-level rules live in the security configuration, so every new endpoint needs its own rule. Specialist routes are specialist-only, admin routes are admin-only, and syndicate and credential routes are for admins or staff.",
             "Rules that depend on data, such as staff of this syndicate or reviewer of this credential, are custom annotations built on method-level security.",
-            "The access token is a short-lived JWT (15 minutes) in an HttpOnly cookie. The refresh token lasts 90 days, sits in a Strict cookie scoped to the auth path, and is single-use. Reusing one after a short grace window revokes the session.",
             "Public routes read no token at all, so a stale cookie can never block them.",
-            "Password setup during signup uses a short-lived token with its own scope and no refresh token, so it can never become a session.",
             "Every request is checked against the active session, which is how suspension and account deletion take effect immediately.",
+            "Reusing a refresh token after a short grace window revokes the whole session.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "deployment",
+      title: "Deployment and operations",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "A GitHub Actions workflow builds four container images, backend, database migration, web and admin, and publishes them to the GitHub container registry. The production Compose stack runs them behind nginx and Cloudflare, with secrets passed as Docker secrets and not as environment variables.",
+        },
+        {
+          type: "list",
+          items: [
+            "Database migrations run in a one-shot container, and the backend only starts after it finishes.",
+            "The backend runs as a non-root user in a layered image, with memory limits and JVM flags tuned to a small server.",
+            "Requests are rate limited per route, with stricter budgets for login, code verification and code sending.",
+            "The CI workflow builds images but does not run the tests yet. They run locally, and adding them to the pipeline is next.",
           ],
         },
       ],
@@ -136,6 +235,7 @@ export const nemouwStudy: CaseStudy = {
     {
       id: "learned",
       title: "What I learned",
+      collapsed: true,
       blocks: [
         {
           type: "list",
@@ -152,6 +252,7 @@ export const nemouwStudy: CaseStudy = {
     {
       id: "different",
       title: "What was different from my older projects",
+      collapsed: true,
       blocks: [
         {
           type: "paragraph",
