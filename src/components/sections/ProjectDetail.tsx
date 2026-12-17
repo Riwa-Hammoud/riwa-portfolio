@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { CaseStudyBreadcrumb } from "@/components/ui/CaseStudyBreadcrumb";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -90,18 +89,6 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
             </div>
           ) : null}
         </header>
-
-        <div className="relative aspect-[3/2] overflow-hidden rounded-card border border-border">
-          <Image
-            src={project.image.src}
-            alt={project.image.alt}
-            fill
-            priority
-            sizes="(min-width: 1024px) 800px, 92vw"
-            style={project.image.position ? { objectPosition: project.image.position } : undefined}
-            className="object-cover"
-          />
-        </div>
 
         {study.highlights?.length ? (
           <section aria-labelledby="in-short-heading" className="flex flex-col gap-4">
