@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { cn } from "@/lib/cn";
 import type { FigureProps } from "@/types";
 import { Icon } from "./Icon";
 
@@ -11,7 +10,7 @@ import { Icon } from "./Icon";
  * native dialog: Escape closes it, and so do the close button and a click outside the image. The
  * image always fits the screen width, so the page never scrolls sideways; tall images scroll down.
  */
-export function Figure({ src, alt, caption, width, height, bare }: FigureProps) {
+export function Figure({ src, alt, caption, width, height }: FigureProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const close = () => dialogRef.current?.close();
 
@@ -21,10 +20,7 @@ export function Figure({ src, alt, caption, width, height, bare }: FigureProps) 
         type="button"
         onClick={() => dialogRef.current?.showModal()}
         aria-label={`Enlarge image: ${alt}`}
-        className={cn(
-          "group relative block w-full cursor-zoom-in overflow-hidden transition-colors duration-200 ease-smooth",
-          bare ? "rounded-full" : "rounded-card border border-border hover:border-blue/50",
-        )}
+        className="group relative block w-full cursor-zoom-in overflow-hidden rounded-card border border-border transition-colors duration-200 ease-smooth hover:border-blue/50"
       >
         <Image
           src={src}
@@ -49,7 +45,7 @@ export function Figure({ src, alt, caption, width, height, bare }: FigureProps) 
         onClick={(event) => {
           if (event.target === event.currentTarget) close();
         }}
-        className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-black/90 p-0 backdrop:bg-black/90 open:flex"
+        className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 backdrop:bg-black/85 open:flex"
       >
         <div
           onClick={(event) => {

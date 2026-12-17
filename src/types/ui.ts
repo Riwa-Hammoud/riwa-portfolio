@@ -123,7 +123,6 @@ export interface FigureProps {
   caption: string;
   width: number;
   height: number;
-  bare?: boolean;
 }
 
 export interface TableOfContentsProps {

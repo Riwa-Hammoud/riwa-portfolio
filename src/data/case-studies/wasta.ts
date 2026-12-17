@@ -35,14 +35,6 @@ export const wastaStudy: CaseStudy = {
             { value: "8.06", label: "Average rating, out of 10, for recommending the service" },
           ],
         },
-        {
-          type: "figure",
-          src: "/images/projects/wasta/survey-looking.webp",
-          alt: "Survey results for the question: are you currently looking for an internship. 103 answered yes, 26 no, and 23 are currently working or already have an internship.",
-          caption: "Before building anything, we surveyed students. 103 of 152 were looking for an internship.",
-          width: 1370,
-          height: 530,
-        },
       ],
     },
     {
@@ -126,24 +118,16 @@ export const wastaStudy: CaseStudy = {
     },
     {
       id: "data",
-      title: "Data model and application flow",
+      title: "Data model",
       collapsed: true,
       blocks: [
         {
           type: "figure",
           src: "/images/projects/wasta/er.webp",
           alt: "Entity relationship diagram with users, internship seekers, freelance trainers, internships, companies, applications, interviews, quizzes, skills and the CV, cover letter and interview services.",
-          caption: "ER diagram: users, companies, internships, applications, interviews, quizzes and the paid services.",
+          caption: "ER diagram: users, companies, internships, applications, interviews, quizzes and the paid services. An application goes from apply to review, then to an accepted interview or a rejection.",
           width: 1600,
           height: 789,
-        },
-        {
-          type: "figure",
-          src: "/images/projects/wasta/sequence.webp",
-          alt: "Sequence diagram of an application: the seeker creates and sends an application, the recruiter reviews it, then accepted interns are notified and an interview is scheduled, and rejected interns are notified.",
-          caption: "An application from start to finish: apply, review, then accept and schedule an interview, or reject.",
-          width: 1200,
-          height: 1125,
         },
       ],
     },
@@ -184,16 +168,17 @@ export const wastaStudy: CaseStudy = {
       blocks: [
         {
           type: "paragraph",
-          text: "A senior project does not need a business model, but a pitch does. We priced each service, built a feasibility study with risks and costs, and projected revenue over five years.",
+          text: "A senior project does not need a business model, but a pitch does. We priced each service, built a feasibility study with risks and costs, and projected revenue over five years. The revenue came from four paid services and a bundle.",
         },
         {
-          type: "figure",
-          src: "/images/projects/wasta/revenue.webp",
-          alt: "Revenue streams: CV writing for 5 dollars, cover letter writing for 7 dollars, interview preparation for 11 dollars, internship guiding for 22 dollars, and a full package for 29 dollars after a 35 percent discount.",
-          caption: "Revenue streams: four services, plus a full package at a 35% discount.",
-          width: 1360,
-          height: 800,
-          bare: false,
+          type: "stats",
+          items: [
+            { value: "$5", label: "CV writing" },
+            { value: "$7", label: "Cover letter writing" },
+            { value: "$11", label: "Interview preparation" },
+            { value: "$22", label: "Internship guiding" },
+            { value: "$29", label: "Full package after a 35% discount" },
+          ],
         },
         {
           type: "figure",
@@ -227,6 +212,14 @@ export const wastaStudy: CaseStudy = {
           src: "/images/projects/wasta/hook.webp",
           alt: "Opening slide of the pitch: Can Wasta get you an internship?",
           caption: "The hook we used to grab the audience.",
+          width: 1600,
+          height: 900,
+        },
+        {
+          type: "figure",
+          src: "/images/projects/wasta/hook-tagline.webp",
+          alt: "Wasta title slide with the tagline: Don't use wasta, be the wasta.",
+          caption: "And the line that goes with the name: Don't use Wasta, Be the Wasta.",
           width: 1600,
           height: 900,
         },

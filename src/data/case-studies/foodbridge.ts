@@ -32,9 +32,8 @@ export const foodBridgeStudy: CaseStudy = {
           src: "/images/projects/foodbridge/pie-chart.png",
           alt: "Pie chart of who wastes the most food, split into residential, restaurants, grocery stores, institutional and industrial, with a 20% reduction marked on the restaurants slice",
           caption: "Who wastes the most food, and the 20% reduction we targeted among restaurants.",
-          width: 1064,
-          height: 303,
-          bare: true,
+          width: 1709,
+          height: 704,
         },
         {
           type: "paragraph",
