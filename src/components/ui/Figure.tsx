@@ -8,8 +8,8 @@ import { Icon } from "./Icon";
 
 /**
  * A screenshot or chart with a caption. Tapping it opens the image large on the same page, in a
- * native dialog: Escape closes it, and so do the close button and a click outside the image. On a
- * phone the image opens wider than the screen and can be panned, so small text becomes readable.
+ * native dialog: Escape closes it, and so do the close button and a click outside the image. The
+ * image always fits the screen width, so the page never scrolls sideways; tall images scroll down.
  */
 export function Figure({ src, alt, caption, width, height, bare }: FigureProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -49,13 +49,13 @@ export function Figure({ src, alt, caption, width, height, bare }: FigureProps) 
         onClick={(event) => {
           if (event.target === event.currentTarget) close();
         }}
-        className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0 backdrop:bg-black/90 open:flex"
+        className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none bg-black/90 p-0 backdrop:bg-black/90 open:flex"
       >
         <div
           onClick={(event) => {
             if (event.target === event.currentTarget) close();
           }}
-          className="flex size-full overflow-auto p-4 pt-16 sm:p-10"
+          className="flex size-full overflow-y-auto overflow-x-hidden p-4 pt-16 sm:p-10"
         >
           <Image
             src={src}
@@ -63,7 +63,7 @@ export function Figure({ src, alt, caption, width, height, bare }: FigureProps) 
             width={width}
             height={height}
             sizes="100vw"
-            className="m-auto h-auto w-[56rem] max-w-none rounded-card sm:max-h-full sm:w-auto sm:max-w-full sm:object-contain"
+            className="m-auto h-auto w-full max-w-full rounded-card sm:max-h-full sm:w-auto sm:object-contain"
           />
         </div>
         <button
