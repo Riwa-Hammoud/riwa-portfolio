@@ -38,7 +38,7 @@ export const projectsContent: ProjectsContent = {
         src: "/images/projects/linfolio.png",
         alt: "Linfolio project cover",
       },
-      tech: ["yii", "mysql", "vue"],
+      tech: ["php", "yii", "mysql", "vue"],
       study: linfolioStudy,
     },
     {
