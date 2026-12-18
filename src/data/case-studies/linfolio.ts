@@ -233,7 +233,7 @@ export const linfolioStudy: CaseStudy = {
             {
               title: "A migration with a way back",
               decision: "Back up the old database and keep it until the new one was verified.",
-              why: "The migration rewrote users, subscriptions, profiles and blocks, so a safe rollback mattered more than speed. Reading from the old database and writing to the new one meant a failed run could simply be fixed and repeated.",
+              why: "The migration touched every table, because users, licenses, subscriptions, profiles, visitors and blocks together cover the whole database, so a safe rollback mattered more than speed. Reading from the old database and writing to the new one meant a failed run could simply be fixed and repeated.",
               tradeoff: "The verification was manual, not automated.",
             },
           ],
