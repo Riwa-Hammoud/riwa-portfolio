@@ -60,6 +60,6 @@ export const seoContent: SeoContent = {
   ],
   summary: [
     "Riwa Hammoud is a software engineer based in Lebanon who specializes in backend architecture, clean APIs, and infrastructure for SaaS platforms.",
-    "She has 3+ years of experience building B2B and HealthTech products and is open to software engineering roles in Doha or Lebanon.",
+    "She has 3+ years of experience building software, including B2B and HealthTech products, and is open to software engineering roles in Doha or Lebanon.",
   ],
 };
