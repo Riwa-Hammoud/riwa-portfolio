@@ -159,7 +159,7 @@ export const nemouwStudy: CaseStudy = {
           type: "figure",
           src: "/images/projects/nemouw/schema.webp",
           alt: "A DBeaver entity relationship diagram of the Nemouw database, with tables for users, sessions, verification tokens, syndicates, specialists, credentials, locations, availabilities, conditions and media.",
-          caption: "The database schema of the MVP. Account deletion is not implemented yet.",
+          caption: "The database schema of the MVP.",
           width: 1429,
           height: 3156,
         },

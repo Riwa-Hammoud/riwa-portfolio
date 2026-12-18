@@ -13,7 +13,7 @@ export const wajbatiStudy: CaseStudy = {
     "Fine-tuned Mistral, Gemma and Llama with LoRA under GPU limits, then compared them with RAG.",
     "Chose RAG because it generalized better on questions the model had not seen.",
   ],
-  links: [],
+  links: [{ label: "Watch the demo on LinkedIn", href: "https://lnkd.in/p/dA8G3B7X" }],
   sections: [
     {
       id: "overview",

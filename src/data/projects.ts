@@ -18,14 +18,14 @@ export const projectsContent: ProjectsContent = {
       description:
         "Specialist-discovery platform I am co-founding. I build the Spring Boot backend, and my co-founder owns the frontend.",
       highlights: [
-        "Single-use refresh tokens: a reused token revokes the session, and suspensions apply on the next request.",
-        "Caught a password normalization flaw in my own auth audit, so different passwords never collapse into one hash.",
+        "Refresh tokens are single-use, so a reused token ends the whole session, and a suspension applies on the next request.",
+        "Found a flaw in my own auth audit: normalizing passwords before hashing made different passwords collapse into one hash. They are now hashed exactly as typed.",
       ],
       image: {
         src: "/images/projects/nemouw.png",
         alt: "Nemouw project cover",
       },
-      tech: ["java", "spring", "postgresql", "docker"],
+      tech: ["spring", "postgresql", "docker"],
       study: nemouwStudy,
     },
     {
@@ -38,7 +38,7 @@ export const projectsContent: ProjectsContent = {
         src: "/images/projects/linfolio.png",
         alt: "Linfolio project cover",
       },
-      tech: ["yii", "mysql", "vue", "typescript", "tailwind"],
+      tech: ["yii", "mysql", "vue"],
       study: linfolioStudy,
     },
     {
@@ -51,7 +51,7 @@ export const projectsContent: ProjectsContent = {
         src: "/images/projects/foodbridge.png",
         alt: "FoodBridge project cover with a bridge over a river",
       },
-      tech: ["django", "python", "sqlite"],
+      tech: ["django", "python"],
       study: foodBridgeStudy,
     },
     {
@@ -77,7 +77,7 @@ export const projectsContent: ProjectsContent = {
         src: "/images/projects/wajbati.jpg",
         alt: "Wajbati project cover with chat bubbles",
       },
-      tech: ["python", "rag", "mistral"],
+      tech: ["python", "rag"],
       study: wajbatiStudy,
     },
   ],
