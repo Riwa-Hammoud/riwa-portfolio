@@ -176,7 +176,6 @@ export const nemouwStudy: CaseStudy = {
               title: "Spark Java to Spring Boot",
               decision: "Move the backend from Spark Java to Spring Boot as the requirements grew.",
               why: "Spring Boot gives a structured ecosystem and built-in support for authentication, validation and testing. Spark means a lot of hand wiring and less ecosystem support, so it suits small apps and microservices better than a SaaS I plan to scale. It was a good way to learn what happens behind the scenes, and the migration later made the work faster.",
-              considered: "Staying on Spark Java.",
             },
             {
               title: "Package by feature",
