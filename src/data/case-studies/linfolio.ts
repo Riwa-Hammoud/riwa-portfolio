@@ -10,7 +10,7 @@ export const linfolioStudy: CaseStudy = {
   highlights: [
     "Owned authentication: backend-enforced access control, email OTP sign-up, and Google and Apple sign-in checked by one server-side token verifier.",
     "Owned the production data migration: users, licenses, subscriptions, profiles, visitors and every profile block, moved in three re-runnable phases while the old database was only read from.",
-    "Worked on custom domains, queue-based email and server-side media handling, and fixed many production bugs.",
+    "Worked on custom domains, queue-based email and chunked media uploads, and fixed many production bugs.",
   ],
   links: [{ label: "Visit linfolio.com", href: "https://linfolio.com" }],
   sections: [

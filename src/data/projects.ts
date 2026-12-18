@@ -33,7 +33,7 @@ export const projectsContent: ProjectsContent = {
       title: "Linfolio",
       eyebrow: "Backend engineer · Codendot",
       description:
-        "Turns user profiles into business-ready landing pages. I built and maintained its backend APIs, serving nearly 500 customers.",
+        "Profile and mini-website builder with nearly 500 customers. I owned its authentication and moved about 80,000 rows of production data to a redesigned schema.",
       image: {
         src: "/images/projects/linfolio.png",
         alt: "Linfolio project cover",

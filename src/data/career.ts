@@ -21,9 +21,9 @@ export const careerContent: CareerContent = {
         "Nemouw helps patients find verified speech, occupational and psychomotor therapists, special educators and other allied health specialists.",
       highlights: [
         { label: "Architecture", text: "Migrated the backend from Spark Java to Spring Boot and organized it by feature." },
-        { label: "Security", text: "Built OTP signup, rotating refresh tokens and Argon2 password hashing." },
+        { label: "Security", text: "Built OTP signup, single-use rotating refresh tokens and Argon2id password hashing." },
         { label: "API", text: "Built the core MVP endpoints and documented them with OpenAPI." },
-        { label: "Infrastructure", text: "Set up PostgreSQL with Flyway migrations, Docker Compose and an S3 media pipeline." },
+        { label: "Infrastructure", text: "Set up PostgreSQL with Flyway migrations, Docker Compose, an S3 media pipeline and CI that builds the container images." },
       ],
       tech: ["Java 25", "Spring Boot", "PostgreSQL", "Docker"],
       link: { label: "Read the case study", href: "/projects/nemouw" },
@@ -42,7 +42,7 @@ export const careerContent: CareerContent = {
       highlights: [
         { text: "Owned authentication, including Google and Apple sign-in." },
         { text: "Migrated about 80,000 rows across 34 tables to a new schema." },
-        { text: "Built custom domains, custom SEO for each profile and the admin API." },
+        { text: "Built custom domains, per-profile SEO and the admin API." },
       ],
       tech: ["PHP", "Yii2", "Vue 3", "MySQL"],
       link: { label: "Read the case study", href: "/projects/linfolio" },

@@ -308,7 +308,7 @@ export const nemouwStudy: CaseStudy = {
       blocks: [
         {
           type: "paragraph",
-          text: "Linfolio was a large SaaS built with a package-by-layer structure. On Nemouw I made the decisions from a backend engineering perspective: software engineering principles, clean code and separation of concerns, with security and reliability first.",
+          text: "Linfolio was a large SaaS built with a package-by-layer structure. On Nemouw I made the decisions from a backend engineering perspective: module boundaries enforced by tests, every route denied unless a rule allows it, and sessions checked in the database on each request.",
         },
         {
           type: "paragraph",
