@@ -8,8 +8,8 @@ export const linfolioStudy: CaseStudy = {
   status: "Live product, nearly 500 customers",
   facts: [{ label: "Team", value: "Five: two frontend, two backend, one lead" }],
   highlights: [
-    "Owned authentication: backend-enforced access control, with Google and Apple sign-in behind one provider-agnostic interface.",
-    "Owned the production data migration: 34 tables, 47 foreign keys and about 80,000 rows, with the old database kept as a rollback path.",
+    "Owned authentication: backend-enforced access control, email OTP sign-up, and Google and Apple sign-in checked by one server-side token verifier.",
+    "Owned the production data migration: users, licenses, subscriptions, profiles, visitors and every profile block, moved in three re-runnable phases while the old database was only read from.",
     "Worked on custom domains, queue-based email and server-side media handling, and fixed many production bugs.",
   ],
   links: [{ label: "Visit linfolio.com", href: "https://linfolio.com" }],
@@ -53,7 +53,7 @@ export const linfolioStudy: CaseStudy = {
           items: [
             {
               title: "Authentication and access control",
-              text: "Backend-enforced RBAC, JWT sessions, password hashing, email verification and rate limiting. Google and Apple sign-in sit behind a Firebase abstraction layer.",
+              text: "Backend-enforced role-based access (bitwise user flags and per-tier API rules), JWT sessions, password hashing, email OTP verification and a reCAPTCHA check on sign-up. Google and Apple sign-in go through one token verifier.",
             },
             {
               title: "Custom domains and SEO",
@@ -65,7 +65,7 @@ export const linfolioStudy: CaseStudy = {
             },
             {
               title: "Email and media",
-              text: "Queue-based email processing that keeps mail delivery out of API requests, and server-side media uploads with image optimization, validation and per-tier storage controls.",
+              text: "Queue-based email processing that keeps mail delivery out of API requests, and chunked media uploads, where the browser resizes each image to the sizes a page needs and the server stitches the chunks into a file and records it, with image optimization and storage measured per subscription.",
             },
           ],
         },
@@ -77,21 +77,22 @@ export const linfolioStudy: CaseStudy = {
       blocks: [
         {
           type: "paragraph",
-          text: "Sign-in providers come in through one interface, so the rest of the backend never depends on which provider a user chose.",
+          text: "Google and Apple sign-in happen on the client through Firebase. The backend receives one ID token, verifies it once, and from there every provider follows the same path.",
         },
         {
           type: "flow",
           label: "Provider-agnostic sign-in",
           caption:
-            "Google and Apple sit behind a Firebase abstraction layer. Adding Apple took about half an hour, and other providers would take as little.",
+            "The token check covers the signature, expiry, audience and issuer. Adding Apple took about half an hour, and other providers would take as little.",
           stages: [
             [
               { label: "Google" },
               { label: "Apple" },
               { label: "Other providers", detail: "same pattern" },
             ],
-            [{ label: "Firebase abstraction layer", detail: "one interface for every provider", highlight: true }],
-            [{ label: "Session", detail: "JWT, validated on the server" }],
+            [{ label: "Firebase ID token", detail: "checked by one server-side verifier", highlight: true }],
+            [{ label: "Account", detail: "existing email logs in, a new one needs an invitation" }],
+            [{ label: "Session", detail: "JWT" }],
           ],
         },
         {
@@ -164,6 +165,51 @@ export const linfolioStudy: CaseStudy = {
           type: "paragraph",
           text: "I verified the result by checking that profiles came across unchanged, with zero discrepancy in the profiles I checked. That check was manual, not automated, and the kept backup was the safety net. I would automate it next time.",
         },
+        {
+          type: "paragraph",
+          text: "The migration is three console commands that run one after another. Each one saves the old-to-new ID maps to disk, so a phase can be fixed and re-run without repeating the earlier ones. The old database was only read from, never written to, and the profile, license, subscription and block steps each ran in a single transaction, so a failure rolled that step back.",
+        },
+        {
+          type: "flow",
+          label: "Three phases",
+          caption: "Each phase reads the ID maps the previous one saved.",
+          stages: [
+            [{ label: "Core data", detail: "users, licenses, subscriptions" }],
+            [{ label: "Profiles", detail: "profiles, paths, visitors" }],
+            [{ label: "Blocks", detail: "every profile block and its media", highlight: true }],
+          ],
+        },
+        {
+          type: "table",
+          caption: "The parts of the old data that needed real work.",
+          columns: ["Problem", "What the migration did"],
+          rows: [
+            [
+              "Duplicate accounts",
+              "Users with the same email were merged into one, and their roles were combined so nobody lost access.",
+            ],
+            [
+              "Passwords",
+              "Password hashes were carried over unchanged, so nobody had to reset a password.",
+            ],
+            [
+              "Profiles in one blob",
+              "In the old system a whole profile, its theme, contacts and blocks, lived in one JSON column, often encoded twice. I decoded it and split it into profiles, blocks and media records.",
+            ],
+            [
+              "Images",
+              "Every image was downloaded again and converted to WebP, so migrated profiles use less storage than before.",
+            ],
+            [
+              "Expired subscriptions",
+              "A subscription marked active whose end date had passed was flagged as expired.",
+            ],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "Some old data did not come across, and I documented it. Profiles that had several content rows, a leftover from very old versions, were treated as corrupted and left out. A few fields the old schema never stored, such as visitor referrer and operating system, stay empty.",
+        },
       ],
     },
     {
@@ -176,7 +222,7 @@ export const linfolioStudy: CaseStudy = {
             {
               title: "A provider-agnostic auth system",
               decision: "Put every sign-in provider behind one interface.",
-              why: "Adding a provider should not need a long configuration or a change in logic. Google, the first provider, took some time. Apple took barely half an hour, and others such as Facebook would take just as little.",
+              why: "Firebase handles the provider on the client, and the backend verifies one kind of token. Adding a provider should not need a long configuration or a change in logic. Google, the first provider, took some time. Apple took barely half an hour, and others such as Facebook would take just as little.",
             },
             {
               title: "Never trust the client",
@@ -187,7 +233,7 @@ export const linfolioStudy: CaseStudy = {
             {
               title: "A migration with a way back",
               decision: "Back up the old database and keep it until the new one was verified.",
-              why: "The migration touched every table, so a safe rollback mattered more than speed.",
+              why: "The migration rewrote users, subscriptions, profiles and blocks, so a safe rollback mattered more than speed. Reading from the old database and writing to the new one meant a failed run could simply be fixed and repeated.",
               tradeoff: "The verification was manual, not automated.",
             },
           ],
