@@ -51,6 +51,36 @@ export const nemouwStudy: CaseStudy = {
       ],
     },
     {
+      id: "product",
+      title: "The product",
+      blocks: [
+        {
+          type: "figure",
+          src: "/images/projects/nemouw/search.webp",
+          alt: "The Nemouw search page with a search bar, filter chips for condition, specialty, availability, age, price, language, gender and experience, and one specialist card in the results.",
+          caption: "Discovery: search by condition, name or place, then filter and sort. Only verified specialists appear.",
+          width: 1917,
+          height: 907,
+        },
+        {
+          type: "figure",
+          src: "/images/projects/nemouw/profile.webp",
+          alt: "A Nemouw specialist profile with a verified badge, WhatsApp and call buttons, and cards for years of experience, ages treated and languages.",
+          caption: "A specialist profile, shown here with test data.",
+          width: 1917,
+          height: 903,
+        },
+        {
+          type: "figure",
+          src: "/images/projects/nemouw/signup.webp",
+          alt: "The first step of the Nemouw specialist sign-up: first name, last name and email, with a Send my code button.",
+          caption: "Step 1 of the sign-up. A 6-digit code is emailed to confirm the address.",
+          width: 1917,
+          height: 903,
+        },
+      ],
+    },
+    {
       id: "design",
       title: "System design",
       blocks: [
@@ -117,6 +147,25 @@ export const nemouwStudy: CaseStudy = {
       ],
     },
     {
+      id: "data-model",
+      title: "Data model",
+      collapsed: true,
+      blocks: [
+        {
+          type: "paragraph",
+          text: "The MVP schema in PostgreSQL, as drawn by DBeaver. Identity and sessions sit on one side, and the specialist profile, credentials, locations and availability on the other. Specialist profiles are stored per language (English, Arabic and French), and media files point to S3 keys.",
+        },
+        {
+          type: "figure",
+          src: "/images/projects/nemouw/schema.webp",
+          alt: "A DBeaver entity relationship diagram of the Nemouw database, with tables for users, sessions, verification tokens, syndicates, specialists, credentials, locations, availabilities, conditions and media.",
+          caption: "The database schema of the MVP. Account deletion is not implemented yet.",
+          width: 1429,
+          height: 3156,
+        },
+      ],
+    },
+    {
       id: "decisions",
       title: "Key decisions",
       blocks: [
@@ -143,6 +192,11 @@ export const nemouwStudy: CaseStudy = {
               title: "An explicit API contract",
               decision: "Design the API before writing code, with one error shape and an OpenAPI specification for the whole API.",
               why: "The frontend builds against the contract while the backend is still being written.",
+            },
+            {
+              title: "Paginated search without N+1 queries",
+              decision: "Discovery returns one page at a time, with a page size capped at 50. The conditions and locations of the whole page are loaded in two batched queries, not one query per specialist.",
+              why: "Search stays fast and gives quick responses even when the number of specialists grows. Results are ordered with a tie-break on the id, so a specialist never repeats or goes missing between pages.",
             },
             {
               title: "Versioned database, reproducible setup",
@@ -188,7 +242,6 @@ export const nemouwStudy: CaseStudy = {
             "Discovery requires an active user status and an active verification status.",
             "Pending and rejected specialists can still log in, but are not discoverable.",
             "Suspending an account never overwrites the verification status, so an approved specialist becomes discoverable again as soon as they are unsuspended.",
-            "Deleted accounts are purged after 30 days, along with everything related to them.",
           ],
         },
       ],
@@ -207,7 +260,7 @@ export const nemouwStudy: CaseStudy = {
             "Path-level rules live in the security configuration, so every new endpoint needs its own rule. Specialist routes are specialist-only, admin routes are admin-only, and syndicate and credential routes are for admins or staff.",
             "Rules that depend on data, such as staff of this syndicate or reviewer of this credential, are custom annotations built on method-level security.",
             "Public routes read no token at all, so a stale cookie can never block them.",
-            "Every request is checked against the active session, which is how suspension and account deletion take effect immediately.",
+            "Every request is checked against the active session, which is how a suspension takes effect immediately.",
             "Reusing a refresh token after a short grace window revokes the whole session.",
           ],
         },
