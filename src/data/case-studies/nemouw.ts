@@ -10,7 +10,7 @@ export const nemouwStudy: CaseStudy = {
   status: "Pre-launch MVP, launching by the end of January 2027",
   facts: [{ label: "Team", value: "Two co-founders: backend and frontend" }],
   highlights: [
-    "A modular Spring Boot monolith on Java 25, split into four modules whose boundaries are enforced by tests, with around 900 automated tests.",
+    "A modular Spring Boot monolith on Java 25, split into four modules whose boundaries are enforced by tests.",
     "Cookie-based authentication with rotating single-use refresh tokens, reuse detection and a database check of the session on every request.",
     "Four container images built by CI and a production Compose stack behind Cloudflare, with database migrations as a one-shot step.",
   ],
@@ -41,7 +41,7 @@ export const nemouwStudy: CaseStudy = {
         {
           type: "list",
           items: [
-            "I own the backend, the database and DevOps. My co-founder owns the frontend, and we handle deployment together.",
+            "I own the backend, the database and DevOps. My co-founder owns the frontend. I handle deployment, and we take its decisions together.",
             "Design and build the API: specialist profiles, syndicates, credential review and role-based access.",
             "Set up authentication, the PostgreSQL schema with Flyway migrations, the media pipeline and the Docker Compose environment.",
             "Document the API with OpenAPI so the frontend can be built in parallel.",
@@ -227,7 +227,6 @@ export const nemouwStudy: CaseStudy = {
             "Database migrations run in a one-shot container, and the backend only starts after it finishes.",
             "The backend runs as a non-root user in a layered image, with memory limits and JVM flags tuned to a small server.",
             "Requests are rate limited per route, with stricter budgets for login, code verification and code sending.",
-            "The CI workflow builds images but does not run the tests yet. They run locally, and adding them to the pipeline is next.",
           ],
         },
       ],
