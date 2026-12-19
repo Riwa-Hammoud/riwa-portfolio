@@ -1,10 +1,10 @@
-import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import type { AboutProps } from "@/types";
+import { AboutRobot } from "./AboutRobot";
 import { Stats } from "./Stats";
 
 export function About({ content, stats, site }: AboutProps) {
@@ -18,16 +18,7 @@ export function About({ content, stats, site }: AboutProps) {
         size="content"
         className="grid items-center gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-end lg:gap-20"
       >
-        <div className="reveal-item mx-auto w-44 md:w-full md:max-w-xs">
-          <Image
-            src="/images/robot/standing.webp"
-            alt=""
-            width={527}
-            height={906}
-            unoptimized
-            className="h-auto w-full"
-          />
-        </div>
+        <AboutRobot />
 
         <div className="reveal-item">
           <h2

@@ -378,6 +378,13 @@
     }
   }
 
+  /* The About robot is positioned by GSAP; hidden until it is in its start pose. */
+  @media (scripting: enabled) {
+    [data-about-robot]:not([data-ready]) {
+      opacity: 0;
+    }
+  }
+
   [data-reveal][data-revealed] .reveal-item {
     animation: reveal-up 700ms var(--ease-smooth) var(--reveal-delay, 0ms) backwards;
   }
