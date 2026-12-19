@@ -13,7 +13,7 @@ export const wastaStudy: CaseStudy = {
     "Backed the idea with a 152-response survey, a feasibility study and a five-year break-even analysis.",
     "Pitched it to our professors and at the Injaz competition, and won second place.",
   ],
-  links: [],
+  links: [{ label: "View the project slides (PDF)", href: "/docs/wasta-fyp-slides.pdf" }],
   sections: [
     {
       id: "overview",
